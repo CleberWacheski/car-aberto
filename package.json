@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Protótipo aberto de acesso granular, API pública e inteligência gerencial para os dados do CAR/SICAR (InovaCAR, Desafio 3).",
-  "license": "MIT",
+  "license": "(MIT OR Apache-2.0)",
   "engines": {
     "node": "24.x"
   },

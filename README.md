@@ -127,4 +127,4 @@ Veja [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licença
 
-MIT. Veja [LICENSE](LICENSE).
+Dupla licença, à escolha de quem usa: **MIT** ([LICENSE](LICENSE)) ou **Apache-2.0** ([LICENSE-APACHE](LICENSE-APACHE)). Como bem público digital, o código pode ser auditado, copiado, adaptado e hospedado por qualquer órgão, sem custo de licença.
