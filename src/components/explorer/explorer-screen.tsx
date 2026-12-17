@@ -46,7 +46,7 @@ export function ExplorerScreen() {
       <section className="card" aria-labelledby="h-tab">
         <div className="hd">
           <h2 id="h-tab">
-            Imóveis do recorte{" "}
+            {"Imóveis do recorte "}
             <span className="mut" style={{ fontWeight: 400 }}>
               · sincronizado com o mapa
             </span>

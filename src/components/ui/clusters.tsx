@@ -19,14 +19,11 @@ export function ClusterLegend({ properties }: { properties?: readonly Property[]
       {CLUSTER_KEYS.map((key) => (
         <span className="cl" key={key}>
           <i className="dot lg" style={{ background: CLUSTERS[key].color }} />
-          {CLUSTERS[key].name}
+          {properties ? `${CLUSTERS[key].name} ` : CLUSTERS[key].name}
           {properties ? (
-            <>
-              {" "}
-              <strong>
-                ({formatNumber(properties.filter((p) => p.cluster_perfil === key).length)})
-              </strong>
-            </>
+            <strong>
+              {`(${formatNumber(properties.filter((p) => p.cluster_perfil === key).length)})`}
+            </strong>
           ) : null}
         </span>
       ))}

@@ -118,9 +118,7 @@ function FilledDossier({
           >
             {p.cod_imovel}
           </div>
-          <div className="sm">
-            {p.municipio} / {p.uf} · {p.bioma}
-          </div>
+          <div className="sm">{`${p.municipio} / ${p.uf} · ${p.bioma}`}</div>
         </div>
         <button
           type="button"
@@ -180,9 +178,9 @@ function FilledDossier({
             >
               <i aria-hidden="true" />
               <span>
-                {index + 1}. {STAGE_LONG_LABELS[index]}
+                {`${index + 1}. ${STAGE_LONG_LABELS[index]}`}
                 {index === p.stageIndex ? (
-                  <small>Etapa atual · {formatNumber(p.dias_na_etapa)} dias nesta etapa</small>
+                  <small>{`Etapa atual · ${formatNumber(p.dias_na_etapa)} dias nesta etapa`}</small>
                 ) : null}
               </span>
             </li>

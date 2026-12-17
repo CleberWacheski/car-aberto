@@ -38,15 +38,11 @@ export function ExplorerTable({
           </div>
           {rows.map((p) => (
             <PropertyRow key={p.cod_imovel} property={p} grid="g8">
-              <span>
-                {p.municipio} / {p.uf}
-              </span>
+              <span>{`${p.municipio} / ${p.uf}`}</span>
               <span>{p.bioma}</span>
               <span>{formatNumber(p.area_total_ha, 1)}</span>
               <span>{formatNumber(p.modulos_fiscais, 2)}</span>
-              <span>
-                {p.status_cadastro} · {STATUS_LABELS[p.status_cadastro]}
-              </span>
+              <span>{`${p.status_cadastro} · ${STATUS_LABELS[p.status_cadastro]}`}</span>
               <span>{formatNumber(p.area_recomposicao_ha, 1)}</span>
               <ClusterBadge cluster={p.cluster_perfil} />
             </PropertyRow>
@@ -55,7 +51,7 @@ export function ExplorerTable({
       </div>
       <div className="hd sm">
         <span className="mut">
-          Página {page + 1} de {formatNumber(pageCount)} · {formatNumber(properties.length)} imóveis
+          {`Página ${page + 1} de ${formatNumber(pageCount)} · ${formatNumber(properties.length)} imóveis`}
         </span>
         <div className="btns">
           <button type="button" disabled={page <= 0} onClick={() => onPageChange(page - 1)}>

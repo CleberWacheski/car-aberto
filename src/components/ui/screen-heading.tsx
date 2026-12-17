@@ -16,9 +16,7 @@ export function ScreenHeading({
 }) {
   return (
     <div>
-      <div className="crumb">
-        Módulo {number} · {route}
-      </div>
+      <div className="crumb">{`Módulo ${number} · ${route}`}</div>
       <h1 id={id}>{title}</h1>
       <p className="lead">{lead}</p>
     </div>

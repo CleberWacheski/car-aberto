@@ -19,7 +19,8 @@ export default defineConfig({
       animations: "disabled",
       caret: "hide",
       // Tolerância mínima: diferenças de suavização de fonte entre execuções.
-      maxDiffPixelRatio: 0.002,
+      // VISUAL_STRICT=1 exige igualdade exata (usado para medir as diferenças).
+      maxDiffPixelRatio: process.env.VISUAL_STRICT ? 0 : 0.002,
     },
   },
   use: {

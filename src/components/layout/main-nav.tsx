@@ -14,7 +14,7 @@ export function MainNav() {
           href={module.path}
           aria-current={current === module.id ? "page" : undefined}
         >
-          {index + 1}. {module.label}
+          {`${index + 1}. ${module.label}`}
           <span>{module.path}</span>
         </Link>
       ))}

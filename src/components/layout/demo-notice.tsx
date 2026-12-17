@@ -8,9 +8,10 @@ export function DemoNotice() {
         <ShieldIcon />
         <span>
           <strong>Ambiente demonstrativo (MVP).</strong> Base amostral sintética de 2.000 imóveis
-          estruturada no padrão de dados públicos do SICAR, <strong>sem nenhum dado pessoal</strong>{" "}
-          de proprietários ou possuidores rurais (sem CPF, nome de pessoa física, e-mail ou
-          telefone), em conformidade com a LGPD (Lei nº 13.709/2018).
+          estruturada no padrão de dados públicos do SICAR, <strong>sem nenhum dado pessoal</strong>
+          {
+            " de proprietários ou possuidores rurais (sem CPF, nome de pessoa física, e-mail ou telefone), em conformidade com a LGPD (Lei nº 13.709/2018)."
+          }
         </span>
       </div>
     </div>

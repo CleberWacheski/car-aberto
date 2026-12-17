@@ -27,14 +27,14 @@ export function ExportButtons({
         className={className}
         onClick={() => exportProperties(properties(), "csv", tag)}
       >
-        Baixar CSV{suffix}
+        {`Baixar CSV${suffix}`}
       </button>
       <button
         type="button"
         className={className}
         onClick={() => exportProperties(properties(), "geojson", tag)}
       >
-        Baixar GeoJSON{suffix}
+        {`Baixar GeoJSON${suffix}`}
       </button>
     </>
   );

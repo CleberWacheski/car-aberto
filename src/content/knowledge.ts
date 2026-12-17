@@ -354,3 +354,17 @@ export const LEGAL_FRAMEWORK: readonly (readonly [string, string])[] = [
     "REST, JSON, GeoJSON, CSV e WGS 84 (EPSG:4326): formatos abertos, documentados e sem dependência de fornecedor.",
   ],
 ];
+
+/** Texto de busca de cada campo do dicionário: todos os atributos, sem acento. */
+export function dictionarySearchText(field: DictionaryField): string {
+  return [
+    field.name,
+    field.category,
+    field.type,
+    field.values,
+    field.description,
+    field.unit,
+    field.legalBasis,
+    field.keywords,
+  ].join(" ");
+}

@@ -46,7 +46,7 @@ export function ExplorerMap({
     <section className="card" aria-label="Mapa do recorte">
       <div className="hd">
         <b style={{ fontSize: 16 }}>Mapa interativo</b>
-        <span className="xs mut">{caption} · clique num polígono para abrir o dossiê</span>
+        <span className="xs mut">{`${caption} · clique num polígono para abrir o dossiê`}</span>
       </div>
       <div className="map">
         <svg

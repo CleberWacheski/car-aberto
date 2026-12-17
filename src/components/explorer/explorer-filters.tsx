@@ -178,7 +178,7 @@ export function ExplorerFilters({
                 aria-label={`Remover filtro ${chip.label}`}
                 onClick={() => onChange(removeFilter(filters, chip.key))}
               >
-                {chip.label} ✕
+                {`${chip.label} ✕`}
               </button>
             ))}
           </div>
