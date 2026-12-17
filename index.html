@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXIS CAR Aberto — Protótipo de demonstração · InovaCAR Desafio 3</title>
+<meta name="description" content="Plataforma open-source de acesso granular, APIs interoperáveis e inteligência gerencial para o SICAR/CAR. Protótipo demonstrativo com base sintética, sem dados pessoais (LGPD).">
+<meta name="theme-color" content="#0B6B4F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230B6B4F'/%3E%3Cpath d='M11 29L20 10L29 29M14.6 21.5H25.4' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F5F3;--card:#FFF;--ink:#0F1F19;--mut:#46574F;--line:#CFD9D4;--pri:#0B6B4F;--on:#FFF;--soft:#E3EEE8;--c1:#0B6E4F;--c2:#E07A12;--c3:#3E6FD6;--c4:#9B2C83;--cbg:#0F1F19;--cfg:#D8EDE2;--ok:#0B6B4F;--bad:#A3123A;color-scheme:light}
+.hc{--bg:#000;--card:#000;--ink:#FFF;--mut:#FFF;--line:#FFF;--pri:#FFE14D;--on:#000;--soft:#161616;--c1:#3DDC97;--c2:#FFB347;--c3:#7FB0FF;--c4:#FF7AD9;--cbg:#000;--cfg:#FFF;--ok:#3DDC97;--bad:#FF7AA8;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+a{color:var(--pri)}a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+button,select,input{font:inherit;color:var(--ink)}
+select,input[type=text],input[type=search],input[type=number]{width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+button{cursor:pointer;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:500;line-height:1.3}
+button[aria-pressed=true],.bp{background:var(--pri);color:var(--on);border-color:var(--pri)}
+button:disabled{opacity:.45;cursor:not-allowed}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--pri);margin:0}
+pre,code,.mono{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+pre,code{font-size:12.5px}
+h1{margin:2px 0 4px;font-size:clamp(22px,3vw,28px);line-height:1.2;letter-spacing:-.01em}
+h2{margin:0;font-size:16px}
+.skip{position:absolute;left:-999px;top:8px;z-index:9;background:var(--card);padding:8px 12px;border-radius:8px}.skip:focus{left:8px}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:clamp(16px,3vw,32px)}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:14px}
+.brand{display:flex;align-items:center;gap:12px}.brand b{display:block;font-size:19px}.brand small{font-size:13px;color:var(--mut)}
+.pills{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:2px;padding:12px 0}
+nav a{display:flex;align-items:baseline;gap:6px;padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;min-height:40px;white-space:nowrap}
+nav a span{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:400;opacity:.8}
+nav a[aria-current=page]{background:var(--pri);color:var(--on)}
+nav a:hover{background:var(--soft)}nav a[aria-current=page]:hover{background:var(--pri);color:var(--on)}
+.note{background:var(--soft);border-bottom:1px solid var(--line);font-size:13px}.note .wrap{display:flex;gap:10px;padding-block:8px}
+main{padding-block:24px 40px;display:flex;flex-direction:column;gap:16px}
+.lay{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.cnt{flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.col{display:flex;flex-direction:column;gap:20px}
+.rowf{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card.pri{border:2px solid var(--pri)}.card.bad{border:2px solid var(--bad)}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 10px;align-items:center}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.crumb{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--mut)}
+.lead{margin:0;color:var(--mut);max-width:820px}
+.mut{color:var(--mut)}.sm{font-size:13px}.xs{font-size:12px}
+.fld{display:flex;flex-direction:column;gap:4px}
+.lbl{font-size:13px;font-weight:600;color:var(--mut)}
+.chk{display:flex;gap:10px;align-items:center;min-height:36px;cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{padding:12px;border-radius:10px;background:var(--soft);min-width:0}
+@media (min-width:1024px){.tiles.t4{grid-template-columns:repeat(4,minmax(0,1fr))}.tiles.t4 .tile{padding:10px}}.tile .k{font-size:12px;font-weight:600;color:var(--mut)}.tile b{display:block;font-size:22px;line-height:1.25}.tile small{display:block;font-size:12px;color:var(--mut)}
+.tile.p{background:var(--pri);color:var(--on)}.tile.p .k,.tile.p small{color:var(--on)}
+.chip{border-radius:999px;font-size:13px;min-height:32px;padding:4px 12px;background:var(--soft)}
+.code{margin:0;padding:12px 14px;border-radius:10px;background:var(--cbg);color:var(--cfg);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.url{padding:8px 12px;border-radius:8px;background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}
+.rt{overflow-x:auto}.rt>div{min-width:var(--mw,760px)}
+.tr{display:grid;gap:10px;width:100%;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font-size:13px;font-weight:400;align-items:center}
+button.tr:hover{background:var(--soft)}
+.th{font-size:12px;font-weight:600;color:var(--mut);border-bottom:2px solid var(--line);padding-block:8px}
+.g8{grid-template-columns:1.45fr 1.2fr .95fr .7fr .5fr .8fr .75fr 1.5fr;gap:8px;padding-inline:8px}.g8 .cod{font-size:11.5px}.g5{grid-template-columns:1.6fr 1.4fr 1fr .9fr 1.7fr}.g6{grid-template-columns:1.6fr 1.4fr 1fr .8fr .8fr .9fr}.g5b{grid-template-columns:1.6fr 1.4fr .8fr .8fr 1fr}
+.cod{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500}
+.dot{width:10px;height:10px;border-radius:2px;flex:none;display:inline-block}.lg{width:14px;height:14px;border-radius:3px}
+.cl{display:flex;gap:8px;align-items:center}
+.map{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.mk{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;min-height:0;padding:0;border:0;border-radius:0}
+.ring{position:absolute;width:28px;height:28px;transform:translate(-50%,-50%);border:3px solid var(--ink);border-radius:50%;pointer-events:none}
+.ufl{position:absolute;transform:translate(-50%,-50%);min-height:26px;padding:2px 8px;font:600 11px 'IBM Plex Mono',monospace;border-radius:999px;opacity:.9}
+.ufl.on{border:2px solid var(--ink);opacity:1}
+.empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px}
+.ccards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.cc>i{height:8px;display:block}.cc>div{padding:16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cc h2{font-size:17px;line-height:1.3}
+.nums{display:flex;gap:16px;flex-wrap:wrap}.nums b{display:block;font-size:15px}.nums .big{font-size:26px;line-height:1.1}
+.rule{border:1px dashed var(--mut);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.cap{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mut)}
+.rule code{white-space:pre-wrap;word-break:break-word}
+.cc .btns{margin-top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.cc .btns button{font-size:13px;padding-inline:8px}
+.dist{display:grid;grid-template-columns:120px 1fr 52px;gap:10px;align-items:center;font-size:13px}.dist.wide{grid-template-columns:182px 1fr 52px}
+.bar{display:flex;height:18px;border-radius:4px;overflow:hidden;background:var(--soft)}.bar i{height:100%;display:block}
+.stg{display:grid;grid-template-columns:34px minmax(150px,1.5fr) 2fr .7fr .7fr .8fr .9fr;gap:12px;align-items:center;text-align:left;padding:10px;font-size:14px;font-weight:400;width:100%}
+.stg.g{border:2px solid var(--bad)}.stg[aria-pressed=true] .tk{background:color-mix(in srgb,var(--on) 28%,transparent)}.stg[aria-pressed=true] .tk i{background:var(--on)!important}
+.num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;border:2px solid currentColor}
+.tk{height:14px;border-radius:4px;background:var(--soft);display:block;overflow:hidden}.tk i{display:block;height:100%}
+.chart{display:flex;gap:6px;align-items:flex-end;border-bottom:1px solid var(--line)}.chart>div{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.axis{display:flex;gap:6px;font-size:11px;color:var(--mut)}.axis span{flex:1;min-width:0;text-align:center;overflow-wrap:anywhere}
+.rk{display:grid;grid-template-columns:44px 1fr 74px 74px 70px;gap:10px;align-items:center;font-size:13px;padding:5px 6px;border-radius:6px}
+.rk.on{background:var(--soft);outline:2px solid var(--pri)}
+.verd{padding:14px;border-radius:12px;border:3px solid}.verd .v{font-size:21px;font-weight:700;color:var(--ink)}.verd ul{margin:6px 0 0;padding-left:18px;color:var(--ink);font-size:14px}
+.ok{border-color:var(--ok);color:var(--ok)}.no{border-color:var(--bad);color:var(--bad)}
+.hdrs{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font:12px 'IBM Plex Mono',monospace;overflow-wrap:anywhere;word-break:normal;min-width:0}
+.dict{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.dict article{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.kv{display:grid;grid-template-columns:76px 1fr;gap:2px 8px;font-size:12.5px}
+details{border-bottom:1px solid var(--line)}details:last-child{border:0}summary{cursor:pointer;font-weight:600;padding:12px 0}details p{margin:0 0 12px}
+.law{padding:12px;border-radius:10px;background:var(--soft)}.law b{display:block}
+aside{flex:1 1 340px;min-width:0;max-width:100%}
+aside dl{margin:0;display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:6px 12px;font-size:13.5px}aside dt{color:var(--mut)}aside dd{margin:0;font-weight:500}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:flex;gap:10px;align-items:flex-start;min-height:34px;font-size:13.5px}
+.tl i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);flex:none;margin-top:3px;background:var(--card)}
+.tl .done i{background:var(--mut);border-color:var(--mut)}.tl .cur i{background:var(--pri);border-color:var(--pri)}.tl .cur{font-weight:700}.tl .fut{color:var(--mut)}
+.tl small{display:block;font-size:12px;color:var(--pri);font-weight:600}
+.toast{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:10px;background:var(--card);border:2px solid var(--pri);font-size:14px}
+footer{border-top:1px solid var(--line);background:var(--card);font-size:13px;color:var(--mut)}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:20px}
+@media (max-width:640px){.dist.wide{grid-template-columns:128px 1fr 40px}nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}nav a{flex:none}.brand small{display:none}.dist{grid-template-columns:90px 1fr 40px}.rk{grid-template-columns:36px 1fr 52px 56px 52px;gap:6px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div id="app"></div>
+<noscript><p style="padding:24px">Este protótipo precisa de JavaScript habilitado.</p></noscript>
+<script>
+'use strict';
+(() => {
+/* ============ Utilidades ============ */
+const BASE = 'https://car-aberto.goaxis.com.br';
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = (x) => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const nf = (n, d = 0) => Number(n || 0).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fb = (b) => b < 1024 ? nf(b) + ' B' : b < 1048576 ? nf(b / 1024, 1) + ' KB' : b < 1073741824 ? nf(b / 1048576, 1) + ' MB' : nf(b / 1073741824, 1) + ' GB';
+const fnv = (s) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16).padStart(8, '0'); };
+const short = (c) => c.slice(0, c.lastIndexOf('-') + 7) + '…';
+const nk = (n) => n >= 1000 ? nf(n / 1000, 1) + 'k' : nf(n);
+const sum = (a, k) => a.reduce((t, p) => t + p[k], 0);
+
+const SL = { AT: 'Ativo', PE: 'Pendente', SU: 'Suspenso', CA: 'Cancelado' };
+const ET = ['INSCRITO', 'ANALISE_AUTOMATIZADA', 'NOTIFICADO_RETIFICACAO', 'VALIDACAO_ESTADUAL', 'CONSOLIDADO', 'ADESAO_PRA'];
+const EL = ['Inscrito', 'Análise Automatizada', 'Notificado / Retificação', 'Validação Estadual', 'Consolidado', 'Adesão ao PRA'];
+const ELL = ['Inscrito / Aguardando Análise', 'Em Análise Automatizada', 'Notificado / Aguardando Retificação', 'Em Validação pelo Órgão Estadual (OEMA)', 'Consolidado / Analisado', 'Adesão ao PRA'];
+const CK = ['CREDITO_VERDE_PRONTO', 'PASSIVO_RECOMPOSICAO_PRIORITARIO', 'PEQUENA_PROPRIEDADE_PENDENTE', 'ALERTA_SOBREPOSICAO_FISCAL'];
+const CL = {
+  CREDITO_VERDE_PRONTO: { n: 'Crédito Verde Pronto', c: 'var(--c1)', rule: "status_cadastro = 'AT'\nE sobreposicao_ti_uc = false\nE area_recomposicao_ha = 0", basis: 'Cadastro ativo, sem conflito territorial e sem passivo: apto à verificação de crédito rural sustentável.' },
+  PASSIVO_RECOMPOSICAO_PRIORITARIO: { n: 'Passivo de Recomposição Prioritário', c: 'var(--c2)', rule: 'area_recomposicao_ha > 0\nE não enquadrado nas regras anteriores', basis: 'Passivo de APP/RL elegível a acompanhamento e adesão ao PRA (Lei nº 12.651/2012, arts. 59–66).' },
+  PEQUENA_PROPRIEDADE_PENDENTE: { n: 'Pequena Propriedade Pendente ≤ 4 MF', c: 'var(--c3)', rule: "modulos_fiscais ≤ 4\nE (etapa = 'NOTIFICADO_RETIFICACAO'\n   OU status_cadastro = 'PE')\nE sem sobreposição/suspensão", basis: 'Pequena propriedade (Lei nº 12.651/2012, art. 3º, V) com pendência: prioridade para apoio à retificação.' },
+  ALERTA_SOBREPOSICAO_FISCAL: { n: 'Alerta de Sobreposição / Revisão Fiscal', c: 'var(--c4)', rule: "sobreposicao_ti_uc = true\nOU status_cadastro ∈ {'SU', 'CA'}", basis: 'Sobreposição com Terra Indígena / Unidade de Conservação (Lei nº 9.985/2000) ou cadastro suspenso/cancelado.' }
+};
+const COLS = ['cod_imovel', 'uf', 'municipio', 'codigo_ibge', 'bioma', 'bacia_hidrografica', 'tipo_imovel', 'area_total_ha', 'modulos_fiscais', 'status_cadastro', 'etapa_ciclo_vida', 'dias_na_etapa', 'data_inscricao', 'data_ultima_analise', 'area_vegetacao_nativa_ha', 'area_app_ha', 'area_reserva_legal_ha', 'area_recomposicao_ha', 'sobreposicao_ti_uc', 'cluster_perfil', 'lat', 'lng'];
+const BIOMAS = ['Amazônia', 'Cerrado', 'Mata Atlântica', 'Caatinga', 'Pampa', 'Pantanal'];
+const BACIAS = ['Amazônica', 'Tocantins-Araguaia', 'Atlântico Nordeste Ocidental', 'Parnaíba', 'Atlântico Nordeste Oriental', 'São Francisco', 'Atlântico Leste', 'Atlântico Sudeste', 'Paraná', 'Paraguai', 'Uruguai', 'Atlântico Sul'];
+const pub = (p) => { const o = {}; COLS.forEach((k) => { o[k] = p[k]; }); return o; };
+const feat = (p) => ({ type: 'Feature', properties: pub(p), geometry: { type: 'Polygon', coordinates: [p._ring] } });
+const csvRow = (p) => COLS.map((k) => { const v = p[k]; if (v == null) return ''; if (typeof v === 'string' && /[",;\s]/.test(v)) return '"' + v.replace(/"/g, '""') + '"'; return String(v); }).join(',');
+
+/* ============ Base demonstrativa determinística (padrão SICAR, sem dados pessoais) ============ */
+const UF = [['PA', 'Pará', 70, 310000, 190, -52.6, -4.6], ['MT', 'Mato Grosso', 90, 195000, 180, -55.9, -12.9], ['PR', 'Paraná', 18, 485000, 170, -51.6, -24.7], ['MG', 'Minas Gerais', 30, 1050000, 190, -44.7, -18.4], ['BA', 'Bahia', 50, 1080000, 220, -41.7, -12.5], ['GO', 'Goiás', 40, 205000, 150, -49.6, -15.9], ['RS', 'Rio Grande do Sul', 20, 575000, 160, -53.3, -29.7], ['MS', 'Mato Grosso do Sul', 80, 78000, 140, -54.8, -20.6], ['RO', 'Rondônia', 60, 145000, 150, -62.8, -10.9], ['MA', 'Maranhão', 70, 310000, 150, -45.3, -5.3], ['SP', 'São Paulo', 20, 390000, 160, -48.6, -22.3], ['CE', 'Ceará', 50, 410000, 140, -39.5, -5.2]];
+const M = [
+  ['PA', 'Santarém', '1506807', -2.44, -54.71, 'Amazônia', 'Amazônica'], ['PA', 'Marabá', '1504208', -5.37, -49.12, 'Amazônia', 'Tocantins-Araguaia'], ['PA', 'Altamira', '1500602', -3.2, -52.21, 'Amazônia', 'Amazônica'], ['PA', 'Paragominas', '1505502', -2.99, -47.35, 'Amazônia', 'Atlântico Nordeste Ocidental'], ['PA', 'São Félix do Xingu', '1507300', -6.64, -51.99, 'Amazônia', 'Amazônica'],
+  ['MT', 'Sorriso', '5107925', -12.54, -55.71, 'Cerrado', 'Amazônica'], ['MT', 'Sinop', '5107909', -11.86, -55.5, 'Amazônia', 'Amazônica'], ['MT', 'Cáceres', '5102504', -16.07, -57.4, 'Pantanal', 'Paraguai'], ['MT', 'Nova Mutum', '5106224', -13.83, -56.08, 'Cerrado', 'Amazônica'], ['MT', 'Barra do Garças', '5101803', -15.89, -52.26, 'Cerrado', 'Tocantins-Araguaia'],
+  ['PR', 'Cascavel', '4104808', -24.96, -53.46, 'Mata Atlântica', 'Paraná'], ['PR', 'Guarapuava', '4109401', -25.39, -51.46, 'Mata Atlântica', 'Paraná'], ['PR', 'Ponta Grossa', '4119905', -25.09, -50.16, 'Mata Atlântica', 'Paraná'], ['PR', 'Toledo', '4127700', -24.72, -53.74, 'Mata Atlântica', 'Paraná'], ['PR', 'Umuarama', '4128104', -23.77, -53.32, 'Mata Atlântica', 'Paraná'],
+  ['MG', 'Unaí', '3170404', -16.36, -46.9, 'Cerrado', 'São Francisco'], ['MG', 'Uberaba', '3170107', -19.75, -47.93, 'Cerrado', 'Paraná'], ['MG', 'Montes Claros', '3143302', -16.73, -43.86, 'Cerrado', 'São Francisco'], ['MG', 'Paracatu', '3147006', -17.22, -46.87, 'Cerrado', 'São Francisco'], ['MG', 'Teófilo Otoni', '3168606', -17.86, -41.51, 'Mata Atlântica', 'Atlântico Leste'],
+  ['BA', 'Barreiras', '2903201', -12.15, -45.0, 'Cerrado', 'São Francisco'], ['BA', 'Luís Eduardo Magalhães', '2919553', -12.09, -45.79, 'Cerrado', 'São Francisco'], ['BA', 'Vitória da Conquista', '2933307', -14.86, -40.84, 'Caatinga', 'Atlântico Leste'], ['BA', 'Juazeiro', '2918407', -9.41, -40.5, 'Caatinga', 'São Francisco'], ['BA', 'Formosa do Rio Preto', '2911105', -11.05, -45.19, 'Cerrado', 'São Francisco'],
+  ['GO', 'Rio Verde', '5218805', -17.79, -50.92, 'Cerrado', 'Paraná'], ['GO', 'Jataí', '5211909', -17.88, -51.72, 'Cerrado', 'Paraná'], ['GO', 'Cristalina', '5206206', -16.77, -47.61, 'Cerrado', 'Paraná'], ['GO', 'Mineiros', '5213103', -17.57, -52.55, 'Cerrado', 'Paraná'],
+  ['RS', 'Santana do Livramento', '4317103', -30.6, -55.3, 'Pampa', 'Uruguai'], ['RS', 'Alegrete', '4300406', -29.78, -55.79, 'Pampa', 'Uruguai'], ['RS', 'Bagé', '4301602', -31.33, -54.11, 'Pampa', 'Atlântico Sul'], ['RS', 'Passo Fundo', '4314100', -28.26, -52.41, 'Mata Atlântica', 'Uruguai'],
+  ['MS', 'Corumbá', '5003207', -19.01, -57.0, 'Pantanal', 'Paraguai'], ['MS', 'Aquidauana', '5001102', -20.47, -55.79, 'Pantanal', 'Paraguai'], ['MS', 'Dourados', '5003702', -22.22, -54.81, 'Cerrado', 'Paraná'], ['MS', 'Ponta Porã', '5006606', -22.2, -55.3, 'Mata Atlântica', 'Paraná'],
+  ['RO', 'Porto Velho', '1100205', -8.76, -63.9, 'Amazônia', 'Amazônica'], ['RO', 'Ji-Paraná', '1100122', -10.88, -61.95, 'Amazônia', 'Amazônica'], ['RO', 'Vilhena', '1100304', -12.74, -60.15, 'Amazônia', 'Amazônica'], ['RO', 'Ariquemes', '1100023', -9.91, -63.04, 'Amazônia', 'Amazônica'],
+  ['MA', 'Balsas', '2101400', -7.53, -46.04, 'Cerrado', 'Parnaíba'], ['MA', 'Imperatriz', '2105302', -5.53, -47.49, 'Amazônia', 'Tocantins-Araguaia'], ['MA', 'Açailândia', '2100055', -4.95, -47.5, 'Amazônia', 'Tocantins-Araguaia'], ['MA', 'Caxias', '2103000', -4.86, -43.36, 'Cerrado', 'Parnaíba'],
+  ['SP', 'Ribeirão Preto', '3543402', -21.18, -47.81, 'Cerrado', 'Paraná'], ['SP', 'Presidente Prudente', '3541406', -22.12, -51.39, 'Mata Atlântica', 'Paraná'], ['SP', 'Registro', '3542602', -24.49, -47.84, 'Mata Atlântica', 'Atlântico Sudeste'], ['SP', 'Araçatuba', '3502804', -21.21, -50.43, 'Mata Atlântica', 'Paraná'],
+  ['CE', 'Quixadá', '2311306', -4.97, -39.02, 'Caatinga', 'Atlântico Nordeste Oriental'], ['CE', 'Crateús', '2304103', -5.18, -40.67, 'Caatinga', 'Parnaíba'], ['CE', 'Iguatu', '2305506', -6.36, -39.3, 'Caatinga', 'Atlântico Nordeste Oriental'], ['CE', 'Sobral', '2312908', -3.9, -40.35, 'Caatinga', 'Atlântico Nordeste Oriental']];
+const DAY = 86400000, TODAY = Date.UTC(2026, 11, 9);
+const D = (() => {
+  const SLW = { PA: 1.3, MA: 1.35, BA: 1.25, MT: 1.1, RO: 1.15, CE: 1.2, MG: 1, GO: 0.95, MS: 1, RS: 0.9, PR: 0.8, SP: 0.75 }, AL = { PA: 1, MT: 1, RO: 1, MA: 1 };
+  const VG = { 'Amazônia': [0.55, 0.35], 'Cerrado': [0.25, 0.35], 'Mata Atlântica': [0.1, 0.25], 'Caatinga': [0.3, 0.4], 'Pampa': [0.15, 0.3], 'Pantanal': [0.5, 0.35] };
+  let sd = 20261209;
+  const R = () => { sd = (sd + 0x6D2B79F5) | 0; let t = Math.imul(sd ^ (sd >>> 15), 1 | sd); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const HX = '0123456789ABCDEF', MIN = Date.UTC(2015, 4, 5), iso = (ms) => new Date(ms).toISOString().slice(0, 10);
+  const r1 = (x) => Math.round(x * 10) / 10, r2 = (x) => Math.round(x * 100) / 100, r6 = (x) => Math.round(x * 1e6) / 1e6;
+  const EC = [0.14, 0.22, 0.52, 0.66, 0.88, 1.01], P30 = [0, 0, 0.16, 0.25, 0.22, 0.18], P26 = [0, 0, 0.5, 0.55, 0.5, 0.5];
+  const ufm = {}; UF.forEach((u) => { ufm[u[0]] = { uf: u[0], nome: u[1], mfHa: u[2], sicar: u[3], n: u[4] }; });
+  const muns = M.map((m) => ({ uf: m[0], nome: m[1], ibge: m[2], lat: m[3], lng: m[4], bioma: m[5], bacia: m[6], nn: norm(m[1]) }));
+  const all = [];
+  UF.forEach(([uf]) => {
+    const U = ufm[uf], sl = SLW[uf], ms = muns.filter((m) => m.uf === uf);
+    for (let i = 0; i < U.n; i++) {
+      const m = ms[Math.floor(R() * ms.length)], q = R();
+      const mf = r2(q < 0.8 ? 0.15 + R() * 3.85 : q < 0.94 ? 4.01 + R() * 11 : 15.01 + R() * 45), area = r1(mf * U.mfHa);
+      const tq = R(), tipo = tq < 0.9 ? 'IRU' : tq < 0.96 ? 'AST' : 'PCT';
+      const eq = R(); let e = 0; while (eq > EC[e]) e++;
+      let ult = null, dias, ins;
+      if (e >= 2) {
+        const r = R(), a = P30[e] / sl, b = a + P26[e];
+        ult = r < a ? TODAY - (1 + Math.floor(R() * 29)) * DAY : r < b ? Date.UTC(2026, 0, 1) + Math.floor(R() * 311) * DAY : Date.UTC(2025, 1, 1) + Math.floor(R() * 330) * DAY;
+        dias = Math.round((TODAY - ult) / DAY); ins = Math.max(MIN, ult - Math.floor(30 + R() * 1800) * DAY);
+      } else if (e === 1) { dias = 3 + Math.floor(R() * 42); ins = Math.max(MIN, TODAY - Math.floor(dias + R() * 500) * DAY); }
+      else { dias = 20 + Math.floor(R() * 380 * sl); ins = TODAY - dias * DAY; }
+      let st = e >= 4 ? 'AT' : e === 3 ? (R() < 0.5 ? 'AT' : 'PE') : 'PE';
+      const sq = R(); if (sq < 0.045) st = 'SU'; else if (sq < 0.065) st = 'CA';
+      const sob = R() < (AL[uf] ? 0.11 : 0.04);
+      const rlReq = AL[uf] ? (m.bioma === 'Amazônia' ? 0.8 : m.bioma === 'Cerrado' ? 0.35 : 0.2) : 0.2;
+      let pas = R() < (AL[uf] ? 0.46 : 0.34); if (st === 'PE' && mf > 4) pas = true;
+      const rec = pas ? Math.max(0.5, r1(area * rlReq * (0.08 + R() * 0.4))) : 0;
+      const rl = r1(Math.max(0, pas ? area * rlReq - rec : area * rlReq * (1 + R() * 0.1)));
+      const app = r1(area * (0.03 + R() * 0.09)), vg = VG[m.bioma];
+      const veg = r1(Math.min(area, Math.max(rl + app * 0.5, area * (vg[0] + R() * vg[1]))));
+      const cl = (sob || st === 'SU' || st === 'CA') ? CK[3] : (st === 'AT' && rec === 0) ? CK[0] : (mf <= 4 && (e === 2 || st === 'PE')) ? CK[2] : CK[1];
+      let h = ''; for (let k = 0; k < 32; k++) h += HX[Math.floor(R() * 16)];
+      const lat = r6(m.lat + (R() - 0.5) * 0.9), lng = r6(m.lng + (R() - 0.5) * 0.9);
+      const rk = Math.sqrt(area / 100 / Math.PI) / 111, cosl = Math.cos(lat * Math.PI / 180), ring = [], clip = [];
+      for (let k = 0; k < 7; k++) { const a = k * 2 * Math.PI / 7 + (R() - 0.5) * 0.5, rr = 0.75 + R() * 0.45; ring.push([r6(lng + rk * rr * Math.cos(a) / cosl), r6(lat + rk * rr * Math.sin(a))]); clip.push((50 + 41 * rr * Math.cos(a)).toFixed(1) + '% ' + (50 - 41 * rr * Math.sin(a)).toFixed(1) + '%'); }
+      ring.push(ring[0]);
+      const p = { cod_imovel: uf + '-' + m.ibge + '-' + h, uf, municipio: m.nome, codigo_ibge: m.ibge, bioma: m.bioma, bacia_hidrografica: m.bacia, lat, lng, tipo_imovel: tipo, area_total_ha: area, modulos_fiscais: mf, status_cadastro: st, etapa_ciclo_vida: ET[e], dias_na_etapa: dias, data_inscricao: iso(ins), data_ultima_analise: ult ? iso(ult) : null, area_vegetacao_nativa_ha: veg, area_app_ha: app, area_reserva_legal_ha: rl, area_recomposicao_ha: rec, sobreposicao_ti_uc: sob, cluster_perfil: cl,
+        _e: e, _ins: ins, _ult: ult, _d30: !!ult && ult >= TODAY - 30 * DAY, _x: (lng + 75) * 10, _y: (6 - lat) * 10, _w: rk * 2.4 * 10 / cosl, _clip: clip.join(','), _ring: ring, _mn: m.nn };
+      p._cn = p.cod_imovel.toLowerCase();
+      all.push(p);
+    }
+  });
+  const byCod = new Map();
+  all.forEach((p) => { p._gj = JSON.stringify(feat(p)).length + 1; p._csv = csvRow(p).length + 1; byCod.set(p.cod_imovel, p); });
+  const BR = [24, 38, 7, 16, 10, 0], evx = {};
+  UF.forEach(([uf]) => {
+    evx[uf] = [];
+    for (let e = 0; e < 6; e++) {
+      const ps = all.filter((p) => p.uf === uf && p._e === e), c = ps.length, av = c ? sum(ps, 'dias_na_etapa') / c : 0; evx[uf][e] = [];
+      for (let mo = 0; mo < 12; mo++) evx[uf][e][mo] = { mes: '2026-' + String(mo + 1).padStart(2, '0'), uf, etapa_ciclo_vida: ET[e], quantidade_imoveis: Math.round(c * (1 + (11 - mo) * 0.012 * (e === 2 ? -1 : 1)) * (0.93 + R() * 0.14)), tempo_medio_dias: Math.round(av * (0.9 + R() * 0.2)), taxa_resolucao_pct: e === 5 ? 0 : r1(BR[e] / SLW[uf] * (0.85 + R() * 0.3)) };
+    }
+  });
+  const BRP = [[-73.9, -7.4], [-72.9, -5.2], [-70, -4.3], [-69.4, -1.1], [-69.9, 1], [-67.1, 2], [-64, 4], [-62.8, 3.8], [-60.2, 5.2], [-59.8, 4.2], [-59.6, 2.4], [-58.8, 1.3], [-56, 2], [-54, 2.2], [-51.6, 4.4], [-50.6, 2], [-49.9, 0.9], [-48.5, -1], [-46.8, -0.9], [-44.3, -2.5], [-41.5, -2.9], [-38.5, -3.7], [-36, -5], [-35.2, -5.5], [-34.8, -7.1], [-35, -9], [-37, -11], [-38.5, -13], [-39, -15.5], [-39.2, -18], [-40.3, -20.3], [-41, -22], [-43.2, -23], [-45.5, -23.8], [-48.5, -25.8], [-48.6, -28.5], [-50.2, -30.5], [-52.1, -32], [-53.4, -33.7], [-53.6, -32.5], [-55.5, -30.9], [-57.6, -30.2], [-55.7, -27.4], [-53.8, -27.1], [-54.6, -25.6], [-54.3, -24], [-55.6, -22.6], [-57.9, -22.1], [-57.7, -19], [-58.2, -16.3], [-60.2, -15.1], [-60, -13.5], [-62, -13], [-65.3, -10.8], [-66.6, -9.9], [-68.6, -11], [-70.5, -11], [-72.5, -10]];
+  const path = 'M' + BRP.map((c) => ((c[0] + 75) * 10).toFixed(1) + ' ' + ((6 - c[1]) * 10).toFixed(1)).join('L') + 'Z';
+  const exOk = all.find((p) => p.cluster_perfil === CK[0] && p.uf === 'PR') || all.find((p) => p.cluster_perfil === CK[0]);
+  const exBad = all.find((p) => p.sobreposicao_ti_uc && p.uf === 'MT') || all.find((p) => p.sobreposicao_ti_uc);
+  return { ufm, muns, all, byCod, evx, path, exOk, exBad };
+})();
+
+/* ============ Motor de consulta ============ */
+const blank = () => ({ q: '', uf: '', mun: '', bioma: '', bacia: '', status: '', mf: '', d30: false, rec: false, recMin: 0, cluster: '', etapa: '', sob: '', mfMax: 0 });
+const mfOk = (p, mf) => { const v = p.modulos_fiscais; return mf === 'P' ? v <= 4 : mf === 'M' ? v > 4 && v <= 15 : mf === 'G' ? v > 15 : true; };
+const match = (p, f) => {
+  if (f.uf && p.uf !== f.uf) return false; if (f.mun && p.municipio !== f.mun) return false;
+  if (f.bioma && p.bioma !== f.bioma) return false; if (f.bacia && p.bacia_hidrografica !== f.bacia) return false;
+  if (f.status && p.status_cadastro !== f.status) return false; if (f.mf && !mfOk(p, f.mf)) return false;
+  if (f.mfMax && p.modulos_fiscais > f.mfMax) return false; if (f.d30 && !p._d30) return false;
+  if (f.rec && !(p.area_recomposicao_ha > 0)) return false; if (f.recMin && !(p.area_recomposicao_ha > f.recMin)) return false;
+  if (f.cluster && p.cluster_perfil !== f.cluster) return false; if (f.etapa && p.etapa_ciclo_vida !== f.etapa) return false;
+  if (f.sob === 'S' && !p.sobreposicao_ti_uc) return false; if (f.sob === 'N' && p.sobreposicao_ti_uc) return false;
+  if (f.q) { const q = norm(f.q).trim(); if (q && !(p._cn.includes(q) || p._mn.includes(q))) return false; }
+  return true;
+};
+const query = (f) => D.all.filter((p) => match(p, f));
+const api = (f, path) => {
+  const q = [], add = (k, v) => q.push(k + '=' + encodeURIComponent(v));
+  if (f.q) add('q', f.q); if (f.uf) add('uf', f.uf); if (f.mun) add('municipio', f.mun); if (f.bioma) add('bioma', f.bioma); if (f.bacia) add('bacia', f.bacia); if (f.status) add('status', f.status);
+  if (f.mf === 'P') add('mf_max', 4); if (f.mf === 'M') { add('mf_min', 4); add('mf_max', 15); } if (f.mf === 'G') add('mf_min', 15); if (f.mfMax) add('mf_max', f.mfMax);
+  if (f.etapa) add('etapa', f.etapa); if (f.d30) add('analisado_30d', 'true');
+  if (f.recMin) add('recomposicao_min', f.recMin); else if (f.rec) add('recomposicao', 'true');
+  if (f.sob) add('sobreposicao', f.sob === 'S' ? 'true' : 'false'); if (f.cluster) add('cluster', f.cluster);
+  return (path || '/api/v1/imoveis') + (q.length ? '?' + q.join('&') : '');
+};
+const bw = (list, uf) => {
+  let gj = 40, csv = 260; for (const p of list) { gj += p._gj; csv += p._csv; }
+  const base = uf ? D.ufm[uf].sicar : 8100000, av = base * 11800, pc = (1 - gj / av) * 100;
+  return { n: nf(list.length), total: nf(D.all.length), ext: fb(gj), csv: fb(csv), avoided: fb(av), pct: pc >= 99.9995 ? '99,999' : nf(Math.floor(pc * 1000) / 1000, 3), baseLbl: uf ? 'base estadual ' + uf + ' (~' + nf(base) + ' imóveis)' : 'base nacional (~8,1 mi de imóveis)', gjB: gj, avB: av };
+};
+const chips = (f, src) => {
+  const out = [], c = (key, l) => out.push({ key, l, s: src && src[key] ? 'de “' + src[key] + '”' : '' });
+  if (f.q) c('q', 'Busca = ' + f.q); if (f.uf) c('uf', 'UF = ' + f.uf + ' (' + D.ufm[f.uf].nome + ')'); if (f.mun) c('mun', 'Município = ' + f.mun);
+  if (f.bioma) c('bioma', 'Bioma = ' + f.bioma); if (f.bacia) c('bacia', 'Bacia = ' + f.bacia); if (f.status) c('status', 'Status = ' + f.status + ' (' + SL[f.status] + ')');
+  if (f.mf) c('mf', { P: 'Módulos fiscais ≤ 4', M: 'Módulos fiscais 4–15', G: 'Módulos fiscais > 15' }[f.mf]); if (f.mfMax) c('mfMax', 'Módulos fiscais ≤ ' + f.mfMax);
+  if (f.etapa) c('etapa', 'Etapa = ' + ELL[ET.indexOf(f.etapa)]); if (f.d30) c('d30', 'Analisados nos últimos 30 dias');
+  if (f.recMin) c('rec', 'Área a recompor > ' + nf(f.recMin) + ' ha'); else if (f.rec) c('rec', 'Área a recompor > 0 ha');
+  if (f.sob) c('sob', 'Sobreposição TI/UC = ' + (f.sob === 'S' ? 'sim' : 'não')); if (f.cluster) c('cluster', 'Cluster = ' + CL[f.cluster].n);
+  return out;
+};
+const unset = (f, key) => { const n = { ...f }; if (key === 'rec') { n.rec = false; n.recMin = 0; } else n[key] = blank()[key]; if (key === 'uf') n.mun = ''; return n; };
+
+/* Texto → filtros: regras determinísticas e auditáveis (sem modelo generativo) */
+const parse = (text) => {
+  const raw = String(text || ''), t = ' ' + norm(raw).replace(/[^a-z0-9.,<=]+/g, ' ') + ' ', f = blank(), src = {};
+  const names = [['MS', 'mato grosso do sul'], ['RS', 'rio grande do sul'], ['MT', 'mato grosso'], ['PR', 'parana'], ['MG', 'minas gerais'], ['BA', 'bahia'], ['GO', 'goias'], ['RO', 'rondonia'], ['MA', 'maranhao'], ['SP', 'sao paulo'], ['CE', 'ceara']];
+  for (const [uf, n] of names) { if (new RegExp(' ' + n + ' ' + (uf === 'MT' ? '(?!do sul)' : '')).test(t)) { f.uf = uf; src.uf = n; break; } }
+  if (!f.uf && (/pará(?![a-zà-ú])/i.test(raw) || / (no|do|em|estado do) para (?!o |a |os |as |credito|fins)/.test(t))) { f.uf = 'PA'; src.uf = 'pará'; }
+  if (!f.uf) { const m = raw.match(/\b(PA|MT|PR|MG|BA|GO|RS|MS|RO|MA|SP|CE)\b/); if (m) { f.uf = m[1]; src.uf = m[1]; } }
+  for (const m of D.muns) if (t.includes(' ' + m.nn + ' ')) { f.uf = m.uf; f.mun = m.nome; src.mun = m.nome; break; }
+  for (const b of BIOMAS) { const k = norm(b); if (t.includes(' ' + k + ' ')) { f.bioma = b; src.bioma = k; break; } }
+  let m = t.match(/ (ultimos? 30 dias|ultimo mes|mes passado|ultimas? (4|quatro) semanas) /); if (m) { f.d30 = true; src.d30 = m[1]; }
+  m = t.match(/ (area a recompor|areas a recompor|recomposicao|recompor|passivo ambiental|passivo) /);
+  if (m) { f.rec = true; src.rec = m[1]; const n = t.match(/ (acima|mais|maior|superior) (de|a|que) (\d+(?:[.,]\d+)?) ?(hectares|hectare|ha) /); if (n) { f.recMin = parseFloat(n[3].replace(',', '.')); src.rec = m[1] + ' ' + n[1] + ' de ' + n[3] + ' ' + n[4]; } }
+  m = t.match(/ (pequenas? propriedades?|ate (4|quatro) modulos fiscais|ate (4|quatro) modulos|ate (4|quatro) mf|<= ?4 ?mf) /);
+  if (m) { f.mf = 'P'; src.mf = m[1]; } else if ((m = t.match(/ (medias? propriedades?) /))) { f.mf = 'M'; src.mf = m[1]; } else if ((m = t.match(/ (grandes? propriedades?) /))) { f.mf = 'G'; src.mf = m[1]; }
+  const et = [[/ (retificacao|retificar|notificados?) /, ET[2]], [/ (pra|regularizacao ambiental) /, ET[5]], [/ (validacao estadual|em validacao|validacao) /, ET[3]], [/ (consolidados?|analise concluida) /, ET[4]], [/ (analise automatizada) /, ET[1]], [/ (aguardando analise|inscritos?) /, ET[0]]];
+  for (const [re, v] of et) { const x = t.match(re); if (x) { f.etapa = v; src.etapa = x[1]; break; } }
+  for (const [re, v] of [[/ (ativos?) /, 'AT'], [/ (suspensos?) /, 'SU'], [/ (cancelados?) /, 'CA'], [/ (pendentes?) /, 'PE']]) { const x = t.match(re); if (x && !(v === 'PE' && f.etapa === ET[2])) { f.status = v; src.status = x[1]; break; } }
+  if ((m = t.match(/ (sem sobreposicao|sem alerta de sobreposicao) /))) { f.sob = 'N'; src.sob = m[1]; } else if ((m = t.match(/ (sobreposicao|terra indigena|unidade de conservacao|ti|uc) /))) { f.sob = 'S'; src.sob = m[1]; }
+  if ((m = t.match(/ (credito verde|elegiveis?) /))) { f.cluster = CK[0]; src.cluster = m[1]; } else if ((m = t.match(/ (passivo prioritario|recomposicao prioritaria) /))) { f.cluster = CK[1]; src.cluster = m[1]; }
+  return { f, src };
+};
+
+const esgOf = (p) => {
+  if (p.cluster_perfil === CK[0]) return { ok: true, motivos: ['Cadastro ativo (AT)', 'Sem sobreposição com Terra Indígena ou Unidade de Conservação', 'Sem passivo de recomposição (0 ha)'] };
+  const mot = [];
+  if (p.status_cadastro !== 'AT') mot.push('Status cadastral ' + p.status_cadastro + ' (' + SL[p.status_cadastro] + ') — exige AT');
+  if (p.sobreposicao_ti_uc) mot.push('Sobreposição com Terra Indígena ou Unidade de Conservação identificada');
+  if (p.area_recomposicao_ha > 0) mot.push('Passivo de recomposição de ' + nf(p.area_recomposicao_ha, 1) + ' ha');
+  return { ok: false, motivos: mot };
+};
+const esgBody = (p) => { const e = esgOf(p); return { codigo_car: p.cod_imovel, elegivel_credito_verde: e.ok, motivos: e.motivos, status_cadastro: p.status_cadastro, sobreposicao_ti_uc: p.sobreposicao_ti_uc, area_recomposicao_ha: p.area_recomposicao_ha, etapa_ciclo_vida: p.etapa_ciclo_vida, cluster_perfil: p.cluster_perfil, verificado_em: new Date().toISOString(), base: 'demonstrativa-sintetica-v1', dados_pessoais: 'nenhum (LGPD)' }; };
+
+/* ============ Estado & rotas ============ */
+const ROUTES = [['explorer', 'Explorador & Mapa', '/'], ['assistente', 'Assistente', '/assistente'], ['clusters', 'Clusters', '/clusters'], ['gestao', 'Gestão SICAR', '/gestao-sicar'], ['api', 'API & Crédito Verde', '/api-docs'], ['conhecimento', 'Conhecimento', '/conhecimento']];
+const modFromHash = () => { const h = (location.hash || '#/').slice(1) || '/'; const r = ROUTES.find((x) => x[2] === h); return r ? r[0] : 'explorer'; };
+let hc = false; try { hc = localStorage.getItem('axis-hc') === '1'; } catch (e) {}
+const S = { mod: modFromHash(), hc, f: blank(), page: 0, sel: '', toast: '', copied: '', aq: '', af: null, asrc: {}, asked: false, cb: '', cu: '', sc: CK[1], gu: '', gb: '', gm: '', ge: '', esgIn: '', esg: null, cache: {}, gp: { uf: 'PA', status: '', mfMax: '', d30: true, rmin: '', limit: '5' }, gres: null, ep: 0, st: 'curl', dq: '', gt: 'pesq' };
+let raf = 0, tmr = 0, lastKey = '', prevSel = '';
+const render = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+const set = (patch, later) => { Object.assign(S, patch); clearTimeout(tmr); if (later) tmr = setTimeout(render, 140); else render(); };
+const top = () => window.scrollTo({ top: 0 });
+
+/* ============ Ações ============ */
+const dl = (name, txt, mime, n) => {
+  let ok = true; const b = new Blob([txt], { type: mime });
+  try { const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); } catch (e) { ok = false; }
+  set({ toast: ok ? 'Arquivo ' + name + ' gerado: ' + nf(n) + ' imóvel(is), ' + fb(b.size) + '.' : 'O navegador bloqueou o download (' + name + ').' });
+};
+const exportList = (list, fmt, tag) => {
+  if (!list.length) return set({ toast: 'Recorte vazio: nada para exportar.' });
+  const dt = new Date().toISOString().slice(0, 10);
+  tag = String(tag).replace(/[^A-Za-z0-9_-]/g, '');
+  if (fmt === 'csv') return dl('car-aberto_' + tag + '_' + dt + '.csv', '﻿' + COLS.join(',') + '\n' + list.map(csvRow).join('\n'), 'text/csv;charset=utf-8', list.length);
+  dl('car-aberto_' + tag + '_' + dt + '.geojson', JSON.stringify({ type: 'FeatureCollection', name: 'car-aberto_' + tag, metadata: { fonte: 'AXIS CAR Aberto — base demonstrativa sintética no padrão SICAR', lgpd: 'sem dados pessoais', crs: 'EPSG:4326', gerado_em: new Date().toISOString(), total: list.length }, features: list.map(feat) }), 'application/geo+json', list.length);
+};
+const copy = (txt, key) => { const done = (k) => set({ copied: k }); try { navigator.clipboard.writeText(txt).then(() => done(key), () => done('erro')); } catch (e) { done('erro'); } };
+const runEsg = (code) => {
+  const c = String(code || '').trim().toUpperCase(), t0 = performance.now(), p = D.byCod.get(c);
+  const body = p ? esgBody(p) : { erro: 'imovel_nao_encontrado', mensagem: 'Código CAR não localizado na base demonstrativa.', codigo_car: c };
+  const json = JSON.stringify(body, null, 2), t1 = performance.now(); const { verificado_em, ...stable } = body;
+  set({ esgIn: c, esg: { found: !!p, ms: t1 - t0, json, bytes: json.length, etag: 'W/"' + fnv(JSON.stringify(stable)) + '"', hit: !!S.cache[c], elig: p ? body.elegivel_credito_verde : false, motivos: p ? body.motivos : ['Verifique o código: formato UF-IBGE-HASH32'] }, cache: { ...S.cache, [c]: 1 } });
+};
+const runG = () => {
+  const g = S.gp, t0 = performance.now(), f = { ...blank(), uf: g.uf, status: g.status, d30: !!g.d30, mfMax: parseFloat(g.mfMax) || 0, recMin: parseFloat(g.rmin) || 0 };
+  const lim = parseInt(g.limit, 10) || 5, list = query(f), b = bw(list, g.uf);
+  const json = JSON.stringify({ meta: { total: list.length, limit: lim, next_cursor: list.length > lim ? btoa('{"offset":' + lim + '}') : null }, data: list.slice(0, lim).map((p) => ({ ...pub(p), geometria_url: '/api/v1/imoveis/' + p.cod_imovel })) }, null, 2);
+  const t1 = performance.now(), u = api(f);
+  set({ gres: { url: 'GET ' + u + (u.includes('?') ? '&' : '?') + 'limit=' + lim, json, bytes: fb(json.length), saved: fb(b.avB - json.length), total: nf(list.length), ms: nf(t1 - t0, 2) } });
+};
+const openEx = (f) => { S.f = { ...blank(), ...f }; S.page = 0; if (S.mod === 'explorer') render(); else location.hash = '#/'; top(); };
+const clList = (k) => D.all.filter((p) => (!S.cb || p.bioma === S.cb) && (!S.cu || p.uf === S.cu) && p.cluster_perfil === k);
+const ctxList = (c) => c === 'ex' ? query(S.f) : c === 'as' ? query(S.af) : c === 'sel' ? [D.byCod.get(S.sel)].filter(Boolean) : clList(c.slice(3));
+const ask = (q) => { const r = parse(q); set({ aq: q, af: r.f, asrc: r.src, asked: true }); };
+const SUG = ['Imóveis analisados nos últimos 30 dias no Pará com área a recompor acima de 10 hectares', 'Pequenas propriedades de até 4 módulos fiscais pendentes de retificação na Bahia', 'Imóveis ativos prontos para crédito verde no Paraná sem sobreposição', 'Cadastros com alerta de sobreposição em Unidade de Conservação no Mato Grosso'];
+
+const A = {
+  hc: () => { set({ hc: !S.hc }); try { localStorage.setItem('axis-hc', S.hc ? '1' : '0'); } catch (e) {} },
+  toast: () => set({ toast: '' }),
+  sel: (v) => set({ sel: v }), close: () => set({ sel: '' }),
+  clear: () => set({ f: blank(), page: 0 }),
+  d30: () => set({ f: { ...S.f, d30: !S.f.d30 }, page: 0 }),
+  rec: () => set({ f: { ...S.f, rec: !S.f.rec, recMin: S.f.rec ? 0 : S.f.recMin }, page: 0 }),
+  uf: (v) => set({ f: { ...S.f, uf: S.f.uf === v ? '' : v, mun: '' }, page: 0 }),
+  page: (v) => set({ page: Math.max(0, S.page + (v === 'next' ? 1 : -1)) }),
+  rmf: (v) => set({ f: unset(S.f, v), page: 0 }), rma: (v) => set({ af: unset(S.af, v) }),
+  sug: (v) => ask(SUG[+v]), mapas: () => openEx(S.af),
+  exp: (v, el) => exportList(ctxList(el.dataset.c), v, el.dataset.c === 'sel' ? S.sel : el.dataset.c === 'ex' ? (S.f.uf || 'BR') : el.dataset.c.replace(':', '-').toLowerCase()),
+  sc: (v) => set({ sc: v }), clopen: (v) => openEx({ cluster: v, bioma: S.cb, uf: S.cu }),
+  ge: (v) => set({ ge: S.ge === v ? '' : v }), geopen: () => openEx({ uf: S.gu, bioma: S.gb, mf: S.gm, etapa: S.ge }),
+  ep: (v) => set({ ep: +v }), esgok: () => runEsg(D.exOk.cod_imovel), esgbad: () => runEsg(D.exBad.cod_imovel), esg: () => runEsg(S.esgIn || D.exOk.cod_imovel),
+  esgsel: () => { const c = S.sel; S.sel = ''; if (S.mod !== 'api') location.hash = '#/api-docs'; runEsg(c); top(); },
+  grun: runG, gpd30: () => set({ gp: { ...S.gp, d30: !S.gp.d30 } }),
+  st: (v) => set({ st: v, copied: '' }), gt: (v) => set({ gt: v }),
+  copy: (v) => copy(v === 'aurl' ? BASE + api(S.af) : snippets()[S.st], v)
+};
+const model = (path, v) => {
+  const [a, b] = path.split('.');
+  if (a === 'f') { const f = { ...S.f, [b]: v }; if (b === 'uf') f.mun = ''; return set({ f, page: 0 }, b === 'q'); }
+  if (a === 'gp') { S.gp = { ...S.gp, [b]: v }; return; }
+  if (a === 'aq' || a === 'esgIn') { S[a] = v; return; }
+  set({ [a]: v }, a === 'dq');
+};
+
+/* ============ Componentes de UI ============ */
+const O = (arr, cur) => arr.map((o) => { const [v, l] = Array.isArray(o) ? o : [o, o]; return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('');
+const UFO = (all) => [['', all], ...UF.map((u) => [u[0], u[0] + ' — ' + u[1]])];
+const MFO = [['', 'Todos'], ['P', 'Pequena propriedade ≤ 4 MF'], ['M', 'Média: 4 a 15 MF'], ['G', 'Grande: > 15 MF']];
+const fld = (id, label, ctl) => '<div class="fld"><label class="lbl" for="' + id + '">' + label + '</label>' + ctl + '</div>';
+const sel = (id, m, opts) => '<select id="' + id + '" data-m="' + m + '">' + opts + '</select>';
+const btn = (a, v, label, extra = '') => '<button type="button" data-a="' + a + '"' + (v != null ? ' data-v="' + esc(v) + '"' : '') + ' ' + extra + '>' + label + '</button>';
+const exBtns = (c, pri) => btn('exp', 'csv', 'Baixar CSV' + (c === 'ex' ? ' (recorte atual)' : ''), 'data-c="' + c + '"' + (pri ? ' class="bp"' : '')) + btn('exp', 'geojson', 'Baixar GeoJSON' + (c === 'ex' ? ' (recorte atual)' : ''), 'data-c="' + c + '"' + (pri ? ' class="bp"' : ''));
+const tile = (k, v, s, cls = '') => '<div class="tile ' + cls + '"><div class="k">' + k + '</div><b>' + v + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</div>';
+const head = (n, route, id, title, lead) => '<div><div class="crumb">Módulo ' + n + ' · ' + route + '</div><h1 id="' + id + '">' + title + '</h1><p class="lead">' + lead + '</p></div>';
+const pre = (txt, mh) => '<pre class="code"' + (mh ? ' style="max-height:' + mh + 'px"' : '') + '>' + esc(txt) + '</pre>';
+const clCell = (p) => '<span class="cl"><i class="dot" style="background:' + CL[p.cluster_perfil].c + '"></i>' + CL[p.cluster_perfil].n + '</span>';
+const rowBtn = (p, g, cells) => '<button type="button" class="tr ' + g + '" data-a="sel" data-v="' + p.cod_imovel + '" aria-label="Abrir dossiê do imóvel ' + p.cod_imovel + ', ' + esc(p.municipio) + ' ' + p.uf + '"><span class="cod" title="' + p.cod_imovel + '">' + short(p.cod_imovel) + '</span>' + cells + '</button>';
+const legendHtml = (list) => '<div class="legend">' + CK.map((k) => '<span class="cl"><i class="dot lg" style="background:' + CL[k].c + '"></i>' + CL[k].n + (list ? ' <strong>(' + nf(list.filter((p) => p.cluster_perfil === k).length) + ')</strong>' : '') + '</span>').join('') + '</div>';
+const ico = {
+  logo: '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="var(--pri)"/><path d="M11 29L20 10L29 29M14.6 21.5H25.4" fill="none" stroke="var(--on)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  shield: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M9 1.5L15.5 4V8.5C15.5 12.5 12.6 15.4 9 16.5C5.4 15.4 2.5 12.5 2.5 8.5V4ZM6 9L8.2 11.2L12.2 7" fill="none" stroke="var(--pri)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+  hc: '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5A6.5 6.5 0 0 1 8 14.5Z" fill="currentColor"/></svg>',
+  warn: '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" style="flex:none"><path d="M14 3L26 24H2ZM14 11V17M14 20.5V21" fill="none" stroke="var(--bad)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>'
+};
+
+/* ---------- Módulo 1: Explorador ---------- */
+const vEx = () => {
+  const f = S.f, list = query(f), b = bw(list, f.uf), muns = f.uf ? D.muns.filter((m) => m.uf === f.uf) : [];
+  let x0 = 10, x1 = 415, y0 = 6, y1 = 400; const zoomed = list.length > 0 && list.length < D.all.length;
+  if (zoomed) { x0 = y0 = 1e9; x1 = y1 = -1e9; for (const p of list) { x0 = Math.min(x0, p._x); x1 = Math.max(x1, p._x); y0 = Math.min(y0, p._y); y1 = Math.max(y1, p._y); } const px = Math.max(8, (x1 - x0) * 0.08), py = Math.max(8, (y1 - y0) * 0.08); x0 -= px; x1 += px; y0 -= py; y1 += py; }
+  let w = x1 - x0, h = y1 - y0;
+  if (w / h < 4 / 3) { const nw = h * 4 / 3; x0 -= (nw - w) / 2; w = nw; } else { const nh = w * 0.75; y0 -= (nh - h) / 2; h = nh; }
+  const pos = (x, y) => 'left:' + ((x - x0) / w * 100).toFixed(2) + '%;top:' + ((y - y0) / h * 100).toFixed(2) + '%;';
+  let mk = ''; for (const p of list) mk += '<button type="button" class="mk" tabindex="-1" data-a="sel" data-v="' + p.cod_imovel + '" title="' + p.cod_imovel + ' · ' + p.municipio + '/' + p.uf + '" style="' + pos(p._x, p._y) + 'width:max(11px,' + (p._w / w * 100).toFixed(2) + '%);background:' + CL[p.cluster_perfil].c + ';clip-path:polygon(' + p._clip + ')"></button>';
+  const sp = S.sel && D.byCod.get(S.sel), ring = sp && sp._x > x0 && sp._x < x0 + w && sp._y > y0 && sp._y < y0 + h ? '<div class="ring" style="' + pos(sp._x, sp._y) + '"></div>' : '';
+  const labels = UF.map((u) => { const lx = (u[5] + 75) * 10, ly = (6 - u[6]) * 10; return lx > x0 + w * 0.03 && lx < x0 + w * 0.97 && ly > y0 + h * 0.04 && ly < y0 + h * 0.96 ? '<button type="button" class="ufl' + (f.uf === u[0] ? ' on' : '') + '" data-a="uf" data-v="' + u[0] + '" aria-label="Filtrar estado ' + u[1] + '" style="' + pos(lx, ly) + '">' + u[0] + '</button>' : ''; }).join('');
+  const pages = Math.max(1, Math.ceil(list.length / 10)), pg = Math.min(S.page, pages - 1); S.page = pg;
+  const ext = chips(f).filter((c) => ['etapa', 'sob', 'mfMax', 'cluster'].includes(c.key) && c.key !== 'cluster' || (c.key === 'rec' && f.recMin));
+  return '<section class="col" aria-labelledby="h1">' + head(1, '/', 'h1', 'Explorador granular — filtre antes de baixar', 'Recorte por território, situação cadastral e passivo ambiental, veja os imóveis no mapa e extraia só o que precisa. O medidor mostra, a cada filtro, o tráfego que deixa de pesar nos servidores do SICAR.') +
+    '<div class="rowf"><form class="card" role="search" aria-label="Filtros pré-download" style="flex:1 1 250px;max-width:100%">' +
+    '<b style="font-size:16px">Filtros pré-download</b>' +
+    fld('f-q', 'Código CAR ou município', '<input id="f-q" type="search" data-m="f.q" value="' + esc(f.q) + '" placeholder="Ex.: PA-1506807, Sorriso" autocomplete="off">') +
+    fld('f-uf', 'UF (Estado)', sel('f-uf', 'f.uf', O(UFO('Todas — visão nacional'), f.uf))) +
+    fld('f-mun', 'Município', f.uf ? sel('f-mun', 'f.mun', O([['', 'Todos os municípios'], ...muns.map((m) => m.nome)], f.mun)) : '<select id="f-mun" disabled><option>Escolha uma UF primeiro</option></select>') +
+    fld('f-bi', 'Bioma', sel('f-bi', 'f.bioma', O([['', 'Todos os biomas'], ...BIOMAS], f.bioma))) +
+    fld('f-ba', 'Bacia hidrográfica', sel('f-ba', 'f.bacia', O([['', 'Todas as bacias'], ...BACIAS], f.bacia))) +
+    fld('f-st', 'Status cadastral', sel('f-st', 'f.status', O([['', 'Todos'], ...Object.entries(SL).map(([k, v]) => [k, k + ' — ' + v])], f.status))) +
+    fld('f-mf', 'Módulos fiscais', sel('f-mf', 'f.mf', O(MFO, f.mf))) +
+    fld('f-cl', 'Cluster de perfil', sel('f-cl', 'f.cluster', O([['', 'Todos os clusters'], ...CK.map((k) => [k, CL[k].n])], f.cluster))) +
+    '<fieldset style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0;display:flex;flex-direction:column;gap:6px"><legend class="lbl" style="padding:0 4px">Filtros rápidos</legend>' +
+    '<label class="chk"><input type="checkbox" id="f-d30" data-a="d30"' + (f.d30 ? ' checked' : '') + '>Analisados nos últimos 30 dias</label>' +
+    '<label class="chk"><input type="checkbox" id="f-rec" data-a="rec"' + (f.rec ? ' checked' : '') + '>Apenas com área a recompor (&gt; 0 ha)</label></fieldset>' +
+    (ext.length ? '<div class="fld"><span class="lbl">Filtros vindos de outros módulos</span><div class="btns" style="gap:6px">' + ext.map((c) => '<button type="button" class="chip" data-a="rmf" data-v="' + c.key + '" aria-label="Remover filtro ' + esc(c.l) + '">' + esc(c.l) + ' ✕</button>').join('') + '</div></div>' : '') +
+    btn('clear', null, 'Limpar filtros') + '</form>' +
+    '<div class="col" style="flex:999 1 440px;min-width:0;gap:16px">' +
+    '<section class="card" aria-label="Medidor de Alívio do SICAR"><div class="hd"><b style="font-size:16px">Medidor de Alívio do SICAR</b><span class="xs mut">Atualiza a cada filtro · bytes reais do GeoJSON gerado</span></div>' +
+    '<div class="tiles t4" aria-live="polite">' + tile('Imóveis no recorte', b.n, 'de ' + b.total + ' imóveis na base') + tile('Extração granular', b.ext, 'GeoJSON · CSV: ' + b.csv) + tile('Download integral evitado', b.avoided, b.baseLbl) + tile('Banda economizada', b.pct + '%', 'de tráfego poupado nos servidores do SICAR', 'p') + '</div>' +
+    '<div class="xs mut">Estimativa do download integral: pacote shapefile completo do SICAR ≈ 11,8 KB por imóvel × total de imóveis cadastrados na UF ou no país.</div></section>' +
+    '<section class="card" aria-label="Mapa do recorte"><div class="hd"><b style="font-size:16px">Mapa interativo</b><span class="xs mut">' + (zoomed ? 'Zoom automático no recorte (' + nf(list.length) + ' polígonos)' : list.length ? 'Visão nacional · 12 UFs · 6 biomas' : 'Recorte vazio') + ' · clique num polígono para abrir o dossiê</span></div>' +
+    '<div class="map"><svg viewBox="' + [x0, y0, w, h].map((v) => v.toFixed(2)).join(' ') + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + D.path + '" fill="var(--card)" stroke="var(--mut)" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>' + mk + ring + labels +
+    (list.length ? '' : '<div class="empty">Nenhum imóvel atende a esta combinação de filtros. Ajuste ou limpe os filtros.</div>') + '</div>' + legendHtml(list) + '</section></div></div>' +
+    '<section class="card" aria-labelledby="h-tab"><div class="hd"><h2 id="h-tab">Imóveis do recorte <span class="mut" style="font-weight:400">· sincronizado com o mapa</span></h2><div class="btns">' + exBtns('ex', true) + '</div></div>' +
+    '<div class="rt" style="--mw:760px"><div><div class="tr th g8" aria-hidden="true"><span>Código CAR</span><span>Município / UF</span><span>Bioma</span><span>Área (ha)</span><span>MF</span><span>Status</span><span>A recompor (ha)</span><span>Cluster</span></div>' +
+    list.slice(pg * 10, pg * 10 + 10).map((p) => rowBtn(p, 'g8', '<span>' + p.municipio + ' / ' + p.uf + '</span><span>' + p.bioma + '</span><span>' + nf(p.area_total_ha, 1) + '</span><span>' + nf(p.modulos_fiscais, 2) + '</span><span>' + p.status_cadastro + ' · ' + SL[p.status_cadastro] + '</span><span>' + nf(p.area_recomposicao_ha, 1) + '</span>' + clCell(p))).join('') + '</div></div>' +
+    '<div class="hd sm"><span class="mut">Página ' + (pg + 1) + ' de ' + nf(pages) + ' · ' + nf(list.length) + ' imóveis</span><div class="btns">' + btn('page', 'prev', '← Anterior', pg <= 0 ? 'disabled' : '') + btn('page', 'next', 'Próxima →', pg >= pages - 1 ? 'disabled' : '') + '</div></div></section></section>';
+};
+
+/* ---------- Módulo 2: Assistente ---------- */
+const vAs = () => {
+  let out = '<section class="col" aria-labelledby="h2m">' + head(2, '/assistente', 'h2m', 'Assistente de consulta em linguagem natural — auditável', 'Pergunte em português simples. Um motor de regras determinístico converte cada termo reconhecido em um filtro visível e na chamada exata da API — sem caixa-preta e sem alucinação.') +
+    '<form class="card" data-a="ask"><label for="aq" style="font-weight:700">Sua pergunta</label><div class="btns"><input id="aq" type="text" data-m="aq" value="' + esc(S.aq) + '" placeholder="Ex.: imóveis suspensos no Cerrado com área a recompor" style="flex:999 1 320px" autocomplete="off"><button type="submit" class="bp" style="flex:1 0 auto">Consultar</button></div>' +
+    '<div class="lbl">Sugestões para demonstração</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px">' + SUG.map((t, i) => '<button type="button" data-a="sug" data-v="' + i + '" style="text-align:left;background:var(--soft)">' + t + '</button>').join('') + '</div></form>';
+  if (S.asked && S.af) {
+    const af = S.af, al = query(af), cs = chips(af, S.asrc), b = bw(al, af.uf);
+    if (!cs.length) out += '<div class="card bad" role="status">Nenhum termo reconhecido. Tente mencionar um estado, bioma, prazo (“últimos 30 dias”), área a recompor, tamanho (“pequenas propriedades”), status, etapa (“retificação”, “PRA”) ou “crédito verde”.</div>';
+    else out += '<section class="card pri" aria-label="Como o sistema interpretou"><div class="hd"><b style="font-size:16px">Bloco de transparência — como o sistema interpretou</b><span class="pill" style="background:var(--soft)">Motor determinístico por regras · sem modelo generativo</span></div>' +
+      '<div class="fld"><span class="lbl">Filtros estruturados aplicados (clique para remover)</span><div class="btns">' + cs.map((c) => '<button type="button" class="chip" data-a="rma" data-v="' + c.key + '" aria-label="Remover filtro ' + esc(c.l) + '"><strong>' + esc(c.l) + '</strong> <span class="mut" style="font-weight:400">' + esc(c.s) + '</span> ✕</button>').join('') + '</div></div>' +
+      '<div class="fld"><span class="lbl">Chamada REST equivalente</span><div class="btns" style="align-items:stretch"><code class="code" style="flex:999 1 320px;padding:10px 12px;border-radius:8px;word-break:break-all;font-size:13px">GET ' + esc(api(af)) + '</code>' + btn('copy', 'aurl', S.copied === 'aurl' ? 'Copiado ✓' : S.copied === 'erro' ? 'Cópia bloqueada' : 'Copiar URL') + '</div></div>' +
+      '<div class="tiles">' + tile('Imóveis encontrados', nf(al.length)) + tile('Área total somada', nf(sum(al, 'area_total_ha'), 1) + ' ha', 'a recompor: ' + nf(sum(al, 'area_recomposicao_ha'), 1) + ' ha') + tile('Banda economizada', b.pct + '%', b.ext + ' em vez de ' + b.avoided) + '</div></section>' +
+      '<section class="card" aria-label="Resultados"><div class="hd"><h2>Imóveis retornados</h2><div class="btns">' + btn('mapas', null, 'Abrir este recorte no Mapa', 'class="bp"') + exBtns('as') + '</div></div>' +
+      (al.length ? '' : '<div class="mut">Nenhum imóvel atende a todos os filtros. Remova uma etiqueta acima para ampliar o recorte.</div>') +
+      '<div class="rt"><div>' + al.slice(0, 12).map((p) => rowBtn(p, 'g5', '<span>' + p.municipio + ' / ' + p.uf + '</span><span>' + p.status_cadastro + ' · ' + SL[p.status_cadastro] + '</span><span>' + nf(p.area_recomposicao_ha, 1) + ' ha</span>' + clCell(p))).join('') + '</div></div>' +
+      (al.length > 12 ? '<div class="sm mut">Mostrando 12 de ' + nf(al.length) + ' — abra no mapa ou exporte para ver todos.</div>' : '') + '</section>';
+  }
+  return out + '</section>';
+};
+
+/* ---------- Módulo 3: Clusters ---------- */
+const vCl = () => {
+  const cbase = D.all.filter((p) => (!S.cb || p.bioma === S.cb) && (!S.cu || p.uf === S.cu)), tot = cbase.length || 1;
+  const dist = (name, ps, wide) => { const n = ps.length; if (!n) return ''; const cs = CK.map((k) => ps.filter((p) => p.cluster_perfil === k).length); return '<div class="dist' + (wide ? ' wide' : '') + '"><span>' + name + '</span><div class="bar" role="img" aria-label="' + esc(name + ': ' + CK.map((k, i) => CL[k].n + ' ' + cs[i]).join(', ')) + '">' + CK.map((k, i) => '<i title="' + CL[k].n + ': ' + cs[i] + ' (' + nf(cs[i] / n * 100, 1) + '%)" style="width:' + (cs[i] / n * 100).toFixed(2) + '%;background:' + CL[k].c + '"></i>').join('') + '</div><span class="mut" style="text-align:right">' + nf(n) + '</span></div>'; };
+  const scl = cbase.filter((p) => p.cluster_perfil === S.sc);
+  return '<section class="col" aria-labelledby="h3m">' + head(3, '/clusters', 'h3m', 'Classificação e clusterização explicável', 'Quatro perfis automáticos, cada um com a regra aberta que o define. As regras são avaliadas em ordem — Alerta, Crédito Verde, Pequena Propriedade, Passivo — e todo imóvel cai em exatamente um grupo.') +
+    '<div class="card" style="flex-direction:row;flex-wrap:wrap;align-items:flex-end"><div style="flex:1 1 200px">' + fld('c-bi', 'Bioma', sel('c-bi', 'cb', O([['', 'Todos os biomas'], ...BIOMAS], S.cb))) + '</div><div style="flex:1 1 200px">' + fld('c-uf', 'UF', sel('c-uf', 'cu', O(UFO('Todas — nacional'), S.cu))) + '</div><div class="sm mut" style="flex:2 1 260px;padding-bottom:10px">Base do recorte: <strong style="color:var(--ink)">' + nf(cbase.length) + ' imóveis</strong></div></div>' +
+    '<div class="ccards">' + CK.map((k) => { const ps = cbase.filter((p) => p.cluster_perfil === k); return '<article class="cc"><i style="background:' + CL[k].c + '"></i><div><h2>' + CL[k].n + '</h2><div class="nums"><div><b class="big">' + nf(ps.length) + '</b><span class="xs mut">' + nf(ps.length / tot * 100, 1) + '% da base</span></div><div><b>' + nf(sum(ps, 'area_total_ha')) + ' ha</b><span class="xs mut">área total</span></div><div><b>' + nf(sum(ps, 'area_recomposicao_ha')) + ' ha</b><span class="xs mut">a recompor</span></div></div>' +
+      '<div class="rule"><span class="cap">REGRA EXPLÍCITA · SEM CAIXA-PRETA</span><code>' + esc(CL[k].rule) + '</code><span class="xs mut">' + CL[k].basis + '</span></div>' +
+      '<div class="btns">' + btn('sc', k, 'Ver imóveis', 'aria-pressed="' + (S.sc === k) + '"') + btn('clopen', k, 'Abrir no mapa') + btn('exp', 'csv', 'CSV', 'data-c="cl:' + k + '"') + btn('exp', 'geojson', 'GeoJSON', 'data-c="cl:' + k + '"') + '</div></div></article>'; }).join('') + '</div>' +
+    '<section class="card" aria-labelledby="h-dist" style="gap:16px"><h2 id="h-dist">Distribuição dos clusters por bioma e por UF</h2>' + legendHtml() + '<div class="rowf" style="gap:28px"><div class="col" style="flex:1 1 380px;min-width:0;gap:8px"><b class="sm">Por bioma</b>' + BIOMAS.map((b) => dist(b, cbase.filter((p) => p.bioma === b))).join('') + '</div><div class="col" style="flex:1 1 380px;min-width:0;gap:8px"><b class="sm">Por UF</b>' + UF.map((u) => dist(u[0] + ' — ' + u[1], cbase.filter((p) => p.uf === u[0]), true)).join('') + '</div></div></section>' +
+    '<section class="card" aria-labelledby="h-scl"><div class="hd"><h2 id="h-scl">Imóveis do perfil: ' + CL[S.sc].n + ' <span class="mut" style="font-weight:400">(' + nf(scl.length) + ')</span></h2><div class="btns">' + btn('clopen', S.sc, 'Abrir no Explorador', 'class="bp"') + exBtns('cl:' + S.sc) + '</div></div>' +
+    '<div class="rt"><div>' + scl.slice(0, 10).map((p) => rowBtn(p, 'g6', '<span>' + p.municipio + ' / ' + p.uf + '</span><span>' + p.bioma + '</span><span>' + nf(p.modulos_fiscais, 2) + ' MF</span><span>' + p.status_cadastro + ' · ' + SL[p.status_cadastro] + '</span><span>' + nf(p.area_recomposicao_ha, 1) + ' ha</span>')).join('') + '</div></div>' +
+    (scl.length > 10 ? '<div class="sm mut">Mostrando 10 de ' + nf(scl.length) + '. Abra no Explorador para ver todos no mapa.</div>' : '') + '</section></section>';
+};
+
+/* ---------- Módulo 4: Gestão ---------- */
+const vGe = () => {
+  const gl = D.all.filter((p) => (!S.gu || p.uf === S.gu) && (!S.gb || p.bioma === S.gb) && mfOk(p, S.gm));
+  const cnt = [0, 0, 0, 0, 0, 0], sm = [0, 0, 0, 0, 0, 0]; for (const p of gl) { cnt[p._e]++; sm[p._e] += p.dias_na_etapa; }
+  const tot = gl.length || 1, ufs = S.gu ? [S.gu] : UF.map((u) => u[0]);
+  const taxa = ET.map((_, e) => ufs.reduce((a, u) => a + D.evx[u][e][11].taxa_resolucao_pct, 0) / ufs.length), avg = cnt.map((c, i) => (c ? sm[i] / c : 0));
+  let gi = 0, gs = -1; for (let i = 0; i < 4; i++) if (cnt[i] * avg[i] > gs) { gs = cnt[i] * avg[i]; gi = i; }
+  const RECS = ['Recomendação: ampliar a triagem de entrada e a capacidade de análise inicial dos cadastros.', 'Recomendação: revisar regras e filas de processamento da análise automatizada.', 'Recomendação: priorizar mutirões de retificação e notificação ativa, com foco nas pequenas propriedades ≤ 4 MF.', 'Recomendação: direcionar apoio técnico federal às OEMAs com maior fila de validação.'];
+  const scope = (S.gu ? D.ufm[S.gu].nome.toUpperCase() : 'NACIONAL') + (S.gb ? ' · ' + S.gb.toUpperCase() : '') + (S.gm ? ' · ' + { P: '≤ 4 MF', M: '4–15 MF', G: '> 15 MF' }[S.gm] : '');
+  const mx = Math.max(1, ...cnt);
+  const mon = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'].map((m, i) => { const a0 = Date.UTC(2026, i, 1), a1 = i === 11 ? TODAY + DAY : Date.UTC(2026, i + 1, 1); let a = 0, c = 0, r = 0; for (const p of gl) { if (p._ult && p._ult >= a0 && p._ult < a1) { a++; if (p._e >= 4) c++; } if (p._ins < a1 && !(p._e >= 4 && p._ult && p._ult < a1)) r++; } return { m, a, c, r }; });
+  const ma = Math.max(1, ...mon.map((x) => x.a)), mr = Math.max(1, ...mon.map((x) => x.r));
+  const rk = UF.map((u) => { const ps = D.all.filter((p) => p.uf === u[0] && p._e <= 3 && (!S.gb || p.bioma === S.gb) && mfOk(p, S.gm)); return { uf: u[0], d: ps.length ? sum(ps, 'dias_na_etapa') / ps.length : 0, tx: [0, 1, 2, 3].reduce((a, e) => a + D.evx[u[0]][e][11].taxa_resolucao_pct, 0) / 4, rep: ps.length }; }).sort((a, b) => b.d - a.d);
+  const rmx = Math.max(1, ...rk.map((x) => x.d));
+  const gel = S.ge ? gl.filter((p) => p.etapa_ciclo_vida === S.ge).sort((a, b) => b.dias_na_etapa - a.dias_na_etapa) : [];
+  return '<section class="col" aria-labelledby="h4m">' + head(4, '/gestao-sicar', 'h4m', 'Painel gerencial do ciclo de vida do CAR', 'Para MGI, SFB e OEMAs: onde os cadastros ficam represados, por quanto tempo e em quais estados. Todos os números se recalculam a cada filtro.') +
+    '<div class="card" style="flex-direction:row;flex-wrap:wrap"><div style="flex:1 1 200px">' + fld('g-uf', 'Abrangência', sel('g-uf', 'gu', O(UFO('Nacional (12 UFs do MVP)'), S.gu))) + '</div><div style="flex:1 1 200px">' + fld('g-bi', 'Bioma', sel('g-bi', 'gb', O([['', 'Todos os biomas'], ...BIOMAS], S.gb))) + '</div><div style="flex:1 1 200px">' + fld('g-mf', 'Módulos fiscais', sel('g-mf', 'gm', O(MFO, S.gm))) + '</div></div>' +
+    '<div class="card bad" role="status" style="flex-direction:row;align-items:flex-start;gap:14px">' + ico.warn + '<div class="fld"><span class="cap" style="color:var(--bad)">ALERTA AUTOMÁTICO DE GARGALO · ' + scope + '</span><b style="font-size:17px;font-weight:600">' + (gl.length ? 'Gargalo crítico identificado: a etapa “' + ELL[gi] + '” concentra ' + nf(cnt[gi] / tot * 100) + '% do estoque com permanência média de ' + nf(avg[gi]) + ' dias.' : 'Sem imóveis neste recorte.') + '</b><span class="mut">' + RECS[gi] + '</span></div></div>' +
+    '<section class="card" aria-labelledby="h-fun" style="gap:10px"><div class="hd"><h2 id="h-fun">Linha do tempo do ciclo de vida — 6 etapas</h2><span class="xs mut">Total no recorte: ' + nf(gl.length) + ' imóveis · clique numa etapa para ver os represados</span></div>' +
+    '<div class="rt" style="--mw:720px"><div style="display:flex;flex-direction:column;gap:6px"><div class="stg xs mut" aria-hidden="true" style="font-weight:600;padding-block:4px"><span></span><span>Etapa</span><span>Estoque</span><span>Imóveis</span><span>% total</span><span>Tempo médio</span><span>Avanço/mês</span></div>' +
+    ET.map((k, i) => '<button type="button" class="stg' + (i === gi ? ' g' : '') + '" data-a="ge" data-v="' + k + '" aria-pressed="' + (S.ge === k) + '" aria-label="Etapa ' + (i + 1) + ', ' + ELL[i] + ': ' + cnt[i] + ' imóveis, ' + nf(avg[i]) + ' dias em média' + (i === gi ? ', gargalo principal' : '') + '"><span class="num">' + (i + 1) + '</span><b style="font-weight:600">' + EL[i] + '</b><span class="tk"><i style="width:' + (cnt[i] / mx * 100).toFixed(1) + '%;background:' + (i === gi ? 'var(--bad)' : 'var(--pri)') + '"></i></span><span>' + nf(cnt[i]) + '</span><span>' + nf(cnt[i] / tot * 100, 1) + '%</span><span>' + nf(avg[i]) + ' dias</span><span>' + (i === 5 ? 'etapa final' : nf(taxa[i], 1) + '%') + '</span></button>').join('') + '</div></div></section>' +
+    (S.ge ? '<section class="card" aria-labelledby="h-gesel"><div class="hd"><h2 id="h-gesel">Represados em “' + EL[ET.indexOf(S.ge)] + '” <span class="mut" style="font-weight:400">· maior tempo parado primeiro</span></h2>' + btn('geopen', null, 'Abrir esta etapa no Explorador', 'class="bp"') + '</div><div class="rt" style="--mw:720px"><div>' + gel.slice(0, 10).map((p) => rowBtn(p, 'g5b', '<span>' + p.municipio + ' / ' + p.uf + '</span><span>' + nf(p.modulos_fiscais, 2) + ' MF</span><span>' + p.status_cadastro + ' · ' + SL[p.status_cadastro] + '</span><b style="font-weight:600">' + nf(p.dias_na_etapa) + ' dias na etapa</b>')).join('') + '</div></div></section>' : '') +
+    '<div class="rowf"><section class="card" aria-labelledby="h-mon" style="flex:1 1 420px"><h2 id="h-mon">Evolução mensal 2026 — Analisados x Consolidados</h2><div class="legend"><span class="cl"><i class="dot lg" style="background:var(--c3)"></i>Analisados no mês (1ª linha de valores)</span><span class="cl"><i class="dot lg" style="background:var(--c1)"></i>Consolidados no mês (2ª linha)</span></div>' +
+    '<div class="chart" style="height:150px" role="img" aria-label="' + esc('Analisados e consolidados por mês em 2026: ' + mon.map((x) => x.m + ' ' + x.a + ' e ' + x.c).join('; ')) + '">' + mon.map((x) => '<div title="' + x.m + '/2026: ' + x.a + ' analisados, ' + x.c + ' consolidados"><i style="width:42%;background:var(--c3);border-radius:2px 2px 0 0;height:' + (x.a / ma * 100).toFixed(1) + '%"></i><i style="width:42%;background:var(--c1);border-radius:2px 2px 0 0;height:' + (x.c / ma * 100).toFixed(1) + '%"></i></div>').join('') + '</div><div class="axis" aria-hidden="true">' + mon.map((x) => '<span>' + x.m + '</span>').join('') + '</div>' +
+    '<div class="axis" aria-hidden="true" style="font-weight:600;color:var(--c3)">' + mon.map((x) => '<span>' + nf(x.a) + '</span>').join('') + '</div><div class="axis" aria-hidden="true" style="font-weight:600;color:var(--c1)">' + mon.map((x) => '<span>' + nf(x.c) + '</span>').join('') + '</div>' +
+    '<b class="sm" style="margin-top:6px">Estoque represado ao fim de cada mês (etapas 1–4)</b><div class="chart" style="height:90px" role="img" aria-label="' + esc('Estoque represado ao fim do mês: ' + mon.map((x) => x.m + ' ' + x.r).join('; ')) + '">' + mon.map((x) => '<div title="' + x.m + '/2026: ' + x.r + ' represados"><i style="width:100%;background:var(--c2);border-radius:2px 2px 0 0;height:' + (x.r / mr * 100).toFixed(1) + '%"></i></div>').join('') + '</div><div class="axis" aria-hidden="true">' + mon.map((x) => '<span>' + nk(x.r) + '</span>').join('') + '</div></section>' +
+    '<section class="card" aria-labelledby="h-rk" style="flex:1 1 420px;gap:8px"><h2 id="h-rk">Comparativo entre UFs — onde priorizar apoio às OEMAs</h2><div class="rk xs mut" aria-hidden="true" style="font-weight:600"><span>UF</span><span>Tempo médio parado (etapas 1–4)</span><span>Dias</span><span>Resolução</span><span>Represados</span></div>' +
+    rk.map((x) => '<div class="rk' + (S.gu === x.uf ? ' on' : '') + '"><span class="mono" style="font-weight:600">' + x.uf + '</span><span class="tk" style="height:12px"><i style="background:var(--c2);width:' + (x.d / rmx * 100).toFixed(1) + '%"></i></span><span>' + nf(x.d) + '</span><span>' + nf(x.tx, 1) + '%</span><span>' + nf(x.rep) + '</span></div>').join('') +
+    '<div class="xs mut">Resolução = média da taxa mensal de avanço (dez/2026) nas etapas 1–4, a partir da tabela eventos_ciclo_vida.</div></section></div></section>';
+};
+
+/* ---------- Módulo 5: API ---------- */
+const EPS = [
+  { m: 'GET', p: '/api/v1/imoveis', d: 'Consulta granular com filtros combinados e paginação por cursor.', params: [['uf', 'Sigla da UF (ex.: PA)'], ['municipio', 'Nome do município'], ['bioma', 'Um dos 6 biomas'], ['bacia', 'Região hidrográfica'], ['status', 'AT, PE, SU ou CA'], ['mf_max · mf_min', 'Faixa de módulos fiscais'], ['etapa', 'Etapa do ciclo de vida'], ['analisado_30d', 'true = analisados nos últimos 30 dias'], ['recomposicao_min', 'Área a recompor acima de X ha'], ['cluster', 'Cluster de perfil'], ['bbox', 'minLng,minLat,maxLng,maxLat'], ['limit · cursor', 'Paginação (máx. 500 por página)']] },
+  { m: 'GET', p: '/api/v1/imoveis/{codigo}', d: 'Dossiê ambiental completo e geometria GeoJSON de um único imóvel.', params: [['codigo', 'Código CAR (UF-IBGE-HASH32)']] },
+  { m: 'GET', p: '/api/v1/esg/{codigo}', d: 'Verificação rápida de integridade socioambiental para crédito rural sustentável.', params: [['codigo', 'Código CAR (UF-IBGE-HASH32)']] },
+  { m: 'GET', p: '/api/v1/estatisticas/ciclo-vida', d: 'Indicadores agregados do funil e do gargalo por UF e bioma (tabela eventos_ciclo_vida).', params: [['uf', 'Sigla da UF (vazio = nacional)'], ['bioma', 'Bioma'], ['mes', 'AAAA-MM (padrão: mês corrente)']] },
+  { m: 'GET', p: '/api/v1/export', d: 'Download granular real em CSV ou GeoJSON, com cabeçalho X-Bytes-Saved.', params: [['format', 'csv | geojson'], ['(filtros)', 'Os mesmos de /api/v1/imoveis']] },
+  { m: 'POST', p: '/api/v1/nlp/query', d: 'Recebe uma pergunta em português e devolve os filtros interpretados, a URL equivalente e os resultados.', params: [['pergunta', 'Texto em linguagem natural (corpo JSON)']] }];
+const epExample = (i) => {
+  const ok = D.exOk, J = (o) => JSON.stringify(o, null, 2);
+  if (i === 0) { const f = { ...blank(), uf: 'PA', d30: true }, l = query(f); return ['GET ' + api(f) + '&limit=2', J({ meta: { total: l.length, limit: 2, next_cursor: btoa('{"offset":2}') }, data: l.slice(0, 2).map(pub) })]; }
+  if (i === 1) return ['GET /api/v1/imoveis/' + ok.cod_imovel, J(feat(ok))];
+  if (i === 2) return ['GET /api/v1/esg/' + ok.cod_imovel, J(esgBody(ok))];
+  if (i === 3) { const ps = D.all.filter((p) => p.uf === 'PA'), et = ET.map((k, e) => { const r = D.evx.PA[e][11]; return { etapa: k, estoque_atual: ps.filter((p) => p._e === e).length, quantidade_imoveis_mes: r.quantidade_imoveis, tempo_medio_dias: r.tempo_medio_dias, taxa_resolucao_pct: r.taxa_resolucao_pct }; }), g = et.slice(0, 4).reduce((a, b) => (b.estoque_atual * b.tempo_medio_dias > a.estoque_atual * a.tempo_medio_dias ? b : a)); return ['GET /api/v1/estatisticas/ciclo-vida?uf=PA&mes=2026-12', J({ uf: 'PA', mes: '2026-12', etapas: et, gargalo: { etapa: g.etapa, tempo_medio_dias: g.tempo_medio_dias } })]; }
+  if (i === 4) { const f = { ...blank(), uf: 'PA', d30: true, rec: true }, l = query(f), b = bw(l, 'PA'); return ['GET ' + api(f, '/api/v1/export') + '&format=csv', 'HTTP/1.1 200 OK\nContent-Type: text/csv; charset=utf-8\nContent-Disposition: attachment; filename="car-aberto_PA.csv"\nCache-Control: public, max-age=300, stale-while-revalidate=60\nETag: W/"' + fnv(l.map((p) => p.cod_imovel).join()) + '"\nX-Bytes-Saved: ' + Math.round(b.avB - b.gjB) + '   (' + b.avoided + ' evitados)\nX-Total-Count: ' + l.length + '\n\n' + COLS.join(',') + '\n' + l.slice(0, 3).map(csvRow).join('\n') + '\n…']; }
+  const q = SUG[1], r = parse(q), l = query(r.f);
+  return ['POST /api/v1/nlp/query\n{ "pergunta": "' + q + '" }', J({ filtros: { uf: r.f.uf, mf_max: 4, etapa: r.f.etapa }, termos_reconhecidos: r.src, url_equivalente: api(r.f), total: l.length, amostra: l.slice(0, 3).map((p) => p.cod_imovel), motor: 'regras-deterministicas-v1' })];
+};
+const snippets = () => {
+  const ci = String(S.esgIn || '').trim().toUpperCase(), code = D.byCod.has(ci) ? ci : D.exOk.cod_imovel;
+  return {
+    curl: '# Verificação ESG de um imóvel\ncurl -s "' + BASE + '/api/v1/esg/' + code + '" \\\n  -H "Accept: application/json"\n\n# Revalidação sem custo (304 Not Modified)\ncurl -s -o /dev/null -w "%{http_code}\\n" \\\n  -H \'If-None-Match: W/"<etag-recebido>"\' \\\n  "' + BASE + '/api/v1/esg/' + code + '"\n\n# Recorte granular em GeoJSON com economia de banda\ncurl -s -D - -o recorte_pa.geojson \\\n  "' + BASE + '/api/v1/export?uf=PA&analisado_30d=true&format=geojson" | grep -i x-bytes-saved',
+    python: 'import requests\nimport geopandas as gpd\n\nBASE = "' + BASE + '/api/v1"\n\n# 1) Checagem ESG no momento da concessão do crédito\nr = requests.get(f"{BASE}/esg/' + code + '", timeout=5)\nr.raise_for_status()\nesg = r.json()\nprint(esg["elegivel_credito_verde"], esg["motivos"])\n\n# 2) Recorte granular direto para GeoDataFrame\ngdf = gpd.read_file(f"{BASE}/export?uf=PA&analisado_30d=true&format=geojson")\nprint(gdf.groupby("cluster_perfil")["area_recomposicao_ha"].sum())',
+    r: 'library(httr2)\nlibrary(sf)\n\nbase <- "' + BASE + '/api/v1"\n\n# Checagem ESG\nesg <- request(paste0(base, "/esg/' + code + '")) |>\n  req_perform() |> resp_body_json()\nesg$elegivel_credito_verde\n\n# Recorte granular como objeto sf\npa <- st_read(paste0(base, "/export?uf=PA&analisado_30d=true&format=geojson"))\naggregate(area_recomposicao_ha ~ cluster_perfil, data = pa, FUN = sum)',
+    qgis: 'QGIS 3.x — carregar o recorte direto da API (sem baixar a base estadual)\n\n1. Menu Camada › Adicionar camada › Adicionar camada vetorial\n2. Tipo de fonte: Protocolo HTTP(S), nuvem etc.\n3. Tipo: GeoJSON · URI:\n   ' + BASE + '/api/v1/export?uf=PA&analisado_30d=true&format=geojson\n4. Clique em Adicionar. SRC: EPSG:4326 (WGS 84).\n5. Simbolize por "cluster_perfil" (Categorizado) para reproduzir o mapa do Explorador.\n\nImóvel único:\n   ' + BASE + '/api/v1/imoveis/' + code + '?format=geojson'
+  };
+};
+const vApi = () => {
+  const E0 = EPS[S.ep], [url, resp] = epExample(S.ep), g = S.esg, gp = S.gp;
+  let esgHtml = '';
+  if (g) {
+    const okv = g.found && g.elig, hd = [['Content-Type', 'application/json; charset=utf-8'], ['ETag', g.etag], ['Cache-Control', 'public, max-age=300, stale-while-revalidate=60'], ['X-Cache-Strategy', 'edge-cache; key=codigo_car; ttl=300s'], ['X-Cache', g.hit ? 'HIT (borda)' : 'MISS → origem indexada'], ['X-Response-Time', nf(g.ms, 3) + ' ms']];
+    esgHtml = '<div class="rowf" style="gap:16px"><div class="col" style="flex:1 1 300px;gap:12px"><div class="verd ' + (okv ? 'ok' : 'no') + '"><span class="cap" style="color:inherit">VEREDICTO</span><div class="v">' + (!g.found ? 'Imóvel não encontrado' : okv ? 'Elegível — Crédito Verde' : 'Restrição identificada') + '</div><ul>' + g.motivos.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul></div>' +
+      '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">' + tile('HTTP', '<span class="mono" style="font-size:14px">' + (g.found ? '200 OK' : '404') + '</span>') + tile('Latência medida', '<span class="mono" style="font-size:14px">' + nf(g.ms, 3) + ' ms</span>') + tile('Payload', '<span class="mono" style="font-size:14px">' + fb(g.bytes) + '</span>') + '</div>' +
+      '<div class="fld"><span class="lbl">Cabeçalhos de resposta</span><div class="hdrs">' + hd.map((x) => '<b>' + x[0] + ':</b><span>' + esc(x[1]) + '</span>').join('') + '</div></div></div><div style="flex:1 1 360px;min-width:0">' + pre(g.json, 420) + '</div></div>' +
+      '<div class="xs mut">Latência medida no navegador (consulta indexada na base demonstrativa). Repita o teste para ver o cache de borda responder HIT com o mesmo ETag.</div>';
+  }
+  const gr = S.gres;
+  return '<section class="col" aria-labelledby="h5m">' + head(5, '/api-docs', 'h5m', 'API pública interoperável e verificação ESG', 'REST aberta no padrão e-PING, respostas em JSON, GeoJSON (RFC 7946) e CSV, com cache HTTP na borda (ETag, Cache-Control). Base: <code>' + BASE + '</code>') +
+    '<section class="card" aria-labelledby="h-cat"><h2 id="h-cat">Catálogo dos 6 endpoints</h2><div class="rowf" style="gap:16px"><div class="col" style="flex:1 1 300px;gap:6px">' + EPS.map((e, i) => '<button type="button" data-a="ep" data-v="' + i + '" aria-pressed="' + (S.ep === i) + '" class="mono" style="display:flex;gap:10px;text-align:left;font-size:13px"><b style="min-width:42px">' + e.m + '</b><span style="word-break:break-all">' + e.p + '</span></button>').join('') + '</div>' +
+    '<div class="col" style="flex:999 1 420px;min-width:0;gap:10px"><b class="mono" style="font-size:15px;word-break:break-all">' + E0.m + ' ' + E0.p + '</b><span class="mut">' + E0.d + '</span><div style="display:grid;grid-template-columns:minmax(140px,auto) 1fr;gap:4px 14px;font-size:13px">' + E0.params.map((x) => '<code style="font-weight:600">' + x[0] + '</code><span>' + x[1] + '</span>').join('') + '</div>' +
+    '<span class="lbl">Exemplo ao vivo (gerado agora pela base)</span><code class="url" style="white-space:pre-wrap">' + esc(url) + '</code>' + pre(resp, 320) + '</div></div></section>' +
+    '<section class="card pri" aria-labelledby="h-esg" style="gap:14px"><div><h2 id="h-esg" style="font-size:18px">Simulador bancário ESG · GET /api/v1/esg/{codigo}</h2><div class="mut sm">Verificação de elegibilidade socioambiental para crédito rural sustentável, no momento da concessão.</div></div>' +
+    '<div class="btns">' + btn('esgok', null, 'Exemplo elegível (' + D.exOk.uf + ' · ' + D.exOk.municipio + ')') + btn('esgbad', null, 'Exemplo com sobreposição (' + D.exBad.uf + ' · ' + D.exBad.municipio + ')') + '</div>' +
+    '<div class="btns" style="align-items:flex-end"><div style="flex:999 1 340px">' + fld('esg-in', 'Código CAR', '<input id="esg-in" type="text" class="mono" data-m="esgIn" value="' + esc(S.esgIn) + '" placeholder="' + D.exOk.cod_imovel + '" style="font-size:13px" autocomplete="off" spellcheck="false">') + '</div>' + btn('esg', null, 'Testar Consulta ESG', 'class="bp" style="flex:1 0 auto;min-height:42px"') + '</div>' + esgHtml + '</section>' +
+    '<section class="card" aria-labelledby="h-gr"><h2 id="h-gr">Testador de consulta granular · GET /api/v1/imoveis</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end">' +
+    fld('g-puf', 'uf', sel('g-puf', 'gp.uf', O([['', '(todas)'], ...UF.map((u) => u[0])], gp.uf))) + fld('g-pst', 'status', sel('g-pst', 'gp.status', O([['', '(todos)'], 'AT', 'PE', 'SU', 'CA'], gp.status))) +
+    fld('g-pmf', 'mf_max', '<input id="g-pmf" type="number" min="0" step="0.5" data-m="gp.mfMax" value="' + esc(gp.mfMax) + '" placeholder="ex.: 4">') + fld('g-prm', 'recomposicao_min (ha)', '<input id="g-prm" type="number" min="0" data-m="gp.rmin" value="' + esc(gp.rmin) + '" placeholder="ex.: 10">') +
+    fld('g-plm', 'limit', sel('g-plm', 'gp.limit', O(['1', '5', '20', '100'], gp.limit))) + '<label class="chk" style="min-height:42px"><input type="checkbox" id="gp-d30" data-a="gpd30"' + (gp.d30 ? ' checked' : '') + '>analisado_30d</label>' + btn('grun', null, 'Executar consulta', 'class="bp" style="min-height:42px"') + '</div>' +
+    (gr ? '<code class="url">' + esc(gr.url) + '</code><div class="tiles">' + tile('Total no filtro', gr.total) + tile('Bytes transferidos', gr.bytes) + tile('X-Bytes-Saved', gr.saved) + tile('Latência medida', gr.ms + ' ms') + '</div>' + pre(gr.json, 340) : '') + '</section>' +
+    '<section class="card" aria-labelledby="h-sn"><div class="hd"><h2 id="h-sn">Snippets de integração</h2><div class="btns" role="group" aria-label="Linguagem" style="gap:6px">' + [['curl', 'curl'], ['python', 'Python'], ['r', 'R'], ['qgis', 'QGIS']].map((x) => btn('st', x[0], x[1], 'aria-pressed="' + (S.st === x[0]) + '"')).join('') + '</div></div>' + pre(snippets()[S.st]) +
+    '<div>' + btn('copy', 'snip', S.copied === 'snip' ? 'Copiado ✓' : S.copied === 'erro' ? 'Cópia bloqueada pelo navegador — selecione o texto' : 'Copiar snippet') + '</div></section></section>';
+};
+
+/* ---------- Módulo 6: Conhecimento ---------- */
+const DICT = [
+  ['cod_imovel', 'Identificação', 'Texto (43 caracteres)', 'UF-IBGE-HASH32', 'Código único do imóvel no CAR: sigla do estado, código IBGE do município e um identificador de 32 caracteres.', '—', 'Decreto nº 7.830/2012 (SICAR)', 'codigo car recibo numero'],
+  ['uf', 'Localização', 'Texto (2)', '27 siglas (MVP: 12)', 'Estado onde o imóvel está localizado.', '—', 'IBGE', 'estado'],
+  ['municipio', 'Localização', 'Texto', 'Nome oficial', 'Município onde o imóvel está localizado.', '—', 'IBGE', 'cidade'],
+  ['codigo_ibge', 'Localização', 'Inteiro (7 dígitos)', 'ex.: 1506807', 'Código oficial do município no IBGE; evita ambiguidade entre municípios de mesmo nome.', '—', 'IBGE — Divisão Territorial Brasileira', 'ibge'],
+  ['bioma', 'Localização', 'Texto (enum)', 'Amazônia, Cerrado, Mata Atlântica, Caatinga, Pampa, Pantanal', 'Bioma predominante onde o imóvel está. Define, por exemplo, o percentual de Reserva Legal exigido.', '—', 'IBGE — Mapa de Biomas; Lei nº 12.651/2012, art. 12', 'bioma'],
+  ['bacia_hidrografica', 'Localização', 'Texto (enum)', '12 regiões hidrográficas', 'Grande bacia em que o imóvel drena. Útil para recortes de recursos hídricos.', '—', 'Resolução CNRH nº 32/2003', 'bacia rio agua'],
+  ['tipo_imovel', 'Fundiário', 'Texto (enum)', 'IRU, AST, PCT', 'IRU = imóvel rural; AST = assentamento da reforma agrária; PCT = território de povos e comunidades tradicionais.', '—', 'Decreto nº 7.830/2012', 'tipo assentamento'],
+  ['area_total_ha', 'Fundiário', 'Decimal', '≥ 0', 'Área total declarada do imóvel.', 'hectares (ha)', 'Lei nº 12.651/2012, art. 29', 'area tamanho'],
+  ['modulos_fiscais', 'Fundiário', 'Decimal', '≥ 0 · ≤ 4 = pequena propriedade', 'Tamanho do imóvel em módulos fiscais (unidade em hectares que varia por município). Até 4 MF é pequena propriedade.', 'módulos fiscais (MF)', 'Lei nº 12.651/2012, art. 3º, V; Lei nº 8.629/1993, art. 4º', 'mod_fiscal mf modulo fiscal pequena propriedade'],
+  ['status_cadastro', 'Situação cadastral', 'Texto (enum)', 'AT, PE, SU, CA', 'Situação jurídica do cadastro: Ativo, Pendente (com pendência a resolver), Suspenso ou Cancelado.', '—', 'Decreto nº 7.830/2012', 'status situacao ativo pendente suspenso cancelado'],
+  ['etapa_ciclo_vida', 'Situação cadastral', 'Texto (enum)', 'INSCRITO, ANALISE_AUTOMATIZADA, NOTIFICADO_RETIFICACAO, VALIDACAO_ESTADUAL, CONSOLIDADO, ADESAO_PRA', 'Em que ponto do fluxo de análise o cadastro está hoje, da inscrição até a adesão ao PRA.', '—', 'Decreto nº 7.830/2012; Lei nº 12.651/2012, art. 59', 'etapa fase analise retificacao pra'],
+  ['dias_na_etapa', 'Situação cadastral', 'Inteiro', '≥ 0', 'Há quantos dias o cadastro está parado na etapa atual. Base do alerta de gargalo.', 'dias', 'Indicador gerencial AXIS (regra aberta)', 'tempo dias gargalo'],
+  ['data_inscricao', 'Situação cadastral', 'Data ISO 8601', 'AAAA-MM-DD', 'Data em que o imóvel foi inscrito no CAR.', '—', 'Decreto nº 7.830/2012', 'data inscricao'],
+  ['data_ultima_analise', 'Situação cadastral', 'Data ISO 8601 ou nulo', 'AAAA-MM-DD', 'Data da última análise. Permite o filtro “analisados nos últimos 30 dias”. Nulo = ainda não analisado.', '—', 'Decreto nº 7.830/2012', 'data analise 30 dias recente'],
+  ['area_vegetacao_nativa_ha', 'Ambiental', 'Decimal', '≥ 0', 'Área coberta por vegetação nativa preservada.', 'hectares (ha)', 'Lei nº 12.651/2012', 'vegetacao nativa floresta'],
+  ['area_app_ha', 'Ambiental', 'Decimal', '≥ 0', 'Área de Preservação Permanente: margens de rios, nascentes, encostas e topos de morro que devem ficar protegidos.', 'hectares (ha)', 'Lei nº 12.651/2012, art. 3º, II e art. 4º', 'app preservacao permanente'],
+  ['area_reserva_legal_ha', 'Ambiental', 'Decimal', '≥ 0', 'Reserva Legal declarada/validada: parte do imóvel com vegetação nativa obrigatória (80%, 35% ou 20% conforme região e bioma).', 'hectares (ha)', 'Lei nº 12.651/2012, art. 3º, III e art. 12', 'rl reserva legal'],
+  ['area_recomposicao_ha', 'Ambiental', 'Decimal', '≥ 0 · > 0 = passivo', 'Passivo ambiental: hectares de APP ou Reserva Legal que precisam ser recompostos. Permite o filtro “com área a recompor”.', 'hectares (ha)', 'Lei nº 12.651/2012, arts. 59 a 66 (PRA)', 'recomposicao recompor passivo pra'],
+  ['sobreposicao_ti_uc', 'Ambiental', 'Booleano', 'true, false', 'Indica se o polígono do imóvel se sobrepõe a Terra Indígena ou Unidade de Conservação — sinal de alerta fiscal.', '—', 'Lei nº 9.985/2000 (SNUC); Constituição Federal, art. 231', 'sobreposicao terra indigena unidade conservacao ti uc'],
+  ['cluster_perfil', 'Inteligência', 'Texto (enum)', 'CREDITO_VERDE_PRONTO, PASSIVO_RECOMPOSICAO_PRIORITARIO, PEQUENA_PROPRIEDADE_PENDENTE, ALERTA_SOBREPOSICAO_FISCAL', 'Perfil automático calculado por regra determinística e pública (ver módulo Clusters).', '—', 'Regra aberta AXIS CAR Aberto', 'cluster perfil credito verde'],
+  ['geojson_poligono', 'Geometria', 'GeoJSON Polygon', 'RFC 7946', 'Contorno simplificado do imóvel, pronto para QGIS, Python e R.', 'graus decimais — WGS 84 (EPSG:4326)', 'e-PING; RFC 7946', 'geometria poligono mapa geojson']];
+const DICTN = DICT.map((d) => norm(d.join(' ')));
+const GD = {
+  pesq: ['Pesquisador / Academia', ['No Explorador, recorte por bioma e bacia (ex.: Cerrado + São Francisco) e confira no medidor o tamanho real antes de baixar.', 'Baixe o GeoJSON do recorte — kilobytes, não gigabytes — ou chame /api/v1/export.', 'Carregue direto em Python (geopandas), R (sf) ou QGIS.', 'Registre a URL da API usada: ela documenta exatamente o recorte e torna a análise reprodutível.'], 'import geopandas as gpd\n\nurl = ("' + BASE + '/api/v1/export"\n       "?bioma=Cerrado&bacia=S%C3%A3o%20Francisco&format=geojson")\ngdf = gpd.read_file(url)\n\n# Passivo por perfil\nprint(gdf.groupby("cluster_perfil")["area_recomposicao_ha"].sum())'],
+  fisc: ['Fiscal / Monitoramento', ['No Explorador ou em Clusters, filtre “Alerta de Sobreposição / Revisão Fiscal” para ver sobreposições TI/UC e cadastros suspensos ou cancelados.', 'Combine com “Apenas com área a recompor” para priorizar passivos.', 'No Painel Gerencial, isole a UF e veja há quantos dias os cadastros estão parados em cada etapa.', 'Exporte o recorte em GeoJSON para QGIS ou para o aplicativo de campo.'], '# Sobreposições TI/UC no Mato Grosso\ncurl -s "' + BASE + '/api/v1/imoveis?uf=MT&sobreposicao=true&limit=100"\n\n# Suspensos com passivo, para fiscalização\ncurl -s "' + BASE + '/api/v1/export?status=SU&recomposicao=true&format=geojson" \\\n  -o suspensos_passivo.geojson'],
+  banco: ['Crédito Rural / ESG', ['No momento da proposta, consulte GET /api/v1/esg/{codigo} com o código CAR informado pelo tomador.', 'Use elegivel_credito_verde e a lista de motivos como evidência auditável no dossiê de crédito.', 'Respeite ETag e Cache-Control: revalide com If-None-Match e receba 304 sem custo.', 'LGPD: a API não devolve dados pessoais; o vínculo entre CPF do tomador e imóvel fica no sistema do banco, com base legal própria.'], 'import requests\n\ndef checar_credito_verde(codigo_car: str) -> dict:\n    r = requests.get(\n        "' + BASE + '/api/v1/esg/" + codigo_car,\n        timeout=2,\n    )\n    r.raise_for_status()\n    d = r.json()\n    return {\n        "aprovar_linha_verde": d["elegivel_credito_verde"],\n        "evidencias": d["motivos"],\n        "verificado_em": d["verificado_em"],\n    }']
+};
+const STATIC_KN = '<div class="rowf"><section class="card" aria-labelledby="h-faq" style="flex:1 1 420px;gap:0"><h2 id="h-faq" style="margin-bottom:6px">Pílulas de conhecimento e FAQ técnico</h2>' +
+  [['Qual a diferença entre status “Ativo” e etapa “Consolidado”?', 'O status (AT, PE, SU, CA) é a situação jurídica do cadastro. A etapa mostra onde ele está no fluxo de análise. Um cadastro pode estar Ativo e ainda aguardar validação pelo órgão estadual; “Consolidado” indica que a análise foi concluída.'], ['O que significa “≤ 4 módulos fiscais”?', 'O módulo fiscal é uma medida em hectares definida para cada município (de 5 a 110 ha). Imóveis de até 4 módulos fiscais são pequenas propriedades e têm regras diferenciadas no Código Florestal — por exemplo, a Reserva Legal consolidada do art. 67.'], ['Como funciona a adesão ao PRA?', 'Imóveis com passivo de APP ou Reserva Legal podem aderir ao Programa de Regularização Ambiental, assinando termo de compromisso para recompor, regenerar ou compensar a área, conforme os arts. 59 a 66 da Lei nº 12.651/2012.'], ['Como a LGPD protege os dados na consulta pública?', 'A plataforma publica apenas atributos ambientais e territoriais. CPF/CNPJ, nomes, e-mails e telefones de declarantes não são indexados nem retornados por nenhuma tela ou endpoint. Quem precisa vincular o imóvel a uma pessoa (um banco, por exemplo) faz isso no próprio sistema, com base legal própria.'], ['Por que a extração granular alivia o SICAR?', 'Recortes são servidos a partir de um índice espacial e de cache HTTP na borda. O servidor central não precisa gerar nem transmitir a base estadual inteira para entregar poucos imóveis — e respostas repetidas saem do cache com o mesmo ETag.']].map((x) => '<details><summary>' + x[0] + '</summary><p>' + x[1] + '</p></details>').join('') + '</section>' +
+  '<section class="card" aria-labelledby="h-lei" style="flex:1 1 420px"><h2 id="h-lei">Arcabouço legislativo e padrões oficiais</h2>' +
+  [['Lei nº 12.651/2012 — Código Florestal', 'Cria o CAR (art. 29), define APP (art. 3º, II e art. 4º), Reserva Legal (art. 3º, III e art. 12) e o Programa de Regularização Ambiental (arts. 59 a 66).'], ['Decreto nº 7.830/2012', 'Institui o SICAR, regulamenta a inscrição e a análise do CAR e estabelece normas gerais para os PRAs.'], ['Lei nº 13.709/2018 — LGPD', 'Dado pessoal não é publicado: a plataforma trabalha só com atributos ambientais e territoriais, com minimização e finalidade definidas.'], ['e-PING e Dados Abertos (dados.gov.br)', 'REST, JSON, GeoJSON, CSV e WGS 84 (EPSG:4326): formatos abertos, documentados e sem dependência de fornecedor.']].map((x) => '<article class="law"><b>' + x[0] + '</b><span class="sm">' + x[1] + '</span></article>').join('') + '</section></div>';
+const vKn = () => {
+  const q = norm(S.dq).trim(), dict = DICT.filter((d, i) => !q || DICTN[i].includes(q)), g = GD[S.gt];
+  return '<section class="col" aria-labelledby="h6m">' + head(6, '/conhecimento', 'h6m', 'Hub de Conhecimento do SICAR', 'Dicionário de dados vivo, trilhas por perfil, perguntas frequentes e o arcabouço legal — em linguagem simples, com o nome técnico ao lado.') +
+    '<section class="card" aria-labelledby="h-dic"><h2 id="h-dic">Dicionário de dados vivo</h2>' + fld('dq', 'Buscar por nome técnico, termo em português ou categoria', '<input id="dq" type="search" data-m="dq" value="' + esc(S.dq) + '" placeholder="Ex.: recomposicao, mod_fiscal, APP, status" autocomplete="off">') +
+    '<div class="sm mut" aria-live="polite">' + dict.length + ' de ' + DICT.length + ' campos</div><div class="dict">' + dict.map((d) => '<article><div class="hd" style="align-items:baseline"><code style="font-size:14px;font-weight:600;color:var(--pri)">' + d[0] + '</code><span class="pill" style="font-size:11px;padding:2px 8px;background:var(--soft)">' + d[1] + '</span></div><div style="font-size:14px">' + d[4] + '</div><div class="kv"><span class="mut">Tipo</span><span>' + d[2] + '</span><span class="mut">Valores</span><code>' + d[3] + '</code><span class="mut">Unidade</span><span>' + d[5] + '</span><span class="mut">Norma</span><span>' + d[6] + '</span></div></article>').join('') + '</div></section>' +
+    '<section class="card" aria-labelledby="h-gd"><div class="hd"><h2 id="h-gd">Guias rápidos por perfil</h2><div class="btns" role="group" aria-label="Perfil" style="gap:6px">' + Object.entries(GD).map(([k, v]) => btn('gt', k, v[0], 'aria-pressed="' + (S.gt === k) + '"')).join('') + '</div></div>' +
+    '<div class="rowf" style="gap:16px"><ol style="flex:1 1 320px;margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px">' + g[1].map((t) => '<li>' + t + '</li>').join('') + '</ol><div style="flex:1 1 360px;min-width:0">' + pre(g[2]) + '</div></div></section>' + STATIC_KN + '</section>';
+};
+
+/* ---------- Dossiê ---------- */
+const vAside = () => {
+  const p = S.sel && D.byCod.get(S.sel);
+  if (!p) return '<aside class="card" aria-label="Dossiê do imóvel"><span class="cap">DOSSIÊ DO IMÓVEL</span><b style="font-size:18px;font-weight:600">Selecione um imóvel</b><p class="mut" style="margin:0">Clique num polígono do mapa ou numa linha da tabela para ver todos os dados públicos, o selo de elegibilidade para crédito verde e a etapa do ciclo de vida.</p><div class="sm mut" style="border:1px dashed var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px"><span>• APP, Reserva Legal e área a recompor</span><span>• Selo ESG com motivos objetivos</span><span>• Linha do tempo nas 6 etapas</span><span>• GeoJSON do imóvel e teste na API ESG</span></div></aside>';
+  const e = esgOf(p), ha = (v) => nf(v, 1) + ' ha';
+  const kv = [['UF / Município', p.uf + ' / ' + p.municipio], ['Código IBGE', p.codigo_ibge], ['Bioma', p.bioma], ['Bacia hidrográfica', p.bacia_hidrografica], ['Tipo de imóvel', { IRU: 'IRU — Imóvel Rural', AST: 'AST — Assentamento', PCT: 'PCT — Povos e Comunidades Tradicionais' }[p.tipo_imovel]], ['Área total', ha(p.area_total_ha)], ['Módulos fiscais', nf(p.modulos_fiscais, 2) + ' MF' + (p.modulos_fiscais <= 4 ? ' · pequena propriedade' : '')], ['Vegetação nativa', ha(p.area_vegetacao_nativa_ha)], ['APP', ha(p.area_app_ha)], ['Reserva Legal', ha(p.area_reserva_legal_ha)], ['Área a recompor', ha(p.area_recomposicao_ha)], ['Status cadastral', p.status_cadastro + ' — ' + SL[p.status_cadastro]], ['Sobreposição TI/UC', p.sobreposicao_ti_uc ? 'Sim — alerta' : 'Não'], ['Inscrição', p.data_inscricao], ['Última análise', p.data_ultima_analise || 'ainda não analisado']];
+  return '<aside class="card" id="dossie" aria-label="Dossiê do imóvel" style="gap:14px"><div class="hd" style="align-items:flex-start;flex-wrap:nowrap"><div><span class="cap">DOSSIÊ DO IMÓVEL</span><div class="mono" style="font-weight:600;font-size:13px;word-break:break-all;margin-top:4px">' + p.cod_imovel + '</div><div class="sm">' + p.municipio + ' / ' + p.uf + ' · ' + p.bioma + '</div></div>' + btn('close', null, '✕', 'aria-label="Fechar dossiê" style="flex:none;padding:6px 10px"') + '</div>' +
+    '<span class="cl sm" style="font-weight:600"><i class="dot lg" style="background:' + CL[p.cluster_perfil].c + '"></i>' + CL[p.cluster_perfil].n + '</span>' +
+    '<div class="verd ' + (e.ok ? 'ok' : 'no') + '"><span class="cap" style="color:inherit">SELO ESG · CRÉDITO VERDE</span><div class="v" style="font-size:19px">' + (e.ok ? 'Elegível — Crédito Verde' : 'Restrição identificada') + '</div><ul style="font-size:13.5px">' + e.motivos.map((t) => '<li>' + t + '</li>').join('') + '</ul></div>' +
+    (p.sobreposicao_ti_uc ? '<div role="note" class="sm" style="padding:10px 12px;border-radius:10px;background:var(--soft);border:2px solid var(--bad);font-weight:600">Alerta: sobreposição com Terra Indígena ou Unidade de Conservação.</div>' : '') +
+    '<dl>' + kv.map((x) => '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>').join('') + '</dl>' +
+    '<div><b class="sm" style="display:block;margin-bottom:8px">Ciclo de vida do cadastro</b><ol class="tl">' + ET.map((_, i) => '<li class="' + (i === p._e ? 'cur' : i < p._e ? 'done' : 'fut') + '"><i aria-hidden="true"></i><span>' + (i + 1) + '. ' + ELL[i] + (i === p._e ? '<small>Etapa atual · ' + nf(p.dias_na_etapa) + ' dias nesta etapa</small>' : '') + '</span></li>').join('') + '</ol></div>' +
+    '<div class="btns">' + btn('exp', 'geojson', 'Baixar GeoJSON deste imóvel', 'data-c="sel" class="bp"') + btn('esgsel', null, 'Testar na API ESG') + '</div></aside>';
+};
+
+/* ============ Render ============ */
+const app = $('#app');
+const draw = () => {
+  document.documentElement.classList.toggle('hc', S.hc);
+  const ae = document.activeElement, fid = ae && ae.id, ss = ae && ae.selectionStart, se = ae && ae.selectionEnd;
+  const view = { explorer: vEx, assistente: vAs, clusters: vCl, gestao: vGe, api: vApi, conhecimento: vKn }[S.mod];
+  const aside = S.mod === 'explorer' || S.sel ? vAside() : '';
+  app.innerHTML = '<header><div class="wrap"><div class="top"><div class="brand">' + ico.logo + '<div><b>AXIS CAR Aberto</b><small>Acesso granular, APIs interoperáveis e inteligência gerencial para o SICAR/CAR</small></div></div>' +
+    '<div class="pills"><span class="pill" style="background:var(--soft)">Open-source · MIT / Apache-2.0</span><span class="pill">Zero vendor lock-in</span><span class="pill">InovaCAR · Desafio 3</span>' + btn('hc', null, ico.hc + ' Alto contraste', 'aria-pressed="' + S.hc + '" style="display:flex;align-items:center;gap:8px"') + '</div></div>' +
+    '<nav aria-label="Módulos da plataforma">' + ROUTES.map((r, i) => '<a href="#' + r[2] + '"' + (S.mod === r[0] ? ' aria-current="page"' : '') + '>' + (i + 1) + '. ' + r[1] + '<span>' + r[2] + '</span></a>').join('') + '</nav></div></header>' +
+    '<div class="note" role="note"><div class="wrap">' + ico.shield + '<span><strong>Ambiente demonstrativo (MVP).</strong> Base amostral sintética de 2.000 imóveis estruturada no padrão de dados públicos do SICAR, <strong>sem nenhum dado pessoal</strong> de proprietários ou possuidores rurais (sem CPF, nome de pessoa física, e-mail ou telefone), em conformidade com a LGPD (Lei nº 13.709/2018).</span></div></div>' +
+    '<main id="conteudo" class="wrap" tabindex="-1"><div role="status" aria-live="polite">' + (S.toast ? '<div class="toast"><span>' + esc(S.toast) + '</span>' + btn('toast', null, 'Fechar', 'style="min-height:32px;padding:4px 10px"') + '</div>' : '') + '</div>' +
+    '<div class="lay"><div class="cnt">' + view() + '</div>' + aside + '</div></main>' +
+    '<footer><div class="wrap"><span><strong style="color:var(--ink)">AXIS CAR Aberto</strong> · Bem Público Digital · código aberto MIT / Apache-2.0 · zero vendor lock-in · Proponente: AXIS Tecnologia (goaxis.com.br)</span><span>e-PING · GeoJSON (RFC 7946) · CSV · JSON · Edital ENAP nº 299/2026 — InovaCAR Ciclo 1</span></div></footer>';
+  let n = fid && document.getElementById(fid);
+  if (!n && lastKey) n = app.querySelector(lastKey);
+  if (n && (fid || lastKey)) { n.focus({ preventScroll: true }); if (fid && ss != null) try { n.setSelectionRange(ss, se); } catch (e) {} }
+  if (S.sel && S.sel !== prevSel) { const d = $('#dossie'); if (d) { const r = d.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight - 80) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+  prevSel = S.sel; lastKey = '';
+};
+
+/* ============ Eventos (delegação única) ============ */
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-a]'); if (!el || el.tagName === 'FORM' || el.disabled) return;
+  const a = A[el.dataset.a]; if (!a) return;
+  if (el.tagName === 'BUTTON' && !el.classList.contains('mk') && !el.classList.contains('tr')) lastKey = '[data-a="' + el.dataset.a + '"]' + (el.dataset.v != null ? '[data-v="' + CSS.escape(el.dataset.v) + '"]' : '') + (el.dataset.c ? '[data-c="' + CSS.escape(el.dataset.c) + '"]' : '');
+  a(el.dataset.v, el);
+});
+document.addEventListener('input', (e) => { const t = e.target, m = t.dataset && t.dataset.m; if (m && t.tagName === 'INPUT' && t.type !== 'checkbox') model(m, t.value); });
+document.addEventListener('change', (e) => { const t = e.target, m = t.dataset && t.dataset.m; if (m && t.tagName === 'SELECT') model(m, t.value); });
+document.addEventListener('submit', (e) => { e.preventDefault(); if (e.target.dataset.a === 'ask') ask(S.aq); });
+window.addEventListener('hashchange', () => { const m = modFromHash(); if (m !== S.mod) S.sel = ''; S.mod = m; S.copied = ''; render(); top(); });
+draw();
+})();
+</script>
+</body>
+</html>
