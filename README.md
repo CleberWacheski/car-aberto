@@ -17,14 +17,14 @@ Protótipo navegável de uma plataforma aberta de acesso aos dados públicos do 
 
 A API responde em `https://car-aberto.goaxis.com.br/api/v1` sobre a mesma base de demonstração do protótipo:
 
-| Rota | O que faz |
-|---|---|
-| `GET /api/v1/imoveis` | Consulta com filtros (`uf`, `municipio`, `bioma`, `bacia`, `status`, `mf_min`, `mf_max`, `etapa`, `analisado_30d`, `recomposicao`, `recomposicao_min`, `sobreposicao`, `cluster`, `bbox`) e paginação por cursor (`limit` até 500) |
-| `GET /api/v1/imoveis/{codigo}` | Ficha e geometria GeoJSON de um imóvel |
-| `GET /api/v1/esg/{codigo}` | Verificação para crédito verde, com motivos |
-| `GET /api/v1/estatisticas/ciclo-vida` | Estoque, tempo médio e gargalo por etapa (`uf`, `bioma`, `mes`) |
-| `GET /api/v1/export` | Recorte em CSV ou GeoJSON (`format=csv` ou `geojson`), com o cabeçalho `X-Bytes-Saved` |
-| `POST /api/v1/nlp/query` | Pergunta em português (`{"pergunta": "..."}`) convertida em filtros por regras fixas, sem modelo generativo |
+| Rota                                  | O que faz                                                                                                                                                                                                                          |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/v1/imoveis`                 | Consulta com filtros (`uf`, `municipio`, `bioma`, `bacia`, `status`, `mf_min`, `mf_max`, `etapa`, `analisado_30d`, `recomposicao`, `recomposicao_min`, `sobreposicao`, `cluster`, `bbox`) e paginação por cursor (`limit` até 500) |
+| `GET /api/v1/imoveis/{codigo}`        | Ficha e geometria GeoJSON de um imóvel                                                                                                                                                                                             |
+| `GET /api/v1/esg/{codigo}`            | Verificação para crédito verde, com motivos                                                                                                                                                                                        |
+| `GET /api/v1/estatisticas/ciclo-vida` | Estoque, tempo médio e gargalo por etapa (`uf`, `bioma`, `mes`)                                                                                                                                                                    |
+| `GET /api/v1/export`                  | Recorte em CSV ou GeoJSON (`format=csv` ou `geojson`), com o cabeçalho `X-Bytes-Saved`                                                                                                                                             |
+| `POST /api/v1/nlp/query`              | Pergunta em português (`{"pergunta": "..."}`) convertida em filtros por regras fixas, sem modelo generativo                                                                                                                        |
 
 As respostas têm `ETag` e `Cache-Control`; com `If-None-Match` a API devolve `304` sem corpo.
 

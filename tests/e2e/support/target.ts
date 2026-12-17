@@ -6,8 +6,7 @@
 // - padrão: o app Next.js local, iniciado pelo próprio Playwright.
 
 export const LIVE_URL = "https://car-aberto.goaxis.com.br";
-export const ORIGINAL_URL =
-  process.env.ORIGINAL_URL ?? "http://127.0.0.1:3299";
+export const ORIGINAL_URL = process.env.ORIGINAL_URL ?? "http://127.0.0.1:3299";
 export const LOCAL_PORT = Number(process.env.E2E_PORT ?? 3210);
 export const LOCAL_URL = `http://127.0.0.1:${LOCAL_PORT}`;
 

@@ -41,8 +41,7 @@ const latencyMask = (page: Page) => [
 const catalogButton = (page: Page, index: number) =>
   page.locator('section[aria-labelledby="h-cat"] button').nth(index);
 
-const clusterCard = (page: Page, index: number) =>
-  page.locator("article.cc").nth(index);
+const clusterCard = (page: Page, index: number) => page.locator("article.cc").nth(index);
 
 const scenarios: Scenario[] = [
   // ---------- Módulo 1: Explorador ----------
@@ -102,9 +101,7 @@ const scenarios: Scenario[] = [
     path: "/",
     act: async (page) => {
       const download = page.waitForEvent("download");
-      await page
-        .getByRole("button", { name: "Baixar CSV (recorte atual)" })
-        .click();
+      await page.getByRole("button", { name: "Baixar CSV (recorte atual)" }).click();
       await download;
       await expect(page.locator(".toast")).toBeVisible();
     },
@@ -153,9 +150,7 @@ const scenarios: Scenario[] = [
     path: "/assistente",
     act: async (page) => {
       await page.getByRole("button", { name: SUGGESTIONS[0] }).click();
-      await page
-        .getByRole("button", { name: /^Remover filtro UF = PA/ })
-        .click();
+      await page.getByRole("button", { name: /^Remover filtro UF = PA/ }).click();
     },
   },
   {
@@ -164,9 +159,7 @@ const scenarios: Scenario[] = [
     mobile: true,
     act: async (page) => {
       await page.getByRole("button", { name: SUGGESTIONS[0] }).click();
-      await page
-        .getByRole("button", { name: "Abrir este recorte no Mapa" })
-        .click();
+      await page.getByRole("button", { name: "Abrir este recorte no Mapa" }).click();
       await expect(page.locator("#h1")).toBeVisible();
     },
   },
@@ -178,9 +171,7 @@ const scenarios: Scenario[] = [
       name: `clusters-ver-imoveis-${index + 1}`,
       path: "/clusters",
       act: async (page) => {
-        await clusterCard(page, index)
-          .getByRole("button", { name: "Ver imóveis" })
-          .click();
+        await clusterCard(page, index).getByRole("button", { name: "Ver imóveis" }).click();
       },
     }),
   ),
@@ -196,9 +187,7 @@ const scenarios: Scenario[] = [
     name: "clusters-abrir-no-mapa",
     path: "/clusters",
     act: async (page) => {
-      await clusterCard(page, 2)
-        .getByRole("button", { name: "Abrir no mapa" })
-        .click();
+      await clusterCard(page, 2).getByRole("button", { name: "Abrir no mapa" }).click();
       await expect(page.locator("#h1")).toBeVisible();
     },
   },
@@ -236,9 +225,7 @@ const scenarios: Scenario[] = [
     path: "/gestao-sicar",
     act: async (page) => {
       await page.getByRole("button", { name: /^Etapa 4,/ }).click();
-      await page
-        .getByRole("button", { name: "Abrir esta etapa no Explorador" })
-        .click();
+      await page.getByRole("button", { name: "Abrir esta etapa no Explorador" }).click();
       await expect(page.locator("#h1")).toBeVisible();
     },
   },
@@ -267,9 +254,7 @@ const scenarios: Scenario[] = [
     name: "api-esg-sobreposicao",
     path: "/api-docs",
     act: async (page) => {
-      await page
-        .getByRole("button", { name: /^Exemplo com sobreposição/ })
-        .click();
+      await page.getByRole("button", { name: /^Exemplo com sobreposição/ }).click();
     },
     mask: latencyMask,
   },
@@ -353,10 +338,7 @@ test.describe("regressão visual contra o protótipo original", () => {
 
   for (const scenario of scenarios) {
     test(scenario.name, async ({ page }, testInfo) => {
-      test.skip(
-        testInfo.project.name === "mobile" && !scenario.mobile,
-        "cenário só no desktop",
-      );
+      test.skip(testInfo.project.name === "mobile" && !scenario.mobile, "cenário só no desktop");
       await page.goto(routeFor(scenario.path));
       await expect(page.locator("main#conteudo h1")).toBeVisible();
       await page.evaluate(() => document.fonts.ready.then(() => undefined));

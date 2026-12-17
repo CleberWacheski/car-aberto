@@ -1,10 +1,5 @@
 import { defineConfig } from "@playwright/test";
-import {
-  baseUrl,
-  isOriginalTarget,
-  LOCAL_PORT,
-  LOCAL_URL,
-} from "./tests/e2e/support/target";
+import { baseUrl, isOriginalTarget, LOCAL_PORT, LOCAL_URL } from "./tests/e2e/support/target";
 
 const isCI = Boolean(process.env.CI);
 
@@ -16,8 +11,7 @@ export default defineConfig({
   reporter: [["list"], ["html", { open: "never" }]],
   // As capturas do protótipo original ficam versionadas como baseline: o app
   // novo precisa ficar visualmente igual a elas.
-  snapshotPathTemplate:
-    "tests/fixtures/baseline/screens/{projectName}/{arg}{ext}",
+  snapshotPathTemplate: "tests/fixtures/baseline/screens/{projectName}/{arg}{ext}",
   expect: {
     timeout: 10_000,
     toHaveScreenshot: {

@@ -252,8 +252,7 @@ export const API_REQUESTS = [
     method: "POST",
     path: "/api/v1/nlp/query",
     body: JSON.stringify({
-      pergunta:
-        "imóveis ativos no Paraná sem sobreposição com passivo acima de 2,5 ha",
+      pergunta: "imóveis ativos no Paraná sem sobreposição com passivo acima de 2,5 ha",
     }),
   },
   {
@@ -296,8 +295,5 @@ export const CONTRACT_HEADERS = [
 
 /** Troca o horário da verificação ESG (muda a cada chamada) por um marcador. */
 export function normalizeBody(text) {
-  return text.replace(
-    /"verificado_em": "[^"]+"/g,
-    '"verificado_em": "<verificado_em>"',
-  );
+  return text.replace(/"verificado_em": "[^"]+"/g, '"verificado_em": "<verificado_em>"');
 }

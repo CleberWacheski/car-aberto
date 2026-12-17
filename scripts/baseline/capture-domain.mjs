@@ -5,8 +5,8 @@
 // Uso: node scripts/baseline/capture-domain.mjs --core <caminho do _core.mjs original>
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { parseArgs } from "node:util";
 import { pathToFileURL } from "node:url";
+import { parseArgs } from "node:util";
 
 const { values } = parseArgs({
   options: {
@@ -70,7 +70,9 @@ write(
       recognized: parsed.src,
       url: api(parsed.f),
       total: query(parsed.f).length,
-      sample: query(parsed.f).slice(0, 5).map((p) => p.cod_imovel),
+      sample: query(parsed.f)
+        .slice(0, 5)
+        .map((p) => p.cod_imovel),
     };
   }),
 );

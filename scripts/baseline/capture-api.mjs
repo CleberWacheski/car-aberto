@@ -9,13 +9,9 @@
 // rede: é o mesmo código publicado na Vercel.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { parseArgs } from "node:util";
 import { pathToFileURL } from "node:url";
-import {
-  API_REQUESTS,
-  CONTRACT_HEADERS,
-  normalizeBody,
-} from "./api-requests.mjs";
+import { parseArgs } from "node:util";
+import { API_REQUESTS, CONTRACT_HEADERS, normalizeBody } from "./api-requests.mjs";
 
 const { values } = parseArgs({
   options: {
@@ -62,9 +58,6 @@ for (const request of API_REQUESTS) {
     request: { method: request.method, path: request.path, headers, body: request.body ?? null },
     response: { status: response.status, headers: contractHeaders, body },
   };
-  writeFileSync(
-    resolve(outDir, `${request.name}.json`),
-    `${JSON.stringify(golden, null, 2)}\n`,
-  );
+  writeFileSync(resolve(outDir, `${request.name}.json`), `${JSON.stringify(golden, null, 2)}\n`);
   console.log(response.status, request.method, request.path);
 }
