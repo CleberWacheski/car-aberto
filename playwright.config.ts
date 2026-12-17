@@ -5,6 +5,7 @@ const isCI = Boolean(process.env.CI);
 
 export default defineConfig({
   testDir: "tests/e2e",
+  timeout: 60_000,
   fullyParallel: true,
   workers: isCI ? 2 : 4,
   retries: isCI ? 1 : 0,

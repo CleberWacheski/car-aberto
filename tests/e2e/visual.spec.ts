@@ -343,7 +343,6 @@ test.describe("regressão visual contra o protótipo original", () => {
       await expect(page.locator("main#conteudo h1")).toBeVisible();
       await page.evaluate(() => document.fonts.ready.then(() => undefined));
       await scenario.act?.(page);
-      await page.waitForLoadState("networkidle");
       await page.evaluate(() => document.fonts.ready.then(() => undefined));
       await expect(page).toHaveScreenshot(`${scenario.name}.webp`, {
         fullPage: true,
