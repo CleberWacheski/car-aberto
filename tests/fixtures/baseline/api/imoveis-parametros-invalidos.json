@@ -1,0 +1,21 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/imoveis?uf=XX&bioma=foo&status=zz&etapa=q&recomposicao_min=-1&cluster=x&mf_min=-2&mf_max=abc&bbox=1,2",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-base": "demonstrativa-sintetica-v1",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "{\n  \"erro\": \"parametro_invalido\",\n  \"mensagem\": \"Parâmetros inválidos: uf, bioma, status, etapa, recomposicao_min, cluster, mf_min, mf_max, bbox\"\n}"
+  }
+}

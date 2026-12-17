@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/imoveis?municipio=Sorriso&recomposicao=true&limit=3",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "etag": "W/\"5c461cd2\"",
+      "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      "x-total-count": "17",
+      "x-base": "demonstrativa-sintetica-v1",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "{\n  \"meta\": {\n    \"total\": 17,\n    \"limit\": 3,\n    \"next_cursor\": \"eyJvZmZzZXQiOjN9\",\n    \"base\": \"demonstrativa-sintetica-v1\",\n    \"aviso\": \"Base demonstrativa com 2.000 imóveis sintéticos no padrão de dados públicos do SICAR. Não contém dados reais nem dados pessoais (LGPD).\",\n    \"codigo_fonte\": \"https://github.com/CleberWacheski/car-aberto\",\n    \"licenca\": \"MIT\"\n  },\n  \"data\": [\n    {\n      \"cod_imovel\": \"MT-5107925-E9696C9E919CE835BD36DB865D7A8B4E\",\n      \"uf\": \"MT\",\n      \"municipio\": \"Sorriso\",\n      \"codigo_ibge\": \"5107925\",\n      \"bioma\": \"Cerrado\",\n      \"bacia_hidrografica\": \"Amazônica\",\n      \"tipo_imovel\": \"AST\",\n      \"area_total_ha\": 388.8,\n      \"modulos_fiscais\": 4.32,\n      \"status_cadastro\": \"PE\",\n      \"etapa_ciclo_vida\": \"VALIDACAO_ESTADUAL\",\n      \"dias_na_etapa\": 289,\n      \"data_inscricao\": \"2021-02-22\",\n      \"data_ultima_analise\": \"2026-02-23\",\n      \"area_vegetacao_nativa_ha\": 166.3,\n      \"area_app_ha\": 16.6,\n      \"area_reserva_legal_ha\": 85.7,\n      \"area_recomposicao_ha\": 50.4,\n      \"sobreposicao_ti_uc\": false,\n      \"cluster_perfil\": \"PASSIVO_RECOMPOSICAO_PRIORITARIO\",\n      \"lat\": -12.296583,\n      \"lng\": -56.133605\n    },\n    {\n      \"cod_imovel\": \"MT-5107925-1C2E67C078048EA4DDFA2151F96C9C52\",\n      \"uf\": \"MT\",\n      \"municipio\": \"Sorriso\",\n      \"codigo_ibge\": \"5107925\",\n      \"bioma\": \"Cerrado\",\n      \"bacia_hidrografica\": \"Amazônica\",\n      \"tipo_imovel\": \"IRU\",\n      \"area_total_ha\": 802.8,\n      \"modulos_fiscais\": 8.92,\n      \"status_cadastro\": \"PE\",\n      \"etapa_ciclo_vida\": \"NOTIFICADO_RETIFICACAO\",\n      \"dias_na_etapa\": 135,\n      \"data_inscricao\": \"2025-03-27\",\n      \"data_ultima_analise\": \"2026-07-27\",\n      \"area_vegetacao_nativa_ha\": 274.4,\n      \"area_app_ha\": 90,\n      \"area_reserva_legal_ha\": 221.7,\n      \"area_recomposicao_ha\": 59.3,\n      \"sobreposicao_ti_uc\": false,\n      \"cluster_perfil\": \"PASSIVO_RECOMPOSICAO_PRIORITARIO\",\n      \"lat\": -12.185858,\n      \"lng\": -55.428245\n    },\n    {\n      \"cod_imovel\": \"MT-5107925-10CE6E88E8D2606A9F02AFD09150B296\",\n      \"uf\": \"MT\",\n      \"municipio\": \"Sorriso\",\n      \"codigo_ibge\": \"5107925\",\n      \"bioma\": \"Cerrado\",\n      \"bacia_hidrografica\": \"Amazônica\",\n      \"tipo_imovel\": \"AST\",\n      \"area_total_ha\": 149.4,\n      \"modulos_fiscais\": 1.66,\n      \"status_cadastro\": \"PE\",\n      \"etapa_ciclo_vida\": \"NOTIFICADO_RETIFICACAO\",\n      \"dias_na_etapa\": 18,\n      \"data_inscricao\": \"2024-06-29\",\n      \"data_ultima_analise\": \"2026-11-21\",\n      \"area_vegetacao_nativa_ha\": 52.2,\n      \"area_app_ha\": 14.3,\n      \"area_reserva_legal_ha\": 45,\n      \"area_recomposicao_ha\": 7.3,\n      \"sobreposicao_ti_uc\": false,\n      \"cluster_perfil\": \"PEQUENA_PROPRIEDADE_PENDENTE\",\n      \"lat\": -12.828477,\n      \"lng\": -55.333707\n    }\n  ]\n}"
+  }
+}

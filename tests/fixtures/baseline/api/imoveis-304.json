@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/imoveis?uf=PA&analisado_30d=true&limit=5",
+    "headers": {
+      "if-none-match": "W/\"e87aca55\""
+    },
+    "body": null
+  },
+  "response": {
+    "status": 304,
+    "headers": {
+      "etag": "W/\"e87aca55\"",
+      "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": ""
+  }
+}

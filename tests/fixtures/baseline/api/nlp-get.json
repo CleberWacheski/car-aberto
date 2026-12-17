@@ -1,0 +1,21 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/nlp/query?pergunta=pequenas%20propriedades%20pendentes%20de%20retifica%C3%A7%C3%A3o%20na%20Bahia",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-base": "demonstrativa-sintetica-v1",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "{\n  \"pergunta\": \"pequenas propriedades pendentes de retificação na Bahia\",\n  \"filtros\": {\n    \"uf\": \"BA\",\n    \"mf\": \"P\",\n    \"etapa\": \"NOTIFICADO_RETIFICACAO\"\n  },\n  \"termos_reconhecidos\": {\n    \"uf\": \"bahia\",\n    \"mf\": \"pequenas propriedades\",\n    \"etapa\": \"retificacao\"\n  },\n  \"url_equivalente\": \"/api/v1/imoveis?uf=BA&mf_max=4&etapa=NOTIFICADO_RETIFICACAO\",\n  \"total\": 43,\n  \"amostra\": [\n    \"BA-2911105-37BA45CAA32D2F85F515327FF9D7D0E2\",\n    \"BA-2911105-4DCF124048747AB2332EC73E5A0489FA\",\n    \"BA-2903201-EE62E795DC28DFF7875CD2E62ADE6DEC\",\n    \"BA-2903201-EC27288AE5A99442674E608A4FA50BA5\",\n    \"BA-2918407-0F2FF2A73FB158C13DDDAA2622EC4ADA\"\n  ],\n  \"motor\": \"regras-deterministicas-v1 (sem modelo generativo)\",\n  \"base\": \"demonstrativa-sintetica-v1\",\n  \"aviso\": \"Base demonstrativa com 2.000 imóveis sintéticos no padrão de dados públicos do SICAR. Não contém dados reais nem dados pessoais (LGPD).\",\n  \"codigo_fonte\": \"https://github.com/CleberWacheski/car-aberto\",\n  \"licenca\": \"MIT\"\n}"
+  }
+}

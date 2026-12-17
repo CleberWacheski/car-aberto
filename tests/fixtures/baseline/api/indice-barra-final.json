@@ -1,0 +1,21 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      "x-base": "demonstrativa-sintetica-v1",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "{\n  \"nome\": \"AXIS CAR Aberto: API pública (protótipo)\",\n  \"base\": \"demonstrativa-sintetica-v1\",\n  \"aviso\": \"Base demonstrativa com 2.000 imóveis sintéticos no padrão de dados públicos do SICAR. Não contém dados reais nem dados pessoais (LGPD).\",\n  \"codigo_fonte\": \"https://github.com/CleberWacheski/car-aberto\",\n  \"licenca\": \"MIT\",\n  \"endpoints\": [\n    \"GET  /api/v1/imoveis?uf=PA&analisado_30d=true&limit=50\",\n    \"GET  /api/v1/imoveis/{codigo}\",\n    \"GET  /api/v1/esg/{codigo}\",\n    \"GET  /api/v1/estatisticas/ciclo-vida?uf=PA&mes=2026-12\",\n    \"GET  /api/v1/export?uf=PA&recomposicao=true&format=csv\",\n    \"POST /api/v1/nlp/query  {\\\"pergunta\\\": \\\"...\\\"}\"\n  ],\n  \"exemplos\": {\n    \"imovel_credito_verde\": \"PR-4128104-B48222FD4416BA2F780560EB813315C5\",\n    \"imovel_com_sobreposicao\": \"MT-5107909-34B834301B774AA8D6524AA718C8AFA3\"\n  }\n}"
+  }
+}

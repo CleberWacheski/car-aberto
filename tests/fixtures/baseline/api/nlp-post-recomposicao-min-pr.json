@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/nlp/query",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": "{\"pergunta\":\"imóveis ativos no Paraná sem sobreposição com passivo acima de 2,5 ha\"}"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-base": "demonstrativa-sintetica-v1",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "{\n  \"pergunta\": \"imóveis ativos no Paraná sem sobreposição com passivo acima de 2,5 ha\",\n  \"filtros\": {\n    \"uf\": \"PR\",\n    \"status\": \"AT\",\n    \"rec\": true,\n    \"recMin\": 2.5,\n    \"sob\": \"N\"\n  },\n  \"termos_reconhecidos\": {\n    \"uf\": \"parana\",\n    \"rec\": \"passivo acima de 2,5 ha\",\n    \"status\": \"ativos\",\n    \"sob\": \"sem sobreposicao\"\n  },\n  \"url_equivalente\": \"/api/v1/imoveis?uf=PR&status=AT&recomposicao_min=2.5&sobreposicao=false\",\n  \"total\": 10,\n  \"amostra\": [\n    \"PR-4104808-F83A3C7B506536041CDF332BE1E230FE\",\n    \"PR-4128104-74FE6CE31DB3729F09AECB9870236A47\",\n    \"PR-4119905-D3EB512CFC43382B54E0EF65C2394E43\",\n    \"PR-4104808-60250D22A32146E56EF396C5876F024A\",\n    \"PR-4128104-3E13C0CDCA8FEC1A3528D9C4709AA5A1\"\n  ],\n  \"motor\": \"regras-deterministicas-v1 (sem modelo generativo)\",\n  \"base\": \"demonstrativa-sintetica-v1\",\n  \"aviso\": \"Base demonstrativa com 2.000 imóveis sintéticos no padrão de dados públicos do SICAR. Não contém dados reais nem dados pessoais (LGPD).\",\n  \"codigo_fonte\": \"https://github.com/CleberWacheski/car-aberto\",\n  \"licenca\": \"MIT\"\n}"
+  }
+}

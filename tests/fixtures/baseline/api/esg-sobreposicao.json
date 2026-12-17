@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/esg/MT-5107909-34B834301B774AA8D6524AA718C8AFA3",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "etag": "W/\"3127e89f\"",
+      "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      "x-base": "demonstrativa-sintetica-v1",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "{\n  \"codigo_car\": \"MT-5107909-34B834301B774AA8D6524AA718C8AFA3\",\n  \"elegivel_credito_verde\": false,\n  \"motivos\": [\n    \"Status cadastral SU (Suspenso) — exige AT\",\n    \"Sobreposição com Terra Indígena ou Unidade de Conservação identificada\"\n  ],\n  \"status_cadastro\": \"SU\",\n  \"sobreposicao_ti_uc\": true,\n  \"area_recomposicao_ha\": 0,\n  \"etapa_ciclo_vida\": \"ADESAO_PRA\",\n  \"cluster_perfil\": \"ALERTA_SOBREPOSICAO_FISCAL\",\n  \"verificado_em\": \"<verificado_em>\",\n  \"base\": \"demonstrativa-sintetica-v1\",\n  \"dados_pessoais\": \"nenhum (LGPD)\"\n}"
+  }
+}

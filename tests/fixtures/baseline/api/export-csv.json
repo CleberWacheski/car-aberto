@@ -1,0 +1,25 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/export?uf=PA&analisado_30d=true&recomposicao=true&format=csv",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/csv; charset=utf-8",
+      "etag": "W/\"0d5613c9\"",
+      "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      "x-total-count": "11",
+      "x-bytes-saved": "3657990421",
+      "x-base": "demonstrativa-sintetica-v1",
+      "content-disposition": "attachment; filename=\"car-aberto_PA.csv\"",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "cod_imovel,uf,municipio,codigo_ibge,bioma,bacia_hidrografica,tipo_imovel,area_total_ha,modulos_fiscais,status_cadastro,etapa_ciclo_vida,dias_na_etapa,data_inscricao,data_ultima_analise,area_vegetacao_nativa_ha,area_app_ha,area_reserva_legal_ha,area_recomposicao_ha,sobreposicao_ti_uc,cluster_perfil,lat,lng\nPA-1504208-15B52DEEFF76E7EFC3A3C1C2B90D130B,PA,Marabá,1504208,Amazônia,Tocantins-Araguaia,IRU,248.5,3.55,PE,NOTIFICADO_RETIFICACAO,9,2024-04-26,2026-11-30,217.4,19.2,111.6,87.2,false,PEQUENA_PROPRIEDADE_PENDENTE,-5.810004,-48.929067\nPA-1500602-136FB31902C3029F40A8A15C66C83FE8,PA,Altamira,1500602,Amazônia,Amazônica,IRU,44.1,0.63,PE,NOTIFICADO_RETIFICACAO,14,2024-07-22,2026-11-25,39.5,4.9,23.3,12,false,PEQUENA_PROPRIEDADE_PENDENTE,-3.371997,-51.885759\nPA-1504208-07454250F98E365FD532BE01F491E03E,PA,Marabá,1504208,Amazônia,Tocantins-Araguaia,PCT,336,4.8,PE,VALIDACAO_ESTADUAL,18,2025-04-20,2026-11-21,256.5,24.8,179.8,89,false,PASSIVO_RECOMPOSICAO_PRIORITARIO,-5.710483,-48.845379\nPA-1506807-35E8E3DBDFC94D53059E2B7B594A017E,PA,Santarém,1506807,Amazônia,Amazônica,IRU,123.2,1.76,AT,VALIDACAO_ESTADUAL,18,2026-09-22,2026-11-21,88.1,9.7,61,37.6,false,PASSIVO_RECOMPOSICAO_PRIORITARIO,-2.634736,-54.428167\nPA-1506807-A8EF6E2172338E4EB45F3A965DC6E7CF,PA,Santarém,1506807,Amazônia,Amazônica,IRU,32.2,0.46,CA,CONSOLIDADO,13,2021-12-10,2026-11-26,28.7,1.3,18.9,6.9,false,ALERTA_SOBREPOSICAO_FISCAL,-2.459618,-54.423532\nPA-1507300-6918EB0C27062217149609162E70295A,PA,\"São Félix do Xingu\",1507300,Amazônia,Amazônica,IRU,224.7,3.21,AT,CONSOLIDADO,8,2025-11-15,2026-12-01,188.3,8,125.9,53.9,false,PASSIVO_RECOMPOSICAO_PRIORITARIO,-6.9956,-52.230066\nPA-1505502-8DBC448C4DFE3538B50375075001AD0A,PA,Paragominas,1505502,Amazônia,\"Atlântico Nordeste Ocidental\",IRU,968.1,13.83,PE,VALIDACAO_ESTADUAL,24,2025-11-15,2026-11-15,778.6,34.1,484.4,290.1,false,PASSIVO_RECOMPOSICAO_PRIORITARIO,-2.702944,-47.369232\nPA-1500602-AEE190F54AFBEB9B2CB4932E1F0C131C,PA,Altamira,1500602,Amazônia,Amazônica,AST,50.4,0.72,PE,NOTIFICADO_RETIFICACAO,24,2022-12-22,2026-11-15,35.4,5.8,32.5,7.8,false,PEQUENA_PROPRIEDADE_PENDENTE,-3.031135,-52.108601\nPA-1505502-1D56956830DBB21FBE2165970DE48C0F,PA,Paragominas,1505502,Amazônia,\"Atlântico Nordeste Ocidental\",IRU,137.2,1.96,AT,CONSOLIDADO,4,2022-12-13,2026-12-05,90.3,6.4,87.1,22.7,false,PASSIVO_RECOMPOSICAO_PRIORITARIO,-3.299762,-46.914312\nPA-1505502-4A419F667C31F90DB306A096ACD10968,PA,Paragominas,1505502,Amazônia,\"Atlântico Nordeste Ocidental\",IRU,235.2,3.36,AT,ADESAO_PRA,6,2022-07-31,2026-12-03,136.6,10.6,107,81.2,false,PASSIVO_RECOMPOSICAO_PRIORITARIO,-3.382952,-47.258631\nPA-1504208-AD96F8864FC590C3CDB3C3D5CA861510,PA,Marabá,1504208,Amazônia,Tocantins-Araguaia,IRU,186.2,2.66,AT,ADESAO_PRA,12,2026-10-28,2026-11-27,145.6,22.3,115.4,33.6,false,PASSIVO_RECOMPOSICAO_PRIORITARIO,-4.993407,-49.208686\n"
+  }
+}

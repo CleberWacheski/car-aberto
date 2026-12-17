@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/imoveis?bacia=Paran%C3%A1&uf=GO&limit=2",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "etag": "W/\"e478eb2a\"",
+      "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      "x-total-count": "150",
+      "x-base": "demonstrativa-sintetica-v1",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "{\n  \"meta\": {\n    \"total\": 150,\n    \"limit\": 2,\n    \"next_cursor\": \"eyJvZmZzZXQiOjJ9\",\n    \"base\": \"demonstrativa-sintetica-v1\",\n    \"aviso\": \"Base demonstrativa com 2.000 imóveis sintéticos no padrão de dados públicos do SICAR. Não contém dados reais nem dados pessoais (LGPD).\",\n    \"codigo_fonte\": \"https://github.com/CleberWacheski/car-aberto\",\n    \"licenca\": \"MIT\"\n  },\n  \"data\": [\n    {\n      \"cod_imovel\": \"GO-5206206-4C965CD5525602203BE4B62CCD02D789\",\n      \"uf\": \"GO\",\n      \"municipio\": \"Cristalina\",\n      \"codigo_ibge\": \"5206206\",\n      \"bioma\": \"Cerrado\",\n      \"bacia_hidrografica\": \"Paraná\",\n      \"tipo_imovel\": \"IRU\",\n      \"area_total_ha\": 67.6,\n      \"modulos_fiscais\": 1.69,\n      \"status_cadastro\": \"AT\",\n      \"etapa_ciclo_vida\": \"ADESAO_PRA\",\n      \"dias_na_etapa\": 191,\n      \"data_inscricao\": \"2024-10-12\",\n      \"data_ultima_analise\": \"2026-06-01\",\n      \"area_vegetacao_nativa_ha\": 27.1,\n      \"area_app_ha\": 2.4,\n      \"area_reserva_legal_ha\": 7.3,\n      \"area_recomposicao_ha\": 6.2,\n      \"sobreposicao_ti_uc\": false,\n      \"cluster_perfil\": \"PASSIVO_RECOMPOSICAO_PRIORITARIO\",\n      \"lat\": -17.177341,\n      \"lng\": -47.80462\n    },\n    {\n      \"cod_imovel\": \"GO-5213103-E57349CDDE7CD7229322839CBADB5977\",\n      \"uf\": \"GO\",\n      \"municipio\": \"Mineiros\",\n      \"codigo_ibge\": \"5213103\",\n      \"bioma\": \"Cerrado\",\n      \"bacia_hidrografica\": \"Paraná\",\n      \"tipo_imovel\": \"IRU\",\n      \"area_total_ha\": 82.4,\n      \"modulos_fiscais\": 2.06,\n      \"status_cadastro\": \"AT\",\n      \"etapa_ciclo_vida\": \"ADESAO_PRA\",\n      \"dias_na_etapa\": 547,\n      \"data_inscricao\": \"2020-08-03\",\n      \"data_ultima_analise\": \"2025-06-10\",\n      \"area_vegetacao_nativa_ha\": 36.2,\n      \"area_app_ha\": 3.7,\n      \"area_reserva_legal_ha\": 8.8,\n      \"area_recomposicao_ha\": 7.7,\n      \"sobreposicao_ti_uc\": false,\n      \"cluster_perfil\": \"PASSIVO_RECOMPOSICAO_PRIORITARIO\",\n      \"lat\": -17.542714,\n      \"lng\": -52.538273\n    }\n  ]\n}"
+  }
+}

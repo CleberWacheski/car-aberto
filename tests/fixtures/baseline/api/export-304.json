@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/export?uf=PA&analisado_30d=true&recomposicao=true&format=csv",
+    "headers": {
+      "if-none-match": "W/\"0d5613c9\""
+    },
+    "body": null
+  },
+  "response": {
+    "status": 304,
+    "headers": {
+      "etag": "W/\"0d5613c9\"",
+      "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      "x-total-count": "11",
+      "x-bytes-saved": "3657990421",
+      "x-base": "demonstrativa-sintetica-v1",
+      "content-disposition": "attachment; filename=\"car-aberto_PA.csv\"",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": ""
+  }
+}

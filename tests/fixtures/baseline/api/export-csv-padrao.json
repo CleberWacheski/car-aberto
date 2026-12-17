@@ -1,0 +1,25 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/export?uf=CE&status=CA",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/csv; charset=utf-8",
+      "etag": "W/\"2ffe8b2d\"",
+      "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      "x-total-count": "2",
+      "x-bytes-saved": "4837998247",
+      "x-base": "demonstrativa-sintetica-v1",
+      "content-disposition": "attachment; filename=\"car-aberto_CE.csv\"",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "cod_imovel,uf,municipio,codigo_ibge,bioma,bacia_hidrografica,tipo_imovel,area_total_ha,modulos_fiscais,status_cadastro,etapa_ciclo_vida,dias_na_etapa,data_inscricao,data_ultima_analise,area_vegetacao_nativa_ha,area_app_ha,area_reserva_legal_ha,area_recomposicao_ha,sobreposicao_ti_uc,cluster_perfil,lat,lng\nCE-2304103-7EC0F8436E2D13039A7E7C8BB2FBE7AB,CE,Crateús,2304103,Caatinga,Parnaíba,IRU,20.5,0.41,CA,NOTIFICADO_RETIFICACAO,11,2022-03-13,2026-11-28,9.2,2,4.5,0,false,ALERTA_SOBREPOSICAO_FISCAL,-5.469357,-40.943368\nCE-2305506-E6895E4B817E2A33142EFCCF9214B90B,CE,Iguatu,2305506,Caatinga,\"Atlântico Nordeste Oriental\",IRU,74,1.48,CA,ANALISE_AUTOMATIZADA,38,2026-07-30,,42.3,2.5,15.8,0,false,ALERTA_SOBREPOSICAO_FISCAL,-6.65297,-39.054398\n"
+  }
+}

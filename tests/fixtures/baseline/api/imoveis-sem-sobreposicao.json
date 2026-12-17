@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/imoveis?sobreposicao=false&uf=SP&limit=2",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "etag": "W/\"836a8f84\"",
+      "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      "x-total-count": "156",
+      "x-base": "demonstrativa-sintetica-v1",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "{\n  \"meta\": {\n    \"total\": 156,\n    \"limit\": 2,\n    \"next_cursor\": \"eyJvZmZzZXQiOjJ9\",\n    \"base\": \"demonstrativa-sintetica-v1\",\n    \"aviso\": \"Base demonstrativa com 2.000 imóveis sintéticos no padrão de dados públicos do SICAR. Não contém dados reais nem dados pessoais (LGPD).\",\n    \"codigo_fonte\": \"https://github.com/CleberWacheski/car-aberto\",\n    \"licenca\": \"MIT\"\n  },\n  \"data\": [\n    {\n      \"cod_imovel\": \"SP-3502804-34F91B13C8C876366FADB4BAE5F91FE4\",\n      \"uf\": \"SP\",\n      \"municipio\": \"Araçatuba\",\n      \"codigo_ibge\": \"3502804\",\n      \"bioma\": \"Mata Atlântica\",\n      \"bacia_hidrografica\": \"Paraná\",\n      \"tipo_imovel\": \"IRU\",\n      \"area_total_ha\": 18.6,\n      \"modulos_fiscais\": 0.93,\n      \"status_cadastro\": \"PE\",\n      \"etapa_ciclo_vida\": \"NOTIFICADO_RETIFICACAO\",\n      \"dias_na_etapa\": 34,\n      \"data_inscricao\": \"2023-02-14\",\n      \"data_ultima_analise\": \"2026-11-05\",\n      \"area_vegetacao_nativa_ha\": 4.8,\n      \"area_app_ha\": 2.2,\n      \"area_reserva_legal_ha\": 3.7,\n      \"area_recomposicao_ha\": 0,\n      \"sobreposicao_ti_uc\": false,\n      \"cluster_perfil\": \"PEQUENA_PROPRIEDADE_PENDENTE\",\n      \"lat\": -21.259838,\n      \"lng\": -50.727844\n    },\n    {\n      \"cod_imovel\": \"SP-3542602-5F0447764A61B4345FD8B3FE2B2FFF4D\",\n      \"uf\": \"SP\",\n      \"municipio\": \"Registro\",\n      \"codigo_ibge\": \"3542602\",\n      \"bioma\": \"Mata Atlântica\",\n      \"bacia_hidrografica\": \"Atlântico Sudeste\",\n      \"tipo_imovel\": \"IRU\",\n      \"area_total_ha\": 47.2,\n      \"modulos_fiscais\": 2.36,\n      \"status_cadastro\": \"PE\",\n      \"etapa_ciclo_vida\": \"INSCRITO\",\n      \"dias_na_etapa\": 230,\n      \"data_inscricao\": \"2026-04-23\",\n      \"data_ultima_analise\": null,\n      \"area_vegetacao_nativa_ha\": 13.6,\n      \"area_app_ha\": 4.5,\n      \"area_reserva_legal_ha\": 7.9,\n      \"area_recomposicao_ha\": 1.5,\n      \"sobreposicao_ti_uc\": false,\n      \"cluster_perfil\": \"PEQUENA_PROPRIEDADE_PENDENTE\",\n      \"lat\": -24.691142,\n      \"lng\": -47.699511\n    }\n  ]\n}"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/imoveis?cluster=credito_verde_pronto&limit=3",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "etag": "W/\"0b31c2de\"",
+      "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      "x-total-count": "441",
+      "x-base": "demonstrativa-sintetica-v1",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "{\n  \"meta\": {\n    \"total\": 441,\n    \"limit\": 3,\n    \"next_cursor\": \"eyJvZmZzZXQiOjN9\",\n    \"base\": \"demonstrativa-sintetica-v1\",\n    \"aviso\": \"Base demonstrativa com 2.000 imóveis sintéticos no padrão de dados públicos do SICAR. Não contém dados reais nem dados pessoais (LGPD).\",\n    \"codigo_fonte\": \"https://github.com/CleberWacheski/car-aberto\",\n    \"licenca\": \"MIT\"\n  },\n  \"data\": [\n    {\n      \"cod_imovel\": \"PA-1500602-B9F552335DB69442D075608D9E5DE400\",\n      \"uf\": \"PA\",\n      \"municipio\": \"Altamira\",\n      \"codigo_ibge\": \"1500602\",\n      \"bioma\": \"Amazônia\",\n      \"bacia_hidrografica\": \"Amazônica\",\n      \"tipo_imovel\": \"IRU\",\n      \"area_total_ha\": 107.1,\n      \"modulos_fiscais\": 1.53,\n      \"status_cadastro\": \"AT\",\n      \"etapa_ciclo_vida\": \"CONSOLIDADO\",\n      \"dias_na_etapa\": 2,\n      \"data_inscricao\": \"2021-12-09\",\n      \"data_ultima_analise\": \"2026-12-07\",\n      \"area_vegetacao_nativa_ha\": 92.9,\n      \"area_app_ha\": 5.7,\n      \"area_reserva_legal_ha\": 90,\n      \"area_recomposicao_ha\": 0,\n      \"sobreposicao_ti_uc\": false,\n      \"cluster_perfil\": \"CREDITO_VERDE_PRONTO\",\n      \"lat\": -2.924946,\n      \"lng\": -52.282533\n    },\n    {\n      \"cod_imovel\": \"PA-1504208-0D94110E51B71A23A8D71358F0D42CB6\",\n      \"uf\": \"PA\",\n      \"municipio\": \"Marabá\",\n      \"codigo_ibge\": \"1504208\",\n      \"bioma\": \"Amazônia\",\n      \"bacia_hidrografica\": \"Tocantins-Araguaia\",\n      \"tipo_imovel\": \"IRU\",\n      \"area_total_ha\": 120.4,\n      \"modulos_fiscais\": 1.72,\n      \"status_cadastro\": \"AT\",\n      \"etapa_ciclo_vida\": \"VALIDACAO_ESTADUAL\",\n      \"dias_na_etapa\": 420,\n      \"data_inscricao\": \"2021-04-15\",\n      \"data_ultima_analise\": \"2025-10-15\",\n      \"area_vegetacao_nativa_ha\": 108.1,\n      \"area_app_ha\": 11.7,\n      \"area_reserva_legal_ha\": 102.2,\n      \"area_recomposicao_ha\": 0,\n      \"sobreposicao_ti_uc\": false,\n      \"cluster_perfil\": \"CREDITO_VERDE_PRONTO\",\n      \"lat\": -5.000482,\n      \"lng\": -49.426414\n    },\n    {\n      \"cod_imovel\": \"PA-1506807-39C73ECDEE95EAFEDE7CD7F4B6A1097E\",\n      \"uf\": \"PA\",\n      \"municipio\": \"Santarém\",\n      \"codigo_ibge\": \"1506807\",\n      \"bioma\": \"Amazônia\",\n      \"bacia_hidrografica\": \"Amazônica\",\n      \"tipo_imovel\": \"IRU\",\n      \"area_total_ha\": 161.7,\n      \"modulos_fiscais\": 2.31,\n      \"status_cadastro\": \"AT\",\n      \"etapa_ciclo_vida\": \"ADESAO_PRA\",\n      \"dias_na_etapa\": 514,\n      \"data_inscricao\": \"2023-08-06\",\n      \"data_ultima_analise\": \"2025-07-13\",\n      \"area_vegetacao_nativa_ha\": 144.3,\n      \"area_app_ha\": 19.2,\n      \"area_reserva_legal_ha\": 134.7,\n      \"area_recomposicao_ha\": 0,\n      \"sobreposicao_ti_uc\": false,\n      \"cluster_perfil\": \"CREDITO_VERDE_PRONTO\",\n      \"lat\": -2.672112,\n      \"lng\": -54.295077\n    }\n  ]\n}"
+  }
+}

@@ -1,0 +1,623 @@
+{
+  "ufm": {
+    "PA": {
+      "uf": "PA",
+      "nome": "Pará",
+      "mfHa": 70,
+      "sicar": 310000,
+      "n": 190
+    },
+    "MT": {
+      "uf": "MT",
+      "nome": "Mato Grosso",
+      "mfHa": 90,
+      "sicar": 195000,
+      "n": 180
+    },
+    "PR": {
+      "uf": "PR",
+      "nome": "Paraná",
+      "mfHa": 18,
+      "sicar": 485000,
+      "n": 170
+    },
+    "MG": {
+      "uf": "MG",
+      "nome": "Minas Gerais",
+      "mfHa": 30,
+      "sicar": 1050000,
+      "n": 190
+    },
+    "BA": {
+      "uf": "BA",
+      "nome": "Bahia",
+      "mfHa": 50,
+      "sicar": 1080000,
+      "n": 220
+    },
+    "GO": {
+      "uf": "GO",
+      "nome": "Goiás",
+      "mfHa": 40,
+      "sicar": 205000,
+      "n": 150
+    },
+    "RS": {
+      "uf": "RS",
+      "nome": "Rio Grande do Sul",
+      "mfHa": 20,
+      "sicar": 575000,
+      "n": 160
+    },
+    "MS": {
+      "uf": "MS",
+      "nome": "Mato Grosso do Sul",
+      "mfHa": 80,
+      "sicar": 78000,
+      "n": 140
+    },
+    "RO": {
+      "uf": "RO",
+      "nome": "Rondônia",
+      "mfHa": 60,
+      "sicar": 145000,
+      "n": 150
+    },
+    "MA": {
+      "uf": "MA",
+      "nome": "Maranhão",
+      "mfHa": 70,
+      "sicar": 310000,
+      "n": 150
+    },
+    "SP": {
+      "uf": "SP",
+      "nome": "São Paulo",
+      "mfHa": 20,
+      "sicar": 390000,
+      "n": 160
+    },
+    "CE": {
+      "uf": "CE",
+      "nome": "Ceará",
+      "mfHa": 50,
+      "sicar": 410000,
+      "n": 140
+    }
+  },
+  "muns": [
+    {
+      "uf": "PA",
+      "nome": "Santarém",
+      "ibge": "1506807",
+      "lat": -2.44,
+      "lng": -54.71,
+      "bioma": "Amazônia",
+      "bacia": "Amazônica",
+      "nn": "santarem"
+    },
+    {
+      "uf": "PA",
+      "nome": "Marabá",
+      "ibge": "1504208",
+      "lat": -5.37,
+      "lng": -49.12,
+      "bioma": "Amazônia",
+      "bacia": "Tocantins-Araguaia",
+      "nn": "maraba"
+    },
+    {
+      "uf": "PA",
+      "nome": "Altamira",
+      "ibge": "1500602",
+      "lat": -3.2,
+      "lng": -52.21,
+      "bioma": "Amazônia",
+      "bacia": "Amazônica",
+      "nn": "altamira"
+    },
+    {
+      "uf": "PA",
+      "nome": "Paragominas",
+      "ibge": "1505502",
+      "lat": -2.99,
+      "lng": -47.35,
+      "bioma": "Amazônia",
+      "bacia": "Atlântico Nordeste Ocidental",
+      "nn": "paragominas"
+    },
+    {
+      "uf": "PA",
+      "nome": "São Félix do Xingu",
+      "ibge": "1507300",
+      "lat": -6.64,
+      "lng": -51.99,
+      "bioma": "Amazônia",
+      "bacia": "Amazônica",
+      "nn": "sao felix do xingu"
+    },
+    {
+      "uf": "MT",
+      "nome": "Sorriso",
+      "ibge": "5107925",
+      "lat": -12.54,
+      "lng": -55.71,
+      "bioma": "Cerrado",
+      "bacia": "Amazônica",
+      "nn": "sorriso"
+    },
+    {
+      "uf": "MT",
+      "nome": "Sinop",
+      "ibge": "5107909",
+      "lat": -11.86,
+      "lng": -55.5,
+      "bioma": "Amazônia",
+      "bacia": "Amazônica",
+      "nn": "sinop"
+    },
+    {
+      "uf": "MT",
+      "nome": "Cáceres",
+      "ibge": "5102504",
+      "lat": -16.07,
+      "lng": -57.4,
+      "bioma": "Pantanal",
+      "bacia": "Paraguai",
+      "nn": "caceres"
+    },
+    {
+      "uf": "MT",
+      "nome": "Nova Mutum",
+      "ibge": "5106224",
+      "lat": -13.83,
+      "lng": -56.08,
+      "bioma": "Cerrado",
+      "bacia": "Amazônica",
+      "nn": "nova mutum"
+    },
+    {
+      "uf": "MT",
+      "nome": "Barra do Garças",
+      "ibge": "5101803",
+      "lat": -15.89,
+      "lng": -52.26,
+      "bioma": "Cerrado",
+      "bacia": "Tocantins-Araguaia",
+      "nn": "barra do garcas"
+    },
+    {
+      "uf": "PR",
+      "nome": "Cascavel",
+      "ibge": "4104808",
+      "lat": -24.96,
+      "lng": -53.46,
+      "bioma": "Mata Atlântica",
+      "bacia": "Paraná",
+      "nn": "cascavel"
+    },
+    {
+      "uf": "PR",
+      "nome": "Guarapuava",
+      "ibge": "4109401",
+      "lat": -25.39,
+      "lng": -51.46,
+      "bioma": "Mata Atlântica",
+      "bacia": "Paraná",
+      "nn": "guarapuava"
+    },
+    {
+      "uf": "PR",
+      "nome": "Ponta Grossa",
+      "ibge": "4119905",
+      "lat": -25.09,
+      "lng": -50.16,
+      "bioma": "Mata Atlântica",
+      "bacia": "Paraná",
+      "nn": "ponta grossa"
+    },
+    {
+      "uf": "PR",
+      "nome": "Toledo",
+      "ibge": "4127700",
+      "lat": -24.72,
+      "lng": -53.74,
+      "bioma": "Mata Atlântica",
+      "bacia": "Paraná",
+      "nn": "toledo"
+    },
+    {
+      "uf": "PR",
+      "nome": "Umuarama",
+      "ibge": "4128104",
+      "lat": -23.77,
+      "lng": -53.32,
+      "bioma": "Mata Atlântica",
+      "bacia": "Paraná",
+      "nn": "umuarama"
+    },
+    {
+      "uf": "MG",
+      "nome": "Unaí",
+      "ibge": "3170404",
+      "lat": -16.36,
+      "lng": -46.9,
+      "bioma": "Cerrado",
+      "bacia": "São Francisco",
+      "nn": "unai"
+    },
+    {
+      "uf": "MG",
+      "nome": "Uberaba",
+      "ibge": "3170107",
+      "lat": -19.75,
+      "lng": -47.93,
+      "bioma": "Cerrado",
+      "bacia": "Paraná",
+      "nn": "uberaba"
+    },
+    {
+      "uf": "MG",
+      "nome": "Montes Claros",
+      "ibge": "3143302",
+      "lat": -16.73,
+      "lng": -43.86,
+      "bioma": "Cerrado",
+      "bacia": "São Francisco",
+      "nn": "montes claros"
+    },
+    {
+      "uf": "MG",
+      "nome": "Paracatu",
+      "ibge": "3147006",
+      "lat": -17.22,
+      "lng": -46.87,
+      "bioma": "Cerrado",
+      "bacia": "São Francisco",
+      "nn": "paracatu"
+    },
+    {
+      "uf": "MG",
+      "nome": "Teófilo Otoni",
+      "ibge": "3168606",
+      "lat": -17.86,
+      "lng": -41.51,
+      "bioma": "Mata Atlântica",
+      "bacia": "Atlântico Leste",
+      "nn": "teofilo otoni"
+    },
+    {
+      "uf": "BA",
+      "nome": "Barreiras",
+      "ibge": "2903201",
+      "lat": -12.15,
+      "lng": -45,
+      "bioma": "Cerrado",
+      "bacia": "São Francisco",
+      "nn": "barreiras"
+    },
+    {
+      "uf": "BA",
+      "nome": "Luís Eduardo Magalhães",
+      "ibge": "2919553",
+      "lat": -12.09,
+      "lng": -45.79,
+      "bioma": "Cerrado",
+      "bacia": "São Francisco",
+      "nn": "luis eduardo magalhaes"
+    },
+    {
+      "uf": "BA",
+      "nome": "Vitória da Conquista",
+      "ibge": "2933307",
+      "lat": -14.86,
+      "lng": -40.84,
+      "bioma": "Caatinga",
+      "bacia": "Atlântico Leste",
+      "nn": "vitoria da conquista"
+    },
+    {
+      "uf": "BA",
+      "nome": "Juazeiro",
+      "ibge": "2918407",
+      "lat": -9.41,
+      "lng": -40.5,
+      "bioma": "Caatinga",
+      "bacia": "São Francisco",
+      "nn": "juazeiro"
+    },
+    {
+      "uf": "BA",
+      "nome": "Formosa do Rio Preto",
+      "ibge": "2911105",
+      "lat": -11.05,
+      "lng": -45.19,
+      "bioma": "Cerrado",
+      "bacia": "São Francisco",
+      "nn": "formosa do rio preto"
+    },
+    {
+      "uf": "GO",
+      "nome": "Rio Verde",
+      "ibge": "5218805",
+      "lat": -17.79,
+      "lng": -50.92,
+      "bioma": "Cerrado",
+      "bacia": "Paraná",
+      "nn": "rio verde"
+    },
+    {
+      "uf": "GO",
+      "nome": "Jataí",
+      "ibge": "5211909",
+      "lat": -17.88,
+      "lng": -51.72,
+      "bioma": "Cerrado",
+      "bacia": "Paraná",
+      "nn": "jatai"
+    },
+    {
+      "uf": "GO",
+      "nome": "Cristalina",
+      "ibge": "5206206",
+      "lat": -16.77,
+      "lng": -47.61,
+      "bioma": "Cerrado",
+      "bacia": "Paraná",
+      "nn": "cristalina"
+    },
+    {
+      "uf": "GO",
+      "nome": "Mineiros",
+      "ibge": "5213103",
+      "lat": -17.57,
+      "lng": -52.55,
+      "bioma": "Cerrado",
+      "bacia": "Paraná",
+      "nn": "mineiros"
+    },
+    {
+      "uf": "RS",
+      "nome": "Santana do Livramento",
+      "ibge": "4317103",
+      "lat": -30.6,
+      "lng": -55.3,
+      "bioma": "Pampa",
+      "bacia": "Uruguai",
+      "nn": "santana do livramento"
+    },
+    {
+      "uf": "RS",
+      "nome": "Alegrete",
+      "ibge": "4300406",
+      "lat": -29.78,
+      "lng": -55.79,
+      "bioma": "Pampa",
+      "bacia": "Uruguai",
+      "nn": "alegrete"
+    },
+    {
+      "uf": "RS",
+      "nome": "Bagé",
+      "ibge": "4301602",
+      "lat": -31.33,
+      "lng": -54.11,
+      "bioma": "Pampa",
+      "bacia": "Atlântico Sul",
+      "nn": "bage"
+    },
+    {
+      "uf": "RS",
+      "nome": "Passo Fundo",
+      "ibge": "4314100",
+      "lat": -28.26,
+      "lng": -52.41,
+      "bioma": "Mata Atlântica",
+      "bacia": "Uruguai",
+      "nn": "passo fundo"
+    },
+    {
+      "uf": "MS",
+      "nome": "Corumbá",
+      "ibge": "5003207",
+      "lat": -19.01,
+      "lng": -57,
+      "bioma": "Pantanal",
+      "bacia": "Paraguai",
+      "nn": "corumba"
+    },
+    {
+      "uf": "MS",
+      "nome": "Aquidauana",
+      "ibge": "5001102",
+      "lat": -20.47,
+      "lng": -55.79,
+      "bioma": "Pantanal",
+      "bacia": "Paraguai",
+      "nn": "aquidauana"
+    },
+    {
+      "uf": "MS",
+      "nome": "Dourados",
+      "ibge": "5003702",
+      "lat": -22.22,
+      "lng": -54.81,
+      "bioma": "Cerrado",
+      "bacia": "Paraná",
+      "nn": "dourados"
+    },
+    {
+      "uf": "MS",
+      "nome": "Ponta Porã",
+      "ibge": "5006606",
+      "lat": -22.2,
+      "lng": -55.3,
+      "bioma": "Mata Atlântica",
+      "bacia": "Paraná",
+      "nn": "ponta pora"
+    },
+    {
+      "uf": "RO",
+      "nome": "Porto Velho",
+      "ibge": "1100205",
+      "lat": -8.76,
+      "lng": -63.9,
+      "bioma": "Amazônia",
+      "bacia": "Amazônica",
+      "nn": "porto velho"
+    },
+    {
+      "uf": "RO",
+      "nome": "Ji-Paraná",
+      "ibge": "1100122",
+      "lat": -10.88,
+      "lng": -61.95,
+      "bioma": "Amazônia",
+      "bacia": "Amazônica",
+      "nn": "ji-parana"
+    },
+    {
+      "uf": "RO",
+      "nome": "Vilhena",
+      "ibge": "1100304",
+      "lat": -12.74,
+      "lng": -60.15,
+      "bioma": "Amazônia",
+      "bacia": "Amazônica",
+      "nn": "vilhena"
+    },
+    {
+      "uf": "RO",
+      "nome": "Ariquemes",
+      "ibge": "1100023",
+      "lat": -9.91,
+      "lng": -63.04,
+      "bioma": "Amazônia",
+      "bacia": "Amazônica",
+      "nn": "ariquemes"
+    },
+    {
+      "uf": "MA",
+      "nome": "Balsas",
+      "ibge": "2101400",
+      "lat": -7.53,
+      "lng": -46.04,
+      "bioma": "Cerrado",
+      "bacia": "Parnaíba",
+      "nn": "balsas"
+    },
+    {
+      "uf": "MA",
+      "nome": "Imperatriz",
+      "ibge": "2105302",
+      "lat": -5.53,
+      "lng": -47.49,
+      "bioma": "Amazônia",
+      "bacia": "Tocantins-Araguaia",
+      "nn": "imperatriz"
+    },
+    {
+      "uf": "MA",
+      "nome": "Açailândia",
+      "ibge": "2100055",
+      "lat": -4.95,
+      "lng": -47.5,
+      "bioma": "Amazônia",
+      "bacia": "Tocantins-Araguaia",
+      "nn": "acailandia"
+    },
+    {
+      "uf": "MA",
+      "nome": "Caxias",
+      "ibge": "2103000",
+      "lat": -4.86,
+      "lng": -43.36,
+      "bioma": "Cerrado",
+      "bacia": "Parnaíba",
+      "nn": "caxias"
+    },
+    {
+      "uf": "SP",
+      "nome": "Ribeirão Preto",
+      "ibge": "3543402",
+      "lat": -21.18,
+      "lng": -47.81,
+      "bioma": "Cerrado",
+      "bacia": "Paraná",
+      "nn": "ribeirao preto"
+    },
+    {
+      "uf": "SP",
+      "nome": "Presidente Prudente",
+      "ibge": "3541406",
+      "lat": -22.12,
+      "lng": -51.39,
+      "bioma": "Mata Atlântica",
+      "bacia": "Paraná",
+      "nn": "presidente prudente"
+    },
+    {
+      "uf": "SP",
+      "nome": "Registro",
+      "ibge": "3542602",
+      "lat": -24.49,
+      "lng": -47.84,
+      "bioma": "Mata Atlântica",
+      "bacia": "Atlântico Sudeste",
+      "nn": "registro"
+    },
+    {
+      "uf": "SP",
+      "nome": "Araçatuba",
+      "ibge": "3502804",
+      "lat": -21.21,
+      "lng": -50.43,
+      "bioma": "Mata Atlântica",
+      "bacia": "Paraná",
+      "nn": "aracatuba"
+    },
+    {
+      "uf": "CE",
+      "nome": "Quixadá",
+      "ibge": "2311306",
+      "lat": -4.97,
+      "lng": -39.02,
+      "bioma": "Caatinga",
+      "bacia": "Atlântico Nordeste Oriental",
+      "nn": "quixada"
+    },
+    {
+      "uf": "CE",
+      "nome": "Crateús",
+      "ibge": "2304103",
+      "lat": -5.18,
+      "lng": -40.67,
+      "bioma": "Caatinga",
+      "bacia": "Parnaíba",
+      "nn": "crateus"
+    },
+    {
+      "uf": "CE",
+      "nome": "Iguatu",
+      "ibge": "2305506",
+      "lat": -6.36,
+      "lng": -39.3,
+      "bioma": "Caatinga",
+      "bacia": "Atlântico Nordeste Oriental",
+      "nn": "iguatu"
+    },
+    {
+      "uf": "CE",
+      "nome": "Sobral",
+      "ibge": "2312908",
+      "lat": -3.9,
+      "lng": -40.35,
+      "bioma": "Caatinga",
+      "bacia": "Atlântico Nordeste Oriental",
+      "nn": "sobral"
+    }
+  ],
+  "path": "M11.0 134.0L21.0 112.0L50.0 103.0L56.0 71.0L51.0 50.0L79.0 40.0L110.0 20.0L122.0 22.0L148.0 8.0L152.0 18.0L154.0 36.0L162.0 47.0L190.0 40.0L210.0 38.0L234.0 16.0L244.0 40.0L251.0 51.0L265.0 70.0L282.0 69.0L307.0 85.0L335.0 89.0L365.0 97.0L390.0 110.0L398.0 115.0L402.0 131.0L400.0 150.0L380.0 170.0L365.0 190.0L360.0 215.0L358.0 240.0L347.0 263.0L340.0 280.0L318.0 290.0L295.0 298.0L265.0 318.0L264.0 345.0L248.0 365.0L229.0 380.0L216.0 397.0L214.0 385.0L195.0 369.0L174.0 362.0L193.0 334.0L212.0 331.0L204.0 316.0L207.0 300.0L194.0 286.0L171.0 281.0L173.0 250.0L168.0 223.0L148.0 211.0L150.0 195.0L130.0 190.0L97.0 168.0L84.0 159.0L64.0 170.0L45.0 170.0L25.0 160.0Z",
+  "exOk": "PR-4128104-B48222FD4416BA2F780560EB813315C5",
+  "exBad": "MT-5107909-34B834301B774AA8D6524AA718C8AFA3"
+}

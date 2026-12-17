@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/imoveis/pr-4128104-b48222fd4416ba2f780560eb813315c5",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "etag": "W/\"77e4195b\"",
+      "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      "x-base": "demonstrativa-sintetica-v1",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "{\n  \"type\": \"Feature\",\n  \"properties\": {\n    \"cod_imovel\": \"PR-4128104-B48222FD4416BA2F780560EB813315C5\",\n    \"uf\": \"PR\",\n    \"municipio\": \"Umuarama\",\n    \"codigo_ibge\": \"4128104\",\n    \"bioma\": \"Mata Atlântica\",\n    \"bacia_hidrografica\": \"Paraná\",\n    \"tipo_imovel\": \"IRU\",\n    \"area_total_ha\": 216.4,\n    \"modulos_fiscais\": 12.02,\n    \"status_cadastro\": \"AT\",\n    \"etapa_ciclo_vida\": \"CONSOLIDADO\",\n    \"dias_na_etapa\": 397,\n    \"data_inscricao\": \"2025-07-28\",\n    \"data_ultima_analise\": \"2025-11-07\",\n    \"area_vegetacao_nativa_ha\": 71.4,\n    \"area_app_ha\": 13.1,\n    \"area_reserva_legal_ha\": 47,\n    \"area_recomposicao_ha\": 0,\n    \"sobreposicao_ti_uc\": false,\n    \"cluster_perfil\": \"CREDITO_VERDE_PRONTO\",\n    \"lat\": -24.048063,\n    \"lng\": -53.535319\n  },\n  \"geometry\": {\n    \"type\": \"Polygon\",\n    \"coordinates\": [\n      [\n        [\n          -53.527265,\n          -24.048177\n        ],\n        [\n          -53.53157,\n          -24.040962\n        ],\n        [\n          -53.538683,\n          -24.040794\n        ],\n        [\n          -53.54316,\n          -24.042994\n        ],\n        [\n          -53.54126,\n          -24.049552\n        ],\n        [\n          -53.536862,\n          -24.054262\n        ],\n        [\n          -53.531667,\n          -24.055438\n        ],\n        [\n          -53.527265,\n          -24.048177\n        ]\n      ]\n    ]\n  }\n}"
+  }
+}

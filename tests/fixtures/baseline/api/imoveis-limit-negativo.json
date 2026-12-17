@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/imoveis?limit=-3",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "etag": "W/\"49b89a11\"",
+      "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      "x-total-count": "2000",
+      "x-base": "demonstrativa-sintetica-v1",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "{\n  \"meta\": {\n    \"total\": 2000,\n    \"limit\": 1,\n    \"next_cursor\": \"eyJvZmZzZXQiOjF9\",\n    \"base\": \"demonstrativa-sintetica-v1\",\n    \"aviso\": \"Base demonstrativa com 2.000 imóveis sintéticos no padrão de dados públicos do SICAR. Não contém dados reais nem dados pessoais (LGPD).\",\n    \"codigo_fonte\": \"https://github.com/CleberWacheski/car-aberto\",\n    \"licenca\": \"MIT\"\n  },\n  \"data\": [\n    {\n      \"cod_imovel\": \"PA-1506807-316AC54450C323605270077A0E977C89\",\n      \"uf\": \"PA\",\n      \"municipio\": \"Santarém\",\n      \"codigo_ibge\": \"1506807\",\n      \"bioma\": \"Amazônia\",\n      \"bacia_hidrografica\": \"Amazônica\",\n      \"tipo_imovel\": \"IRU\",\n      \"area_total_ha\": 135.8,\n      \"modulos_fiscais\": 1.94,\n      \"status_cadastro\": \"AT\",\n      \"etapa_ciclo_vida\": \"CONSOLIDADO\",\n      \"dias_na_etapa\": 301,\n      \"data_inscricao\": \"2023-08-31\",\n      \"data_ultima_analise\": \"2026-02-11\",\n      \"area_vegetacao_nativa_ha\": 85.6,\n      \"area_app_ha\": 6.1,\n      \"area_reserva_legal_ha\": 78.1,\n      \"area_recomposicao_ha\": 30.5,\n      \"sobreposicao_ti_uc\": false,\n      \"cluster_perfil\": \"PASSIVO_RECOMPOSICAO_PRIORITARIO\",\n      \"lat\": -2.273296,\n      \"lng\": -54.462016\n    }\n  ]\n}"
+  }
+}

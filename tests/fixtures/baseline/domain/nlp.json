@@ -1,0 +1,703 @@
+[
+  {
+    "question": "Imóveis analisados nos últimos 30 dias no Pará com área a recompor acima de 10 hectares",
+    "filters": {
+      "q": "",
+      "uf": "PA",
+      "mun": "",
+      "bioma": "",
+      "bacia": "",
+      "status": "",
+      "mf": "",
+      "d30": true,
+      "rec": true,
+      "recMin": 10,
+      "cluster": "",
+      "etapa": "",
+      "sob": "",
+      "mfMax": 0
+    },
+    "recognized": {
+      "uf": "pará",
+      "d30": "ultimos 30 dias",
+      "rec": "area a recompor acima de 10 hectares"
+    },
+    "url": "/api/v1/imoveis?uf=PA&analisado_30d=true&recomposicao_min=10",
+    "total": 9,
+    "sample": [
+      "PA-1504208-15B52DEEFF76E7EFC3A3C1C2B90D130B",
+      "PA-1500602-136FB31902C3029F40A8A15C66C83FE8",
+      "PA-1504208-07454250F98E365FD532BE01F491E03E",
+      "PA-1506807-35E8E3DBDFC94D53059E2B7B594A017E",
+      "PA-1507300-6918EB0C27062217149609162E70295A"
+    ]
+  },
+  {
+    "question": "Pequenas propriedades de até 4 módulos fiscais pendentes de retificação na Bahia",
+    "filters": {
+      "q": "",
+      "uf": "BA",
+      "mun": "",
+      "bioma": "",
+      "bacia": "",
+      "status": "",
+      "mf": "P",
+      "d30": false,
+      "rec": false,
+      "recMin": 0,
+      "cluster": "",
+      "etapa": "NOTIFICADO_RETIFICACAO",
+      "sob": "",
+      "mfMax": 0
+    },
+    "recognized": {
+      "uf": "bahia",
+      "mf": "pequenas propriedades",
+      "etapa": "retificacao"
+    },
+    "url": "/api/v1/imoveis?uf=BA&mf_max=4&etapa=NOTIFICADO_RETIFICACAO",
+    "total": 43,
+    "sample": [
+      "BA-2911105-37BA45CAA32D2F85F515327FF9D7D0E2",
+      "BA-2911105-4DCF124048747AB2332EC73E5A0489FA",
+      "BA-2903201-EE62E795DC28DFF7875CD2E62ADE6DEC",
+      "BA-2903201-EC27288AE5A99442674E608A4FA50BA5",
+      "BA-2918407-0F2FF2A73FB158C13DDDAA2622EC4ADA"
+    ]
+  },
+  {
+    "question": "Imóveis ativos prontos para crédito verde no Paraná sem sobreposição",
+    "filters": {
+      "q": "",
+      "uf": "PR",
+      "mun": "",
+      "bioma": "",
+      "bacia": "",
+      "status": "AT",
+      "mf": "",
+      "d30": false,
+      "rec": false,
+      "recMin": 0,
+      "cluster": "CREDITO_VERDE_PRONTO",
+      "etapa": "",
+      "sob": "N",
+      "mfMax": 0
+    },
+    "recognized": {
+      "uf": "parana",
+      "status": "ativos",
+      "sob": "sem sobreposicao",
+      "cluster": "credito verde"
+    },
+    "url": "/api/v1/imoveis?uf=PR&status=AT&sobreposicao=false&cluster=CREDITO_VERDE_PRONTO",
+    "total": 46,
+    "sample": [
+      "PR-4128104-B48222FD4416BA2F780560EB813315C5",
+      "PR-4127700-69941781D1242FF36B33EB04908AE530",
+      "PR-4104808-D1B5A4904FE2D75970D3661CC555FD26",
+      "PR-4119905-254BB21DFA281AE2FFBD28F83D98F287",
+      "PR-4104808-3A950953767DE67213EC35A58561B031"
+    ]
+  },
+  {
+    "question": "Cadastros com alerta de sobreposição em Unidade de Conservação no Mato Grosso",
+    "filters": {
+      "q": "",
+      "uf": "MT",
+      "mun": "",
+      "bioma": "",
+      "bacia": "",
+      "status": "",
+      "mf": "",
+      "d30": false,
+      "rec": false,
+      "recMin": 0,
+      "cluster": "",
+      "etapa": "",
+      "sob": "S",
+      "mfMax": 0
+    },
+    "recognized": {
+      "uf": "mato grosso",
+      "sob": "sobreposicao"
+    },
+    "url": "/api/v1/imoveis?uf=MT&sobreposicao=true",
+    "total": 20,
+    "sample": [
+      "MT-5107909-34B834301B774AA8D6524AA718C8AFA3",
+      "MT-5107909-C0F07D91C126847EFD5B94589038DFDB",
+      "MT-5107925-9DC86A1BDA900DD91D9FBD6AA1C38AF6",
+      "MT-5101803-D95EFE936C092E788D10EB5955096B1E",
+      "MT-5101803-6E2392EFC9D29B2B3BC168ECC52087BA"
+    ]
+  },
+  {
+    "question": "imóveis suspensos no Cerrado com área a recompor",
+    "filters": {
+      "q": "",
+      "uf": "",
+      "mun": "",
+      "bioma": "Cerrado",
+      "bacia": "",
+      "status": "SU",
+      "mf": "",
+      "d30": false,
+      "rec": true,
+      "recMin": 0,
+      "cluster": "",
+      "etapa": "",
+      "sob": "",
+      "mfMax": 0
+    },
+    "recognized": {
+      "bioma": "cerrado",
+      "rec": "area a recompor",
+      "status": "suspensos"
+    },
+    "url": "/api/v1/imoveis?bioma=Cerrado&status=SU&recomposicao=true",
+    "total": 12,
+    "sample": [
+      "MT-5101803-D143BB85DB03472E21D6D3ED5A0F88EF",
+      "MT-5101803-661D77E12E82BB51848EFF317E85F2F2",
+      "MT-5107925-D13C61F2F8541C7928A70C484BFCFD74",
+      "MG-3143302-8AC6E0605DB227FD1B4E28B89AAA4965",
+      "MG-3143302-940EC74C94251E3987FF3B129003A416"
+    ]
+  },
+  {
+    "question": "olá, tudo bem?",
+    "filters": {
+      "q": "",
+      "uf": "",
+      "mun": "",
+      "bioma": "",
+      "bacia": "",
+      "status": "",
+      "mf": "",
+      "d30": false,
+      "rec": false,
+      "recMin": 0,
+      "cluster": "",
+      "etapa": "",
+      "sob": "",
+      "mfMax": 0
+    },
+    "recognized": {},
+    "url": "/api/v1/imoveis",
+    "total": 2000,
+    "sample": [
+      "PA-1506807-316AC54450C323605270077A0E977C89",
+      "PA-1504208-258970B137D0577E2FD2C3482A0CD0C7",
+      "PA-1505502-CBC785837FCE567B371370474AF48BFF",
+      "PA-1504208-15B52DEEFF76E7EFC3A3C1C2B90D130B",
+      "PA-1507300-179FEA5CDEA7346C739A3B9BAB38DAD9"
+    ]
+  },
+  {
+    "question": "cadastros no Mato Grosso do Sul em validação estadual",
+    "filters": {
+      "q": "",
+      "uf": "MS",
+      "mun": "",
+      "bioma": "",
+      "bacia": "",
+      "status": "",
+      "mf": "",
+      "d30": false,
+      "rec": false,
+      "recMin": 0,
+      "cluster": "",
+      "etapa": "VALIDACAO_ESTADUAL",
+      "sob": "",
+      "mfMax": 0
+    },
+    "recognized": {
+      "uf": "mato grosso do sul",
+      "etapa": "em validacao"
+    },
+    "url": "/api/v1/imoveis?uf=MS&etapa=VALIDACAO_ESTADUAL",
+    "total": 23,
+    "sample": [
+      "MS-5006606-F5998EF562A6D650C6427B294C4138DE",
+      "MS-5003702-E06B1E2A636D90F2EE8504F37B8479A1",
+      "MS-5003702-D807C712BDA6959E84E2EC121669D260",
+      "MS-5006606-09FDBF1EF0451E2B159B616F637D803B",
+      "MS-5003702-73FD321DA6F61BB0518EB42A36995991"
+    ]
+  },
+  {
+    "question": "propriedades em Sorriso com passivo ambiental",
+    "filters": {
+      "q": "",
+      "uf": "MT",
+      "mun": "Sorriso",
+      "bioma": "",
+      "bacia": "",
+      "status": "",
+      "mf": "",
+      "d30": false,
+      "rec": true,
+      "recMin": 0,
+      "cluster": "",
+      "etapa": "",
+      "sob": "",
+      "mfMax": 0
+    },
+    "recognized": {
+      "mun": "Sorriso",
+      "rec": "passivo ambiental"
+    },
+    "url": "/api/v1/imoveis?uf=MT&municipio=Sorriso&recomposicao=true",
+    "total": 17,
+    "sample": [
+      "MT-5107925-E9696C9E919CE835BD36DB865D7A8B4E",
+      "MT-5107925-1C2E67C078048EA4DDFA2151F96C9C52",
+      "MT-5107925-10CE6E88E8D2606A9F02AFD09150B296",
+      "MT-5107925-BAB6D1FB84FFA62DA8278F33DD296C43",
+      "MT-5107925-878EDF9546461E971CC9A3B738C464C1"
+    ]
+  },
+  {
+    "question": "grandes propriedades consolidadas no Rio Grande do Sul",
+    "filters": {
+      "q": "",
+      "uf": "RS",
+      "mun": "",
+      "bioma": "",
+      "bacia": "",
+      "status": "",
+      "mf": "G",
+      "d30": false,
+      "rec": false,
+      "recMin": 0,
+      "cluster": "",
+      "etapa": "",
+      "sob": "",
+      "mfMax": 0
+    },
+    "recognized": {
+      "uf": "rio grande do sul",
+      "mf": "grandes propriedades"
+    },
+    "url": "/api/v1/imoveis?uf=RS&mf_min=15",
+    "total": 8,
+    "sample": [
+      "RS-4301602-6F1E4691842804A55B29815DE2E6970B",
+      "RS-4301602-57D1A3D1C9BABD9D57324C61190ED1EA",
+      "RS-4314100-A8E8F039A54031A051E314D52DFACDE6",
+      "RS-4301602-068EE3CE0B14CE5B64FF6F0BDED87E23",
+      "RS-4317103-6EB6F0BB52FEA6A3F3D0384A925DCA59"
+    ]
+  },
+  {
+    "question": "médias propriedades na Caatinga inscritas no último mês",
+    "filters": {
+      "q": "",
+      "uf": "",
+      "mun": "",
+      "bioma": "Caatinga",
+      "bacia": "",
+      "status": "",
+      "mf": "M",
+      "d30": true,
+      "rec": false,
+      "recMin": 0,
+      "cluster": "",
+      "etapa": "",
+      "sob": "",
+      "mfMax": 0
+    },
+    "recognized": {
+      "bioma": "caatinga",
+      "d30": "ultimo mes",
+      "mf": "medias propriedades"
+    },
+    "url": "/api/v1/imoveis?bioma=Caatinga&mf_min=4&mf_max=15&analisado_30d=true",
+    "total": 2,
+    "sample": [
+      "CE-2312908-714B43090BABF2245B7E58947D11816A",
+      "CE-2304103-346785FF9E86ECE9FD60B6569BE8637A"
+    ]
+  },
+  {
+    "question": "imóveis no PA cancelados",
+    "filters": {
+      "q": "",
+      "uf": "PA",
+      "mun": "",
+      "bioma": "",
+      "bacia": "",
+      "status": "CA",
+      "mf": "",
+      "d30": false,
+      "rec": false,
+      "recMin": 0,
+      "cluster": "",
+      "etapa": "",
+      "sob": "",
+      "mfMax": 0
+    },
+    "recognized": {
+      "uf": "PA",
+      "status": "cancelados"
+    },
+    "url": "/api/v1/imoveis?uf=PA&status=CA",
+    "total": 7,
+    "sample": [
+      "PA-1500602-7D8CDC2015EB4E71C96DD93DF735FBD3",
+      "PA-1506807-A8EF6E2172338E4EB45F3A965DC6E7CF",
+      "PA-1506807-A0BDE9334B24A77E78A71BBE977D01DB",
+      "PA-1506807-3941B820D984C38D4BAE98B0745CDC7E",
+      "PA-1505502-2F5A58A361ACC55FA8B4FF3EFD0FF5C5"
+    ]
+  },
+  {
+    "question": "imóveis do Pará para crédito verde",
+    "filters": {
+      "q": "",
+      "uf": "PA",
+      "mun": "",
+      "bioma": "",
+      "bacia": "",
+      "status": "",
+      "mf": "",
+      "d30": false,
+      "rec": false,
+      "recMin": 0,
+      "cluster": "CREDITO_VERDE_PRONTO",
+      "etapa": "",
+      "sob": "",
+      "mfMax": 0
+    },
+    "recognized": {
+      "uf": "pará",
+      "cluster": "credito verde"
+    },
+    "url": "/api/v1/imoveis?uf=PA&cluster=CREDITO_VERDE_PRONTO",
+    "total": 25,
+    "sample": [
+      "PA-1500602-B9F552335DB69442D075608D9E5DE400",
+      "PA-1504208-0D94110E51B71A23A8D71358F0D42CB6",
+      "PA-1506807-39C73ECDEE95EAFEDE7CD7F4B6A1097E",
+      "PA-1506807-13DB722274FBD89EF4EEA8C689CB3D2B",
+      "PA-1506807-826E020EA2ED3D8ACAEADA70FEFA0CF7"
+    ]
+  },
+  {
+    "question": "para fins de crédito no para",
+    "filters": {
+      "q": "",
+      "uf": "PA",
+      "mun": "",
+      "bioma": "",
+      "bacia": "",
+      "status": "",
+      "mf": "",
+      "d30": false,
+      "rec": false,
+      "recMin": 0,
+      "cluster": "",
+      "etapa": "",
+      "sob": "",
+      "mfMax": 0
+    },
+    "recognized": {
+      "uf": "pará"
+    },
+    "url": "/api/v1/imoveis?uf=PA",
+    "total": 190,
+    "sample": [
+      "PA-1506807-316AC54450C323605270077A0E977C89",
+      "PA-1504208-258970B137D0577E2FD2C3482A0CD0C7",
+      "PA-1505502-CBC785837FCE567B371370474AF48BFF",
+      "PA-1504208-15B52DEEFF76E7EFC3A3C1C2B90D130B",
+      "PA-1507300-179FEA5CDEA7346C739A3B9BAB38DAD9"
+    ]
+  },
+  {
+    "question": "propriedades em terra indígena em RO",
+    "filters": {
+      "q": "",
+      "uf": "RO",
+      "mun": "",
+      "bioma": "",
+      "bacia": "",
+      "status": "",
+      "mf": "",
+      "d30": false,
+      "rec": false,
+      "recMin": 0,
+      "cluster": "",
+      "etapa": "",
+      "sob": "S",
+      "mfMax": 0
+    },
+    "recognized": {
+      "uf": "RO",
+      "sob": "terra indigena"
+    },
+    "url": "/api/v1/imoveis?uf=RO&sobreposicao=true",
+    "total": 18,
+    "sample": [
+      "RO-1100023-50A7F7B8386F16CBD55B583BF745BC2E",
+      "RO-1100304-7D6DB8A7F41FC6F67F754B31ECDEA424",
+      "RO-1100122-57B9E23137741A51EF5CAB450F827416",
+      "RO-1100205-046013F3CB648954D4385DD85B3C0BBE",
+      "RO-1100023-75306BE919C7D0EBE1B1150A8110BC33"
+    ]
+  },
+  {
+    "question": "imóveis com recomposição prioritária em Goiás aguardando análise",
+    "filters": {
+      "q": "",
+      "uf": "GO",
+      "mun": "",
+      "bioma": "",
+      "bacia": "",
+      "status": "",
+      "mf": "",
+      "d30": false,
+      "rec": true,
+      "recMin": 0,
+      "cluster": "PASSIVO_RECOMPOSICAO_PRIORITARIO",
+      "etapa": "INSCRITO",
+      "sob": "",
+      "mfMax": 0
+    },
+    "recognized": {
+      "uf": "goias",
+      "rec": "recomposicao",
+      "etapa": "aguardando analise",
+      "cluster": "recomposicao prioritaria"
+    },
+    "url": "/api/v1/imoveis?uf=GO&etapa=INSCRITO&recomposicao=true&cluster=PASSIVO_RECOMPOSICAO_PRIORITARIO",
+    "total": 4,
+    "sample": [
+      "GO-5213103-2CEFABD364AF8755886638C0A818492E",
+      "GO-5213103-2EB9D583462343E19574428D18C1CF11",
+      "GO-5206206-5440E51365DB0DA3281CE8DC346002D9",
+      "GO-5213103-77E14EAE0EDAA71BFA00818921C83A1F"
+    ]
+  },
+  {
+    "question": "análise automatizada em Minas Gerais com recompor mais de 2,5 ha",
+    "filters": {
+      "q": "",
+      "uf": "MG",
+      "mun": "",
+      "bioma": "",
+      "bacia": "",
+      "status": "",
+      "mf": "",
+      "d30": false,
+      "rec": true,
+      "recMin": 2.5,
+      "cluster": "",
+      "etapa": "ANALISE_AUTOMATIZADA",
+      "sob": "",
+      "mfMax": 0
+    },
+    "recognized": {
+      "uf": "minas gerais",
+      "rec": "recompor mais de 2,5 ha",
+      "etapa": "analise automatizada"
+    },
+    "url": "/api/v1/imoveis?uf=MG&etapa=ANALISE_AUTOMATIZADA&recomposicao_min=2.5",
+    "total": 6,
+    "sample": [
+      "MG-3170404-FD47D63ACBCB1FB4FDFF9E380BDC4B7E",
+      "MG-3168606-FD00E7A2C35101862E5E4BB29001F095",
+      "MG-3143302-61152F2A86FEC0003646FC415330DECF",
+      "MG-3147006-59F7445059DAC02CDB2E041077D4E1C2",
+      "MG-3170107-1130B64A8440DC7E2126F529F5B6127C"
+    ]
+  },
+  {
+    "question": "regularização ambiental no Maranhão",
+    "filters": {
+      "q": "",
+      "uf": "MA",
+      "mun": "",
+      "bioma": "",
+      "bacia": "",
+      "status": "",
+      "mf": "",
+      "d30": false,
+      "rec": false,
+      "recMin": 0,
+      "cluster": "",
+      "etapa": "ADESAO_PRA",
+      "sob": "",
+      "mfMax": 0
+    },
+    "recognized": {
+      "uf": "maranhao",
+      "etapa": "regularizacao ambiental"
+    },
+    "url": "/api/v1/imoveis?uf=MA&etapa=ADESAO_PRA",
+    "total": 15,
+    "sample": [
+      "MA-2105302-7D3336AC46892E2D2CD812060386B807",
+      "MA-2101400-CA65E8F5422896BD5D66971BD03FFDC3",
+      "MA-2101400-3EA5A4FD3284E9065F83EC921B4189C0",
+      "MA-2100055-B40FAE6347B7A9140A863B3A1D8FA870",
+      "MA-2103000-58384713292B2C14877E48F77F7DABAB"
+    ]
+  },
+  {
+    "question": "PRA em São Paulo últimas 4 semanas",
+    "filters": {
+      "q": "",
+      "uf": "SP",
+      "mun": "",
+      "bioma": "",
+      "bacia": "",
+      "status": "",
+      "mf": "",
+      "d30": true,
+      "rec": false,
+      "recMin": 0,
+      "cluster": "",
+      "etapa": "ADESAO_PRA",
+      "sob": "",
+      "mfMax": 0
+    },
+    "recognized": {
+      "uf": "sao paulo",
+      "d30": "ultimas 4 semanas",
+      "etapa": "pra"
+    },
+    "url": "/api/v1/imoveis?uf=SP&etapa=ADESAO_PRA&analisado_30d=true",
+    "total": 3,
+    "sample": [
+      "SP-3542602-9D8B12B488F520EAF80EFA904D378133",
+      "SP-3542602-5166F7F816F0FE263176AA48A1EC32B7",
+      "SP-3541406-07A2D747BBFD17848A99ADE876B683C0"
+    ]
+  },
+  {
+    "question": "elegíveis no Ceará sem alerta de sobreposição",
+    "filters": {
+      "q": "",
+      "uf": "CE",
+      "mun": "",
+      "bioma": "",
+      "bacia": "",
+      "status": "",
+      "mf": "",
+      "d30": false,
+      "rec": false,
+      "recMin": 0,
+      "cluster": "CREDITO_VERDE_PRONTO",
+      "etapa": "",
+      "sob": "N",
+      "mfMax": 0
+    },
+    "recognized": {
+      "uf": "ceara",
+      "sob": "sem alerta de sobreposicao",
+      "cluster": "elegiveis"
+    },
+    "url": "/api/v1/imoveis?uf=CE&sobreposicao=false&cluster=CREDITO_VERDE_PRONTO",
+    "total": 36,
+    "sample": [
+      "CE-2311306-9A4EB84F270D865162F1A37AF158E4F0",
+      "CE-2304103-D37849124201E62BB60AAB36A78B24BC",
+      "CE-2311306-5DFCB7FDB5C9D5347FD57A50301097B7",
+      "CE-2305506-861DD002E8B276E6B7122D7518818A3E",
+      "CE-2312908-8636BEABA13778009E53D9A8744CB2E1"
+    ]
+  },
+  {
+    "question": "imóveis notificados pendentes até 4 mf em Rondônia",
+    "filters": {
+      "q": "",
+      "uf": "RO",
+      "mun": "",
+      "bioma": "",
+      "bacia": "",
+      "status": "",
+      "mf": "P",
+      "d30": false,
+      "rec": false,
+      "recMin": 0,
+      "cluster": "",
+      "etapa": "NOTIFICADO_RETIFICACAO",
+      "sob": "",
+      "mfMax": 0
+    },
+    "recognized": {
+      "uf": "rondonia",
+      "mf": "ate 4 mf",
+      "etapa": "notificados"
+    },
+    "url": "/api/v1/imoveis?uf=RO&mf_max=4&etapa=NOTIFICADO_RETIFICACAO",
+    "total": 31,
+    "sample": [
+      "RO-1100205-7AC2BB5C05700B29500B52B153C11176",
+      "RO-1100205-18CC1198392F4CFEE167EDE4AD261841",
+      "RO-1100205-FCB47D9971DAD2FA66D25ABCEDA45B9A",
+      "RO-1100023-6A3BB113D30E9FDD67628E6C5E3BFCFD",
+      "RO-1100205-2D751E2B9476B6ADED47DED15D6E2E0A"
+    ]
+  },
+  {
+    "question": "Pantanal e Pampa ativos",
+    "filters": {
+      "q": "",
+      "uf": "",
+      "mun": "",
+      "bioma": "Pampa",
+      "bacia": "",
+      "status": "AT",
+      "mf": "",
+      "d30": false,
+      "rec": false,
+      "recMin": 0,
+      "cluster": "",
+      "etapa": "",
+      "sob": "",
+      "mfMax": 0
+    },
+    "recognized": {
+      "bioma": "pampa",
+      "status": "ativos"
+    },
+    "url": "/api/v1/imoveis?bioma=Pampa&status=AT",
+    "total": 49,
+    "sample": [
+      "RS-4301602-1CF22A2E2E9D2DBB7C29AAAE1F5C825A",
+      "RS-4301602-5CFC3A78DE9525426F7A19B2E893B4E0",
+      "RS-4300406-907D55CC135D52CD8D09B13CBA3CB258",
+      "RS-4301602-26118348AC350B165558C17154E1F436",
+      "RS-4300406-2A579DF1142207E683B956967BBDFD9D"
+    ]
+  },
+  {
+    "question": "<= 4 mf na Mata Atlântica com recomposição superior a 100 hectares",
+    "filters": {
+      "q": "",
+      "uf": "",
+      "mun": "",
+      "bioma": "Mata Atlântica",
+      "bacia": "",
+      "status": "",
+      "mf": "P",
+      "d30": false,
+      "rec": true,
+      "recMin": 100,
+      "cluster": "",
+      "etapa": "",
+      "sob": "",
+      "mfMax": 0
+    },
+    "recognized": {
+      "bioma": "mata atlantica",
+      "rec": "recomposicao superior de 100 hectares",
+      "mf": "<= 4 mf"
+    },
+    "url": "/api/v1/imoveis?bioma=Mata%20Atl%C3%A2ntica&mf_max=4&recomposicao_min=100",
+    "total": 0,
+    "sample": []
+  }
+]

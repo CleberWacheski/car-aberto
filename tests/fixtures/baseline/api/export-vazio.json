@@ -1,0 +1,25 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/export?q=zzzz",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/csv; charset=utf-8",
+      "etag": "W/\"fb010919\"",
+      "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      "x-total-count": "0",
+      "x-bytes-saved": "95579999960",
+      "x-base": "demonstrativa-sintetica-v1",
+      "content-disposition": "attachment; filename=\"car-aberto_BR.csv\"",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "cod_imovel,uf,municipio,codigo_ibge,bioma,bacia_hidrografica,tipo_imovel,area_total_ha,modulos_fiscais,status_cadastro,etapa_ciclo_vida,dias_na_etapa,data_inscricao,data_ultima_analise,area_vegetacao_nativa_ha,area_app_ha,area_reserva_legal_ha,area_recomposicao_ha,sobreposicao_ti_uc,cluster_perfil,lat,lng\n\n"
+  }
+}

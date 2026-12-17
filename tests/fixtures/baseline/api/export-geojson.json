@@ -1,0 +1,25 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/export?uf=MS&status=CA&format=GEOJSON",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/geo+json; charset=utf-8",
+      "etag": "W/\"5b584e3e\"",
+      "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      "x-total-count": "1",
+      "x-bytes-saved": "920399098",
+      "x-base": "demonstrativa-sintetica-v1",
+      "content-disposition": "attachment; filename=\"car-aberto_MS.geojson\"",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "{\"type\":\"FeatureCollection\",\"metadata\":{\"base\":\"demonstrativa-sintetica-v1\",\"aviso\":\"Base demonstrativa com 2.000 imóveis sintéticos no padrão de dados públicos do SICAR. Não contém dados reais nem dados pessoais (LGPD).\",\"codigo_fonte\":\"https://github.com/CleberWacheski/car-aberto\",\"licenca\":\"MIT\"},\"features\":[{\"type\":\"Feature\",\"properties\":{\"cod_imovel\":\"MS-5003207-A8B5A306EEC6F1EBE65B31E2862D6DBE\",\"uf\":\"MS\",\"municipio\":\"Corumbá\",\"codigo_ibge\":\"5003207\",\"bioma\":\"Pantanal\",\"bacia_hidrografica\":\"Paraguai\",\"tipo_imovel\":\"IRU\",\"area_total_ha\":132.8,\"modulos_fiscais\":1.66,\"status_cadastro\":\"CA\",\"etapa_ciclo_vida\":\"NOTIFICADO_RETIFICACAO\",\"dias_na_etapa\":10,\"data_inscricao\":\"2026-08-18\",\"data_ultima_analise\":\"2026-11-29\",\"area_vegetacao_nativa_ha\":112.4,\"area_app_ha\":5.5,\"area_reserva_legal_ha\":26.9,\"area_recomposicao_ha\":0,\"sobreposicao_ti_uc\":false,\"cluster_perfil\":\"ALERTA_SOBREPOSICAO_FISCAL\",\"lat\":-18.708199,\"lng\":-56.814548},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-56.80733,-18.709344],[-56.8105,-18.702632],[-56.815504,-18.70319],[-56.819901,-18.705217],[-56.818294,-18.710804],[-56.81606,-18.713796],[-56.809863,-18.713579],[-56.80733,-18.709344]]]}}]}"
+  }
+}

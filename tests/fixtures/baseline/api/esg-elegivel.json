@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/esg/PR-4128104-B48222FD4416BA2F780560EB813315C5",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "etag": "W/\"a7f6af4d\"",
+      "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      "x-base": "demonstrativa-sintetica-v1",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "{\n  \"codigo_car\": \"PR-4128104-B48222FD4416BA2F780560EB813315C5\",\n  \"elegivel_credito_verde\": true,\n  \"motivos\": [\n    \"Cadastro ativo (AT)\",\n    \"Sem sobreposição com Terra Indígena ou Unidade de Conservação\",\n    \"Sem passivo de recomposição (0 ha)\"\n  ],\n  \"status_cadastro\": \"AT\",\n  \"sobreposicao_ti_uc\": false,\n  \"area_recomposicao_ha\": 0,\n  \"etapa_ciclo_vida\": \"CONSOLIDADO\",\n  \"cluster_perfil\": \"CREDITO_VERDE_PRONTO\",\n  \"verificado_em\": \"<verificado_em>\",\n  \"base\": \"demonstrativa-sintetica-v1\",\n  \"dados_pessoais\": \"nenhum (LGPD)\"\n}"
+  }
+}

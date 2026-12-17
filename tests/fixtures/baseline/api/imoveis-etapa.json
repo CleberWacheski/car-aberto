@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/imoveis?etapa=adesao_pra&limit=2",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "etag": "W/\"ea1bb2c8\"",
+      "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      "x-total-count": "231",
+      "x-base": "demonstrativa-sintetica-v1",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "{\n  \"meta\": {\n    \"total\": 231,\n    \"limit\": 2,\n    \"next_cursor\": \"eyJvZmZzZXQiOjJ9\",\n    \"base\": \"demonstrativa-sintetica-v1\",\n    \"aviso\": \"Base demonstrativa com 2.000 imóveis sintéticos no padrão de dados públicos do SICAR. Não contém dados reais nem dados pessoais (LGPD).\",\n    \"codigo_fonte\": \"https://github.com/CleberWacheski/car-aberto\",\n    \"licenca\": \"MIT\"\n  },\n  \"data\": [\n    {\n      \"cod_imovel\": \"PA-1504208-258970B137D0577E2FD2C3482A0CD0C7\",\n      \"uf\": \"PA\",\n      \"municipio\": \"Marabá\",\n      \"codigo_ibge\": \"1504208\",\n      \"bioma\": \"Amazônia\",\n      \"bacia_hidrografica\": \"Tocantins-Araguaia\",\n      \"tipo_imovel\": \"IRU\",\n      \"area_total_ha\": 293.3,\n      \"modulos_fiscais\": 4.19,\n      \"status_cadastro\": \"AT\",\n      \"etapa_ciclo_vida\": \"ADESAO_PRA\",\n      \"dias_na_etapa\": 161,\n      \"data_inscricao\": \"2026-04-25\",\n      \"data_ultima_analise\": \"2026-07-01\",\n      \"area_vegetacao_nativa_ha\": 205.1,\n      \"area_app_ha\": 20,\n      \"area_reserva_legal_ha\": 172.5,\n      \"area_recomposicao_ha\": 62.1,\n      \"sobreposicao_ti_uc\": false,\n      \"cluster_perfil\": \"PASSIVO_RECOMPOSICAO_PRIORITARIO\",\n      \"lat\": -4.938713,\n      \"lng\": -48.996895\n    },\n    {\n      \"cod_imovel\": \"PA-1500602-5B7E1B4D3899FDD969A1DBDE7790A52F\",\n      \"uf\": \"PA\",\n      \"municipio\": \"Altamira\",\n      \"codigo_ibge\": \"1500602\",\n      \"bioma\": \"Amazônia\",\n      \"bacia_hidrografica\": \"Amazônica\",\n      \"tipo_imovel\": \"IRU\",\n      \"area_total_ha\": 196.7,\n      \"modulos_fiscais\": 2.81,\n      \"status_cadastro\": \"AT\",\n      \"etapa_ciclo_vida\": \"ADESAO_PRA\",\n      \"dias_na_etapa\": 90,\n      \"data_inscricao\": \"2022-01-28\",\n      \"data_ultima_analise\": \"2026-09-10\",\n      \"area_vegetacao_nativa_ha\": 112,\n      \"area_app_ha\": 9.7,\n      \"area_reserva_legal_ha\": 82.4,\n      \"area_recomposicao_ha\": 75,\n      \"sobreposicao_ti_uc\": false,\n      \"cluster_perfil\": \"PASSIVO_RECOMPOSICAO_PRIORITARIO\",\n      \"lat\": -2.96809,\n      \"lng\": -52.068233\n    }\n  ]\n}"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/estatisticas/ciclo-vida?uf=pa&mes=2026-06",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "etag": "W/\"881867c7\"",
+      "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      "x-base": "demonstrativa-sintetica-v1",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "{\n  \"uf\": \"PA\",\n  \"bioma\": null,\n  \"mes\": \"2026-06\",\n  \"etapas\": [\n    {\n      \"etapa\": \"INSCRITO\",\n      \"estoque_atual\": 24,\n      \"quantidade_imoveis_mes\": 26,\n      \"tempo_medio_dias\": 260,\n      \"taxa_resolucao_pct\": 17\n    },\n    {\n      \"etapa\": \"ANALISE_AUTOMATIZADA\",\n      \"estoque_atual\": 18,\n      \"quantidade_imoveis_mes\": 20,\n      \"tempo_medio_dias\": 24,\n      \"taxa_resolucao_pct\": 26\n    },\n    {\n      \"etapa\": \"NOTIFICADO_RETIFICACAO\",\n      \"estoque_atual\": 62,\n      \"quantidade_imoveis_mes\": 54,\n      \"tempo_medio_dias\": 337,\n      \"taxa_resolucao_pct\": 4.6\n    },\n    {\n      \"etapa\": \"VALIDACAO_ESTADUAL\",\n      \"estoque_atual\": 30,\n      \"quantidade_imoveis_mes\": 30,\n      \"tempo_medio_dias\": 236,\n      \"taxa_resolucao_pct\": 13.4\n    },\n    {\n      \"etapa\": \"CONSOLIDADO\",\n      \"estoque_atual\": 36,\n      \"quantidade_imoveis_mes\": 36,\n      \"tempo_medio_dias\": 287,\n      \"taxa_resolucao_pct\": 6.8\n    },\n    {\n      \"etapa\": \"ADESAO_PRA\",\n      \"estoque_atual\": 20,\n      \"quantidade_imoveis_mes\": 21,\n      \"tempo_medio_dias\": 254,\n      \"taxa_resolucao_pct\": 0\n    }\n  ],\n  \"gargalo\": {\n    \"etapa\": \"NOTIFICADO_RETIFICACAO\",\n    \"tempo_medio_dias\": 337\n  },\n  \"base\": \"demonstrativa-sintetica-v1\",\n  \"aviso\": \"Base demonstrativa com 2.000 imóveis sintéticos no padrão de dados públicos do SICAR. Não contém dados reais nem dados pessoais (LGPD).\",\n  \"codigo_fonte\": \"https://github.com/CleberWacheski/car-aberto\",\n  \"licenca\": \"MIT\"\n}"
+  }
+}

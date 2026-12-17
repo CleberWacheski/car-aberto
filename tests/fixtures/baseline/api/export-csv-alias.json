@@ -1,0 +1,25 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/export.csv?uf=RS&status=SU",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/csv; charset=utf-8",
+      "etag": "W/\"a3286ebc\"",
+      "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      "x-total-count": "7",
+      "x-bytes-saved": "6784993932",
+      "x-base": "demonstrativa-sintetica-v1",
+      "content-disposition": "attachment; filename=\"car-aberto_RS.csv\"",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "cod_imovel,uf,municipio,codigo_ibge,bioma,bacia_hidrografica,tipo_imovel,area_total_ha,modulos_fiscais,status_cadastro,etapa_ciclo_vida,dias_na_etapa,data_inscricao,data_ultima_analise,area_vegetacao_nativa_ha,area_app_ha,area_reserva_legal_ha,area_recomposicao_ha,sobreposicao_ti_uc,cluster_perfil,lat,lng\nRS-4300406-EB8C6412132FF92B8FD386AC8819F02E,RS,Alegrete,4300406,Pampa,Uruguai,IRU,59,2.95,SU,ANALISE_AUTOMATIZADA,30,2026-09-18,,14.7,2.4,8.1,3.7,false,ALERTA_SOBREPOSICAO_FISCAL,-29.542627,-56.11679\nRS-4300406-DCADFE385C36A5A78AE05DF2D7190E83,RS,Alegrete,4300406,Pampa,Uruguai,IRU,30,1.5,SU,ADESAO_PRA,101,2026-04-19,2026-08-30,12.6,1.6,3.3,2.7,false,ALERTA_SOBREPOSICAO_FISCAL,-29.424333,-55.429538\nRS-4300406-4DD1462AC1C28E8E813E13E65925DCBB,RS,Alegrete,4300406,Pampa,Uruguai,IRU,49,2.45,SU,NOTIFICADO_RETIFICACAO,5,2024-02-17,2026-12-04,13.1,5,10.6,0,false,ALERTA_SOBREPOSICAO_FISCAL,-29.719552,-55.979833\nRS-4314100-053849924B800D7CC5ECA8B5EEEABC9F,RS,\"Passo Fundo\",4314100,\"Mata Atlântica\",Uruguai,IRU,67.8,3.39,SU,NOTIFICADO_RETIFICACAO,651,2025-01-14,2025-02-26,17.8,7.7,13.9,0,false,ALERTA_SOBREPOSICAO_FISCAL,-28.33325,-52.063054\nRS-4301602-57D1A3D1C9BABD9D57324C61190ED1EA,RS,Bagé,4301602,Pampa,\"Atlântico Sul\",IRU,940.2,47.01,SU,NOTIFICADO_RETIFICACAO,658,2024-11-13,2025-02-19,316.5,38.7,107.4,80.6,false,ALERTA_SOBREPOSICAO_FISCAL,-30.998444,-54.158183\nRS-4300406-3F9D7262532683C46BFC140900C7F05E,RS,Alegrete,4300406,Pampa,Uruguai,IRU,58.2,2.91,SU,ANALISE_AUTOMATIZADA,24,2025-09-08,,16.1,6.4,6.2,5.4,false,ALERTA_SOBREPOSICAO_FISCAL,-30.074354,-55.803776\nRS-4317103-3B38EE7598E66DAD8FD9E0B2D72593B0,RS,\"Santana do Livramento\",4317103,Pampa,Uruguai,IRU,182.8,9.14,SU,NOTIFICADO_RETIFICACAO,67,2026-06-17,2026-10-03,62.6,14.2,25.4,11.2,false,ALERTA_SOBREPOSICAO_FISCAL,-30.267792,-55.102237\n"
+  }
+}

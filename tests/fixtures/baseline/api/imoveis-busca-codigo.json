@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/imoveis?q=PA-1506807&limit=2",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "etag": "W/\"e29814ec\"",
+      "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      "x-total-count": "37",
+      "x-base": "demonstrativa-sintetica-v1",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "{\n  \"meta\": {\n    \"total\": 37,\n    \"limit\": 2,\n    \"next_cursor\": \"eyJvZmZzZXQiOjJ9\",\n    \"base\": \"demonstrativa-sintetica-v1\",\n    \"aviso\": \"Base demonstrativa com 2.000 imóveis sintéticos no padrão de dados públicos do SICAR. Não contém dados reais nem dados pessoais (LGPD).\",\n    \"codigo_fonte\": \"https://github.com/CleberWacheski/car-aberto\",\n    \"licenca\": \"MIT\"\n  },\n  \"data\": [\n    {\n      \"cod_imovel\": \"PA-1506807-316AC54450C323605270077A0E977C89\",\n      \"uf\": \"PA\",\n      \"municipio\": \"Santarém\",\n      \"codigo_ibge\": \"1506807\",\n      \"bioma\": \"Amazônia\",\n      \"bacia_hidrografica\": \"Amazônica\",\n      \"tipo_imovel\": \"IRU\",\n      \"area_total_ha\": 135.8,\n      \"modulos_fiscais\": 1.94,\n      \"status_cadastro\": \"AT\",\n      \"etapa_ciclo_vida\": \"CONSOLIDADO\",\n      \"dias_na_etapa\": 301,\n      \"data_inscricao\": \"2023-08-31\",\n      \"data_ultima_analise\": \"2026-02-11\",\n      \"area_vegetacao_nativa_ha\": 85.6,\n      \"area_app_ha\": 6.1,\n      \"area_reserva_legal_ha\": 78.1,\n      \"area_recomposicao_ha\": 30.5,\n      \"sobreposicao_ti_uc\": false,\n      \"cluster_perfil\": \"PASSIVO_RECOMPOSICAO_PRIORITARIO\",\n      \"lat\": -2.273296,\n      \"lng\": -54.462016\n    },\n    {\n      \"cod_imovel\": \"PA-1506807-61F563B08DCF64E13D9D2DD9AE6C1C67\",\n      \"uf\": \"PA\",\n      \"municipio\": \"Santarém\",\n      \"codigo_ibge\": \"1506807\",\n      \"bioma\": \"Amazônia\",\n      \"bacia_hidrografica\": \"Amazônica\",\n      \"tipo_imovel\": \"IRU\",\n      \"area_total_ha\": 246.4,\n      \"modulos_fiscais\": 3.52,\n      \"status_cadastro\": \"PE\",\n      \"etapa_ciclo_vida\": \"NOTIFICADO_RETIFICACAO\",\n      \"dias_na_etapa\": 7,\n      \"data_inscricao\": \"2023-12-06\",\n      \"data_ultima_analise\": \"2026-12-02\",\n      \"area_vegetacao_nativa_ha\": 214.7,\n      \"area_app_ha\": 26.7,\n      \"area_reserva_legal_ha\": 201.3,\n      \"area_recomposicao_ha\": 0,\n      \"sobreposicao_ti_uc\": false,\n      \"cluster_perfil\": \"PEQUENA_PROPRIEDADE_PENDENTE\",\n      \"lat\": -2.04128,\n      \"lng\": -55.081533\n    }\n  ]\n}"
+  }
+}

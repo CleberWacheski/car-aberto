@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/imoveis?mf_min=4&mf_max=15&limit=3",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "etag": "W/\"f1cb401c\"",
+      "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      "x-total-count": "296",
+      "x-base": "demonstrativa-sintetica-v1",
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "Content-Type, If-None-Match",
+      "access-control-expose-headers": "ETag, X-Total-Count, X-Bytes-Saved, X-Base"
+    },
+    "body": "{\n  \"meta\": {\n    \"total\": 296,\n    \"limit\": 3,\n    \"next_cursor\": \"eyJvZmZzZXQiOjN9\",\n    \"base\": \"demonstrativa-sintetica-v1\",\n    \"aviso\": \"Base demonstrativa com 2.000 imóveis sintéticos no padrão de dados públicos do SICAR. Não contém dados reais nem dados pessoais (LGPD).\",\n    \"codigo_fonte\": \"https://github.com/CleberWacheski/car-aberto\",\n    \"licenca\": \"MIT\"\n  },\n  \"data\": [\n    {\n      \"cod_imovel\": \"PA-1504208-258970B137D0577E2FD2C3482A0CD0C7\",\n      \"uf\": \"PA\",\n      \"municipio\": \"Marabá\",\n      \"codigo_ibge\": \"1504208\",\n      \"bioma\": \"Amazônia\",\n      \"bacia_hidrografica\": \"Tocantins-Araguaia\",\n      \"tipo_imovel\": \"IRU\",\n      \"area_total_ha\": 293.3,\n      \"modulos_fiscais\": 4.19,\n      \"status_cadastro\": \"AT\",\n      \"etapa_ciclo_vida\": \"ADESAO_PRA\",\n      \"dias_na_etapa\": 161,\n      \"data_inscricao\": \"2026-04-25\",\n      \"data_ultima_analise\": \"2026-07-01\",\n      \"area_vegetacao_nativa_ha\": 205.1,\n      \"area_app_ha\": 20,\n      \"area_reserva_legal_ha\": 172.5,\n      \"area_recomposicao_ha\": 62.1,\n      \"sobreposicao_ti_uc\": false,\n      \"cluster_perfil\": \"PASSIVO_RECOMPOSICAO_PRIORITARIO\",\n      \"lat\": -4.938713,\n      \"lng\": -48.996895\n    },\n    {\n      \"cod_imovel\": \"PA-1507300-179FEA5CDEA7346C739A3B9BAB38DAD9\",\n      \"uf\": \"PA\",\n      \"municipio\": \"São Félix do Xingu\",\n      \"codigo_ibge\": \"1507300\",\n      \"bioma\": \"Amazônia\",\n      \"bacia_hidrografica\": \"Amazônica\",\n      \"tipo_imovel\": \"IRU\",\n      \"area_total_ha\": 383.6,\n      \"modulos_fiscais\": 5.48,\n      \"status_cadastro\": \"SU\",\n      \"etapa_ciclo_vida\": \"NOTIFICADO_RETIFICACAO\",\n      \"dias_na_etapa\": 17,\n      \"data_inscricao\": \"2024-10-18\",\n      \"data_ultima_analise\": \"2026-11-22\",\n      \"area_vegetacao_nativa_ha\": 328.6,\n      \"area_app_ha\": 36,\n      \"area_reserva_legal_ha\": 310.6,\n      \"area_recomposicao_ha\": 0,\n      \"sobreposicao_ti_uc\": false,\n      \"cluster_perfil\": \"ALERTA_SOBREPOSICAO_FISCAL\",\n      \"lat\": -6.333641,\n      \"lng\": -52.184777\n    },\n    {\n      \"cod_imovel\": \"PA-1500602-E86C021A9AA7FCDB49C8E32E3133436D\",\n      \"uf\": \"PA\",\n      \"municipio\": \"Altamira\",\n      \"codigo_ibge\": \"1500602\",\n      \"bioma\": \"Amazônia\",\n      \"bacia_hidrografica\": \"Amazônica\",\n      \"tipo_imovel\": \"PCT\",\n      \"area_total_ha\": 414.4,\n      \"modulos_fiscais\": 5.92,\n      \"status_cadastro\": \"PE\",\n      \"etapa_ciclo_vida\": \"NOTIFICADO_RETIFICACAO\",\n      \"dias_na_etapa\": 69,\n      \"data_inscricao\": \"2026-07-12\",\n      \"data_ultima_analise\": \"2026-10-01\",\n      \"area_vegetacao_nativa_ha\": 271.4,\n      \"area_app_ha\": 31.8,\n      \"area_reserva_legal_ha\": 225.4,\n      \"area_recomposicao_ha\": 106.1,\n      \"sobreposicao_ti_uc\": false,\n      \"cluster_perfil\": \"PASSIVO_RECOMPOSICAO_PRIORITARIO\",\n      \"lat\": -3.3239,\n      \"lng\": -51.765581\n    }\n  ]\n}"
+  }
+}
