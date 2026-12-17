@@ -127,7 +127,7 @@ write("misc.json", {
   featureOk: feat(D.exOk),
   csvRowOk: csvRow(D.exOk),
   csvRowBad: csvRow(D.exBad),
-  fnv: ["", "a", "abc", "imovel|" + D.exOk.cod_imovel, "Ação ✓"].map((s) => [s, fnv(s)]),
+  fnv: ["", "a", "abc", `imovel|${D.exOk.cod_imovel}`, "Ação ✓"].map((s) => [s, fnv(s)]),
   norm: ["São Félix do Xingu", "AÇAILÂNDIA", "Crédito Verde", null, ""].map((s) => [s, norm(s)]),
 });
 console.log("Fixtures de domínio gravadas em", outDir);
