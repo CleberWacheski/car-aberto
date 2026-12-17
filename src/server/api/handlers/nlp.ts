@@ -40,7 +40,9 @@ export async function handleQuestion(request: Request, params: URLSearchParams):
   const results = queryProperties(filters);
   // Só os filtros efetivamente aplicados (sem os vazios e sem área mínima 0).
   const applied = Object.fromEntries(
-    Object.entries(filters).filter(([key, value]) => value && !(key === "restorationMin" && value === 0)),
+    Object.entries(filters).filter(
+      ([key, value]) => value && !(key === "restorationMin" && value === 0),
+    ),
   ) as Partial<Record<FilterKey, unknown>>;
   return jsonResponse(
     {

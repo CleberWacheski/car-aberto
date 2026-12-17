@@ -1,7 +1,7 @@
 // Leitura e validação (Zod) dos filtros da query string de /api/v1/imoveis e
 // /api/v1/export. Os nomes dos parâmetros são os mesmos do Explorador.
 import { z } from "zod";
-import { emptyFilters, queryProperties, type PropertyFilters } from "@/domain/filters";
+import { emptyFilters, type PropertyFilters, queryProperties } from "@/domain/filters";
 import type { Property } from "@/domain/property";
 import {
   BIOMES,

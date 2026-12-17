@@ -1,8 +1,9 @@
 // Respostas HTTP da API pública: JSON formatado, erros padronizados, CORS
 // aberto e cache com ETag (revalidação com If-None-Match devolve 304).
+
+import { SOURCE_CODE_URL } from "@/config/site";
 import { DEMO_BASE_ID } from "@/domain/esg";
 import { fnv1a } from "@/domain/format";
-import { SOURCE_CODE_URL } from "@/config/site";
 
 /** Bloco de identificação da base, repetido nas respostas. */
 export const BASE_INFO = {
@@ -57,7 +58,13 @@ export function weakEtag(source: string): string {
 /** O cliente já tem esta versão (If-None-Match contém o ETag)? */
 export function isNotModified(request: Request, etag: string): boolean {
   const header = request.headers.get("if-none-match");
-  return !!header && header.split(",").map((value) => value.trim()).includes(etag);
+  return (
+    !!header &&
+    header
+      .split(",")
+      .map((value) => value.trim())
+      .includes(etag)
+  );
 }
 
 /** JSON com ETag e Cache-Control; devolve 304 sem corpo se o cliente já tem a versão. */

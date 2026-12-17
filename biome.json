@@ -13,10 +13,7 @@
       "!**/.next",
       "!**/playwright-report",
       "!**/test-results",
-      "!**/tests/fixtures",
-      "!**/api",
-      "!**/index.html",
-      "!**/scripts/gerar-core.mjs"
+      "!**/tests/fixtures"
     ]
   },
   "formatter": {
@@ -28,7 +25,7 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true
+      "preset": "recommended"
     },
     "domains": {
       "next": "recommended",

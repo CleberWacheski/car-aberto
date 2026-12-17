@@ -26,7 +26,11 @@ export function handleListProperties(request: Request, params: URLSearchParams):
   const limit = readLimit(params.get("limit"));
   const offset = decodeCursor(params.get("cursor"));
   if (offset === null) {
-    return errorResponse(400, "cursor_invalido", "Use o next_cursor devolvido pela página anterior.");
+    return errorResponse(
+      400,
+      "cursor_invalido",
+      "Use o next_cursor devolvido pela página anterior.",
+    );
   }
   const results = runPropertyQuery(query);
   const page = results.slice(offset, offset + limit);
