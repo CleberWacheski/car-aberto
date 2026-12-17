@@ -1,0 +1,34 @@
+# Integração contínua: estilo, tipos, testes do domínio e da API, e build.
+# A comparação visual (pnpm test:e2e) roda só na máquina de quem desenvolve:
+# as capturas de referência foram gravadas no macOS e a renderização de
+# fontes do Linux do GitHub difere em alguns pixels.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
